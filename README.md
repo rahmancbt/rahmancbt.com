@@ -14,3 +14,11 @@ Personal site for Rahman, technology skills trainer (networking, servers, cyber 
 1. `.cpanel.yml` copies the site files into the account's `public_html` folder.
 2. In cPanel, open Git Version Control and create the repository from this repo's clone URL.
 3. Open Manage, then Pull or Deploy, then Deploy HEAD Commit.
+
+## Automatic deploy (cron)
+
+A cPanel cron job pulls this repo every 5 minutes and runs `deploy.sh`, which copies the site into `public_html`:
+
+```
+*/5 * * * * cd /home/rahmancbt/repositories/rahmancbt && /usr/bin/git pull -q origin main && /bin/bash deploy.sh >/dev/null 2>&1
+```
