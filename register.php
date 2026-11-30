@@ -1,5 +1,5 @@
 <?php
-// Receives the registration form from /contact.html.
+// Receives the registration form from /contact.
 // Saves each submission to a file outside public_html and emails a copy.
 
 const NOTIFY_EMAIL = 'hello@rahmancbt.com';   // where registrations are emailed
@@ -22,12 +22,12 @@ function csv_safe(string $v): string {
 }
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    go('/contact.html');
+    go('/contact');
 }
 
 // Bots fill hidden fields. Pretend it worked.
 if (!empty($_POST['website'])) {
-    go('/thanks.html');
+    go('/thanks');
 }
 
 $name    = clean((string)($_POST['name'] ?? ''), 100);
@@ -37,13 +37,13 @@ $course  = clean((string)($_POST['course'] ?? ''), 80);
 $message = clean((string)($_POST['message'] ?? ''), 2000);
 
 if (mb_strlen($name) < 2) {
-    go('/contact.html?error=name');
+    go('/contact?error=name');
 }
 if (!preg_match('/^[0-9+\-() ]{6,30}$/', $phone)) {
-    go('/contact.html?error=phone');
+    go('/contact?error=phone');
 }
 if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    go('/contact.html?error=email');
+    go('/contact?error=email');
 }
 if (!preg_match('/^[a-z0-9-]*$/', $course)) {
     $course = '';
@@ -58,7 +58,7 @@ if (!is_dir($base)) {
 $ip   = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
 $lock = $base . '/last-' . md5($ip);
 if (is_file($lock) && time() - filemtime($lock) < 30) {
-    go('/contact.html?error=wait');
+    go('/contact?error=wait');
 }
 @touch($lock);
 
@@ -97,6 +97,6 @@ $subject = '=?UTF-8?B?' . base64_encode('New registration: ' . $name) . '?=';
 $mailed  = @mail(NOTIFY_EMAIL, $subject, $body, $headers);
 
 if ($saved || $mailed) {
-    go('/thanks.html');
+    go('/thanks');
 }
-go('/contact.html?error=server');
+go('/contact?error=server');

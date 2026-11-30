@@ -11,3 +11,12 @@ else
   find . -path ./.git -prune -o -type d ! -name . -print | while read -r d; do chmod 755 "$DEST$d" 2>/dev/null || true; done
   find . -path ./.git -prune -o -type f ! -name .cpanel.yml ! -name deploy.sh ! -name README.md -print | while read -r f; do chmod 644 "$DEST$f" 2>/dev/null || true; done
 fi
+
+# Remove the old static .html pages from the first version of the site.
+# Their addresses still work: .htaccess redirects them to the new pages.
+for f in index.html about.html courses.html blog.html gallery.html contact.html thanks.html 404.html \
+         style.css script.js contact.js gallery.js gallery-list.php; do
+  rm -f "$DEST$f"
+done
+rm -f "$DEST"courses/*.html "$DEST"blog/*.html
+rmdir "$DEST"courses "$DEST"blog 2>/dev/null || true

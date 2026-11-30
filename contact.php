@@ -1,0 +1,82 @@
+<?php
+require_once __DIR__ . '/inc/layout.php';
+
+$errors = [
+    'name'   => 'Please enter your full name.',
+    'phone'  => 'Please enter a valid phone or WhatsApp number.',
+    'email'  => 'The email address does not look right. Check it or leave it empty.',
+    'wait'   => 'You just sent a form. Please wait half a minute and try again.',
+    'server' => 'The form could not be sent. Please try again in a few minutes.',
+];
+$err = $errors[$_GET['error'] ?? ''] ?? '';
+$picked = (string)($_GET['course'] ?? '');
+
+page_header('Register or contact', 'Register for a course or send a question to Rahman at CloudBridge Technologies.', 'contact');
+page_banner('Register or ask a question', 'Fill in the form and I will contact you about the next batch, the fee and how to join.', [['Contact', '']], '/images/demo/web.svg');
+?>
+    <section class="section">
+      <div class="wrap contact-grid">
+        <div class="form-card reveal">
+          <h2>Registration form</h2>
+          <p class="muted">Fields marked with an asterisk are required.</p>
+          <?php if ($err): ?><p class="notice" role="alert"><?= e($err) ?></p><?php endif; ?>
+          <form class="form" action="/register.php" method="post">
+            <div class="form-row">
+              <div class="field">
+                <label for="name">Full name *</label>
+                <input id="name" name="name" type="text" autocomplete="name" required maxlength="100" placeholder="Your name">
+              </div>
+              <div class="field">
+                <label for="phone">Phone or WhatsApp *</label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="30" inputmode="tel" placeholder="01XXXXXXXXX">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com">
+              </div>
+              <div class="field">
+                <label for="course">Course</label>
+                <select id="course" name="course">
+                  <option value="">Choose a course</option>
+                  <?php foreach ($GROUPS as $k => $gname): ?>
+                  <optgroup label="<?= e($gname) ?>">
+                    <?php foreach ($COURSES as $slug => $c): if ($c['group'] !== $k) continue; ?>
+                    <option value="<?= e($slug) ?>"<?= $picked === $slug ? ' selected' : '' ?>><?= e($c['title']) ?></option>
+                    <?php endforeach; ?>
+                  </optgroup>
+                  <?php endforeach; ?>
+                  <option value="not-sure"<?= $picked === 'not-sure' ? ' selected' : '' ?>>Not sure yet</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" maxlength="2000" placeholder="Preferred time, questions, or anything else"></textarea>
+            </div>
+            <div class="trap" aria-hidden="true">
+              <label for="website">Leave this field empty</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <button class="btn btn-lg" type="submit">Send registration <?= icon('arrow') ?></button>
+          </form>
+        </div>
+
+        <aside class="info-card reveal">
+          <img src="/images/demo/classroom.svg" alt="" loading="lazy">
+          <div class="info-body">
+            <h2>Contact details</h2>
+            <ul class="info-list">
+              <li><span class="f-icon"><?= icon('pin') ?></span><span><strong>Training centre</strong><?= e($SITE['address']) ?></span></li>
+              <?php if ($SITE['phone']): ?><li><span class="f-icon"><?= icon('phone') ?></span><span><strong>Phone</strong><a href="tel:<?= e(preg_replace('/[^0-9+]/', '', $SITE['phone'])) ?>"><?= e($SITE['phone']) ?></a></span></li><?php endif; ?>
+              <?php if ($SITE['email']): ?><li><span class="f-icon"><?= icon('mail') ?></span><span><strong>Email</strong><a href="mailto:<?= e($SITE['email']) ?>"><?= e($SITE['email']) ?></a></span></li><?php endif; ?>
+              <li><span class="f-icon"><?= icon('globe') ?></span><span><strong>Class schedules</strong><a href="<?= e($SITE['training_site']) ?>" rel="noopener"><?= e(parse_url($SITE['training_site'], PHP_URL_HOST)) ?></a></span></li>
+            </ul>
+            <?php if ($SITE['whatsapp']): ?><a class="btn btn-wa btn-block" href="https://wa.me/<?= e($SITE['whatsapp']) ?>" target="_blank" rel="noopener"><?= icon('chat') ?> Chat on WhatsApp</a><?php endif; ?>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+<?php page_footer(); ?>

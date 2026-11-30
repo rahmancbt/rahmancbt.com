@@ -1,0 +1,40 @@
+<?php
+// Site settings. Fill in the blanks and every page updates.
+// Anything left empty ('') is simply hidden on the site.
+
+$SITE = [
+    'brand'         => 'rahmancbt',
+    'name'          => 'Rahman',
+    'tagline'       => 'Technology skills trainer',
+    'email'         => 'hello@rahmancbt.com',
+    'phone'         => '',   // e.g. '+880 1XXX-XXXXXX'
+    'whatsapp'      => '',   // digits only with country code, e.g. '8801XXXXXXXXX'
+    'address'       => 'CloudBridge Technologies',
+    'training_site' => 'https://trainingcbt.com/',
+    'facebook'      => '',
+    'youtube'       => '',
+    'linkedin'      => '',
+];
+
+// Picture used for each subject area. Replace the files in /images/demo
+// with real photos (same name) or point these at new files.
+$GROUP_IMAGES = [
+    'networking' => '/images/demo/networking.svg',
+    'servers'    => '/images/demo/cloud.svg',
+    'security'   => '/images/demo/security.svg',
+    'digital'    => '/images/demo/web.svg',
+];
+
+// Optional picture for a single course. Courses not listed use their subject picture.
+$COURSE_IMAGES = [
+    'graphic-design' => '/images/demo/design.svg',
+    'linux-server'   => '/images/demo/lab.svg',
+];
+
+// Short line under each subject on the home page.
+$GROUP_BLURBS = [
+    'networking' => 'Cisco, MikroTik, Juniper, Palo Alto and FortiGate: build, secure and fix real networks.',
+    'servers'    => 'Windows Server, Linux, virtualization, AWS, Google Cloud and Azure.',
+    'security'   => 'Protect networks and systems, then learn to test them the way attackers do.',
+    'digital'    => 'Websites, graphic design and digital marketing that gets a business found.',
+];

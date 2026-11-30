@@ -1,25 +1,46 @@
 # rahmancbt.com
 
-Personal site for Rahman, technology skills trainer (networking, servers, cyber security, cloud, web development, digital marketing). Plain HTML, CSS and JavaScript, so it runs on any cPanel host with no build step.
+Personal site for Rahman, technology skills trainer (networking, servers, cyber security, cloud, web development, digital marketing). Built in PHP, so it runs on any cPanel host with no build step.
 
-## Files
+## Where to change things
 
-- `index.html` is the single page.
-- `style.css` holds all styling.
-- `about.html`, `courses.html`, `blog.html`, `gallery.html` and `blog/` hold the inner pages.
-- `gallery.js` lists the gallery photos; image files go in `gallery/`.
-- `script.js` runs the traceroute reveal and sets the footer year.
-- `.cpanel.yml` copies the site into `public_html` when cPanel Git Version Control deploys.
+| What | File |
+| --- | --- |
+| Phone, WhatsApp, email, address, social links | `inc/config.php` |
+| Home page slider (pictures, titles, buttons) | `inc/slides.php` |
+| Courses (titles, outlines, outcomes) | `inc/courses.php` |
+| Blog posts | `inc/posts.php` |
+| Pictures for each subject or course | `inc/config.php` (`$GROUP_IMAGES`, `$COURSE_IMAGES`) |
+| Design (colours, fonts, layout) | `assets/css/style.css` |
+
+Fields left empty in `inc/config.php` (for example `phone` or `whatsapp`) are hidden on the site. Setting `whatsapp` also shows a floating WhatsApp button.
+
+## Pictures
+
+The pictures in `images/demo/` are demo illustrations. To use real photos, upload a photo with the same name (or any name, and update the path in `inc/config.php` or `inc/slides.php`). Wide photos (16:9) work best.
+
+Gallery: upload `.jpg`, `.png` or `.webp` photos to the `gallery/` folder on the server. They appear on the Gallery page automatically, newest first, and replace the demo pictures. The file name becomes the caption, so `ccna-lab-day.jpg` shows as "ccna lab day".
+
+## Pages and addresses
+
+`.htaccess` gives clean addresses: `/about`, `/courses`, `/courses/cisco-ccna`, `/blog`, `/blog/read-a-traceroute`, `/gallery`, `/contact`. Old `.html` addresses redirect to the new ones.
+
+- `index.php` home page with slider
+- `about.php`, `courses.php`, `course.php` (one template for every course), `blog.php`, `post.php`, `gallery.php`, `contact.php`, `thanks.php`, `404.php`
+- `inc/layout.php` shared header, footer, menu and helpers
+- `register.php` receives the registration form, saves it to `registrations/registrations.csv` outside `public_html` and emails `hello@rahmancbt.com`
+
+## Preview locally
+
+```
+php -S localhost:8000 tools/dev-router.php
+```
 
 ## Deploy with cPanel
 
-1. `.cpanel.yml` copies the site files into the account's `public_html` folder.
-2. In cPanel, open Git Version Control and create the repository from this repo's clone URL.
-3. Open Manage, then Pull or Deploy, then Deploy HEAD Commit.
+`.cpanel.yml` runs `deploy.sh`, which copies the site into `public_html` and removes the old static `.html` pages.
 
-## Automatic deploy (cron)
-
-A cPanel cron job pulls this repo every 5 minutes and runs `deploy.sh`, which copies the site into `public_html`:
+A cPanel cron job can pull and deploy every 5 minutes:
 
 ```
 */5 * * * * cd /home/rahmancbt/repositories/rahmancbt && /usr/bin/git pull -q origin main && /bin/bash deploy.sh >/dev/null 2>&1

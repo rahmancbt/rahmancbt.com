@@ -1,0 +1,121 @@
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Mobile menu
+  var toggle = document.querySelector('.nav-toggle');
+  var nav = document.getElementById('site-nav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+        nav.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.focus();
+      }
+    });
+  }
+
+  // Header shadow on scroll
+  var head = document.querySelector('.site-head');
+  if (head) {
+    var onScroll = function () { head.classList.toggle('is-scrolled', window.scrollY > 10); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  // Reveal on scroll
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add('is-in'); });
+  }
+
+  // Home slider
+  var slider = document.querySelector('.slider');
+  if (!slider) return;
+  var slides = slider.querySelectorAll('.slide');
+  var dots = slider.querySelectorAll('.dots button');
+  var pauseBtn = slider.querySelector('.pause');
+  var DURATION = 6000;
+  var current = 0, timer = null, startedAt = 0, remaining = DURATION;
+  var userPaused = reduce, hoverPaused = false;
+  slider.style.setProperty('--slide-time', DURATION + 'ms');
+
+  function show(n) {
+    n = (n + slides.length) % slides.length;
+    slides.forEach(function (s, i) {
+      var on = i === n;
+      s.classList.toggle('is-active', on);
+      s.setAttribute('aria-hidden', on ? 'false' : 'true');
+      s.querySelectorAll('a').forEach(function (a) { a.tabIndex = on ? 0 : -1; });
+      var img = s.querySelector('img[loading="lazy"]');
+      if (img && on) img.loading = 'eager';
+    });
+    dots.forEach(function (d, i) { d.setAttribute('aria-selected', i === n ? 'true' : 'false'); });
+    current = n;
+    remaining = DURATION;
+    schedule();
+  }
+  function schedule() {
+    clearTimeout(timer);
+    var paused = userPaused || hoverPaused;
+    slider.classList.toggle('is-paused', paused);
+    if (paused) return;
+    startedAt = Date.now();
+    timer = setTimeout(function () { show(current + 1); }, remaining);
+  }
+  function hold(on) {
+    if (on && !(userPaused || hoverPaused)) remaining = Math.max(0, remaining - (Date.now() - startedAt));
+    hoverPaused = on;
+    schedule();
+  }
+
+  slider.querySelector('.next').addEventListener('click', function () { show(current + 1); });
+  slider.querySelector('.prev').addEventListener('click', function () { show(current - 1); });
+  dots.forEach(function (d, i) { d.addEventListener('click', function () { show(i); }); });
+  if (pauseBtn) {
+    var setPauseUi = function () {
+      pauseBtn.setAttribute('aria-label', userPaused ? 'Play slider' : 'Pause slider');
+      pauseBtn.innerHTML = userPaused
+        ? '<svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l13 8-13 8z"/></svg>'
+        : '<svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M16 5v14"/></svg>';
+    };
+    pauseBtn.addEventListener('click', function () {
+      if (!userPaused && !hoverPaused) remaining = Math.max(0, remaining - (Date.now() - startedAt));
+      userPaused = !userPaused;
+      setPauseUi();
+      schedule();
+    });
+    setPauseUi();
+  }
+  slider.addEventListener('mouseenter', function () { hold(true); });
+  slider.addEventListener('mouseleave', function () { hold(false); });
+  slider.addEventListener('focusin', function () { hold(true); });
+  slider.addEventListener('focusout', function (e) { if (!slider.contains(e.relatedTarget)) hold(false); });
+  slider.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') show(current + 1);
+    if (e.key === 'ArrowLeft') show(current - 1);
+  });
+  document.addEventListener('visibilitychange', function () { hold(document.hidden); });
+
+  // Swipe on touch screens
+  var x0 = null;
+  slider.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  slider.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+
+  show(0);
+})();
