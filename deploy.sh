@@ -4,6 +4,12 @@ set -e
 cd "$(dirname "$0")"
 DEST="$HOME/public_html/"
 EXCLUDES=(--exclude='.git' --exclude='.cpanel.yml' --exclude='deploy.sh' --exclude='README.md' --exclude='tools')
+# Remove files from the earlier static version so they cannot shadow the PHP pages.
+for old in index.html about.html courses.html contact.html gallery.html blog.html thanks.html 404.html gallery.js contact.js gallery-list.php; do
+  rm -f "$DEST$old"
+done
+rm -rf "${DEST}courses" "${DEST}blog"
+
 if command -v rsync >/dev/null 2>&1; then
   rsync -a --chmod=D755,F644 "${EXCLUDES[@]}" ./ "$DEST"
 else

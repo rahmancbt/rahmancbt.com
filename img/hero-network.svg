@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" role="img" aria-label="">
+<defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7fb2ff" stop-opacity=".55"/><stop offset="1" stop-color="#7fb2ff" stop-opacity="0"/></radialGradient></defs>
+<circle cx="280" cy="220" r="210" fill="url(#g)"/>
+<g stroke="#9cc4ff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".75">
+<path d="M280 220 L120 95"/><path d="M280 220 L455 85"/><path d="M280 220 L85 310"/><path d="M280 220 L480 325"/><path d="M280 220 L280 385"/>
+<path d="M120 95 L455 85" stroke-dasharray="2 10"/><path d="M85 310 L280 385 L480 325" stroke-dasharray="2 10"/></g>
+<g fill="#fff">
+<rect x="218" y="185" width="124" height="70" rx="14" opacity=".97"/>
+<g fill="#1e6bff"><circle cx="244" cy="238" r="5"/><circle cx="262" cy="238" r="5"/><circle cx="280" cy="238" r="5"/><circle cx="298" cy="238" r="5"/><circle cx="316" cy="238" r="5"/></g>
+<g stroke="#1e6bff" stroke-width="5" stroke-linecap="round" fill="none"><path d="M248 214h44m-10-10 10 10-10 10"/><path d="M312 214h-0"/></g>
+<!-- laptop -->
+<g opacity=".95"><rect x="82" y="64" width="76" height="50" rx="7"/><path d="M70 120h100l-8 12H78z"/></g>
+<!-- server -->
+<g opacity=".95"><rect x="418" y="46" width="74" height="26" rx="6"/><rect x="418" y="76" width="74" height="26" rx="6"/><rect x="418" y="106" width="74" height="26" rx="6"/></g>
+<g fill="#12b5a6"><circle cx="432" cy="59" r="4"/><circle cx="432" cy="89" r="4"/><circle cx="432" cy="119" r="4"/></g>
+<!-- laptop 2 -->
+<g opacity=".95"><rect x="48" y="282" width="76" height="50" rx="7"/><path d="M36 338h100l-8 12H44z"/></g>
+<!-- firewall -->
+<g opacity=".95"><rect x="442" y="296" width="80" height="58" rx="8"/></g>
+<g stroke="#e8553b" stroke-width="3"><path d="M442 315h80M442 335h80M470 296v19M498 315v20M470 335v19"/></g>
+<!-- cloud node -->
+<g opacity=".95"><circle cx="262" cy="386" r="16"/><circle cx="284" cy="378" r="20"/><circle cx="306" cy="388" r="15"/><rect x="250" y="388" width="68" height="14" rx="7"/></g>
+</g>
+<g fill="#ffb020"><circle cx="200" cy="160" r="6"/><circle cx="372" cy="152" r="6"/><circle cx="170" cy="270" r="6"/><circle cx="388" cy="278" r="6"/></g>
+</svg>

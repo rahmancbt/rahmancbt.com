@@ -1,21 +1,15 @@
 # rahmancbt.com
 
-Personal site for Rahman, technology skills trainer (networking, servers, cyber security, cloud, web development, digital marketing). Plain HTML, CSS and JavaScript, so it runs on any cPanel host with no build step.
+Personal site for Rahman, technology skills trainer. PHP pages with shared includes, no build step.
 
-## Files
+## Structure
 
-- `index.html` is the single page.
-- `style.css` holds all styling.
-- `about.html`, `courses.html`, `blog.html`, `gallery.html` and `blog/` hold the inner pages.
-- `gallery.js` lists the gallery photos; image files go in `gallery/`.
-- `script.js` runs the traceroute reveal and sets the footer year.
-- `.cpanel.yml` copies the site into `public_html` when cPanel Git Version Control deploys.
-
-## Deploy with cPanel
-
-1. `.cpanel.yml` copies the site files into the account's `public_html` folder.
-2. In cPanel, open Git Version Control and create the repository from this repo's clone URL.
-3. Open Manage, then Pull or Deploy, then Deploy HEAD Commit.
+- `index.php`, `about.php`, `courses.php`, `course.php`, `blog.php`, `post.php`, `gallery.php`, `contact.php`, `thanks.php`, `404.php` are the pages.
+- `includes/` holds the shared header, footer and helper functions.
+- `data/courses.json`, `data/groups.json`, `data/posts.json` hold the course catalogue and blog posts. Edit these to change content.
+- `register.php` handles the registration form (emails the owner and saves to `registrations/` outside `public_html`).
+- `img/` holds the artwork. `tools/make_assets.py` regenerates it.
+- `gallery/` holds gallery photos. Upload an image there and it appears on the Gallery page. Delete the `demo-*.svg` files when real photos are added.
 
 ## Automatic deploy (cron)
 

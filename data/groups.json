@@ -1,0 +1,34 @@
+[
+ {
+  "slug": "networking",
+  "name": "Networking",
+  "blurb": "Cisco, MikroTik, Juniper, Palo Alto and Fortinet, from cabling to firewalls.",
+  "hero": "hero-network.svg",
+  "a": "#0b3a8f",
+  "b": "#1e6bff"
+ },
+ {
+  "slug": "servers",
+  "name": "Servers and cloud",
+  "blurb": "Windows and Linux servers, virtualization, AWS, Google Cloud and Azure.",
+  "hero": "hero-cloud.svg",
+  "a": "#0a5c6b",
+  "b": "#12b5a6"
+ },
+ {
+  "slug": "security",
+  "name": "Cyber security",
+  "blurb": "Understand attacks, then learn to defend networks and systems.",
+  "hero": "hero-security.svg",
+  "a": "#2a1b6b",
+  "b": "#6a3fe0"
+ },
+ {
+  "slug": "digital",
+  "name": "Marketing, design and web",
+  "blurb": "Digital marketing, graphic design and building websites.",
+  "hero": "hero-marketing.svg",
+  "a": "#8e2455",
+  "b": "#e8553b"
+ }
+]
