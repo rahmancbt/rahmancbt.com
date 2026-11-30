@@ -303,3 +303,94 @@ code {
   border-radius: 6px;
 }
 .gallery[hidden], .empty[hidden] { display: none; }
+
+/* Course list */
+.course-list { list-style: none; margin: 0; padding: 0; }
+.course-list li { padding: 0 0 1.4rem; }
+.course-list a {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+  color: var(--cable-dark);
+  text-underline-offset: 4px;
+}
+.course-list a:hover { color: var(--ink); }
+.course-list p { margin: 0.2rem 0 0; color: var(--muted); max-width: 38em; }
+
+/* Course detail */
+.crumb { margin: 0 0 1.25rem; }
+.page-head .actions { margin-top: 1.75rem; }
+.facts { margin: 0; display: grid; gap: 1.1rem; }
+.facts dt { font-weight: 600; }
+.facts dd { margin: 0.1rem 0 0; color: var(--muted); max-width: 38em; }
+.ticks { margin: 0; padding: 0; list-style: none; max-width: 38em; }
+.ticks li { position: relative; padding: 0 0 0.6rem 1.6rem; }
+.ticks li::before {
+  content: "";
+  position: absolute;
+  left: 0.15rem;
+  top: 0.55em;
+  width: 0.7rem;
+  height: 0.38rem;
+  border-left: 2px solid var(--cable);
+  border-bottom: 2px solid var(--cable);
+  transform: rotate(-45deg);
+}
+.outline { margin: 0; padding: 0; list-style: none; counter-reset: module; max-width: 40em; }
+.outline > li {
+  counter-increment: module;
+  position: relative;
+  padding: 0 0 1.6rem 3rem;
+}
+.outline > li::before {
+  content: counter(module);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font: 700 0.95rem/2rem var(--display);
+  text-align: center;
+}
+.outline h3 {
+  font-family: var(--display);
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+  margin: 0.1rem 0 0.35rem;
+}
+.outline ul { margin: 0; padding-left: 1.1rem; color: var(--muted); }
+.outline ul li { padding: 0.08rem 0; }
+
+/* Registration form */
+.form { max-width: 34rem; display: grid; gap: 1.25rem; }
+.field label { display: block; font-weight: 600; margin-bottom: 0.3rem; }
+.field input, .field select, .field textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #b7c2d1;
+  border-radius: 6px;
+  padding: 0.65rem 0.8rem;
+}
+.field textarea { resize: vertical; }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible {
+  outline: 3px solid var(--cable);
+  outline-offset: 1px;
+}
+.form .btn { justify-self: start; border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.notice {
+  margin: 0 0 1.25rem;
+  padding: 0.8rem 1rem;
+  border-left: 4px solid #c0392b;
+  background: #fbeceb;
+  color: #7a1f16;
+  max-width: 34rem;
+}
+.notice[hidden] { display: none; }
+.gallery a { display: block; }
