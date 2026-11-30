@@ -1,5 +1,7 @@
 ---
 deployment:
   tasks:
-    - export DEPLOYPATH=$HOME/public_html/
+    # Safe default: does NOT touch public_html (that folder holds the existing site).
+    # Set DEPLOYPATH to the document root of rahmancbt.com (cPanel > Domains) before deploying.
+    - export DEPLOYPATH=$HOME/rahmancbt.com/
     - /bin/cp index.html style.css script.js $DEPLOYPATH
