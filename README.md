@@ -1,6 +1,6 @@
 # rahmancbt.com
 
-Personal site for Rahman, network engineer and trainer. Plain HTML, CSS and JavaScript, so it runs on any cPanel host with no build step.
+Personal site for Rahman, technology skills trainer (networking, servers, cyber security, cloud, web development, digital marketing). Plain HTML, CSS and JavaScript, so it runs on any cPanel host with no build step.
 
 ## Files
 
