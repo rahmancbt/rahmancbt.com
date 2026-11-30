@@ -6,6 +6,8 @@ Personal site for Rahman, technology skills trainer (networking, servers, cyber 
 
 - `index.html` is the single page.
 - `style.css` holds all styling.
+- `about.html`, `courses.html`, `blog.html`, `gallery.html` and `blog/` hold the inner pages.
+- `gallery.js` lists the gallery photos; image files go in `gallery/`.
 - `script.js` runs the traceroute reveal and sets the footer year.
 - `.cpanel.yml` copies the site into `public_html` when cPanel Git Version Control deploys.
 

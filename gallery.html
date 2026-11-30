@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gallery | Rahman</title>
+  <meta name="description" content="Photos from classes and training sessions.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="brand" href="/">rahmancbt</a>
+    <nav aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/courses.html">Courses</a>
+      <a href="/blog.html">Blog</a>
+      <a href="/gallery.html" aria-current="page">Gallery</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <h1>Gallery</h1>
+      <p class="lead">Moments from classes, labs and training sessions.</p>
+    </section>
+
+    <section class="block">
+      <h2>Photos</h2>
+      <div>
+        <p id="gallery-empty" class="empty">No photos yet. Photos from classes will appear here soon.</p>
+        <ul id="gallery-grid" class="gallery" hidden></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>&copy; <span id="year">2026</span> Rahman. Technology skills trainer.</p>
+  </footer>
+
+  <script src="/script.js"></script>
+  <script src="/gallery.js"></script>
+</body>
+</html>
