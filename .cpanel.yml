@@ -1,6 +1,5 @@
 ---
 deployment:
   tasks:
-    # Replace CPANEL_USERNAME with the cPanel account username before using Git Version Control deploy.
-    - export DEPLOYPATH=/home/CPANEL_USERNAME/public_html/
+    - export DEPLOYPATH=$HOME/public_html/
     - /bin/cp index.html style.css script.js $DEPLOYPATH

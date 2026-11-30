@@ -11,6 +11,6 @@ Personal site for Rahman, technology skills trainer (networking, servers, cyber 
 
 ## Deploy with cPanel
 
-1. In `.cpanel.yml`, replace `CPANEL_USERNAME` with the cPanel account username.
+1. `.cpanel.yml` copies the site files into the account's `public_html` folder.
 2. In cPanel, open Git Version Control and create the repository from this repo's clone URL.
 3. Open Manage, then Pull or Deploy, then Deploy HEAD Commit.
