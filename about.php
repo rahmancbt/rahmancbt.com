@@ -32,19 +32,15 @@ page_banner($SITE['name'], $SITE['tagline'], [['About', '']], '/images/demo/clas
           <h2>Work history</h2>
         </header>
         <div class="jobs">
-          <?php foreach ($PROFILE['jobs'] as $n => $job): [$org, $role, $when] = $job; $desc = $job[3] ?? []; ?>
-          <article class="job reveal<?= $desc ? ' job-main' : '' ?>">
-            <dl class="job-meta">
-              <div><dt>Organization</dt><dd class="job-org"><?= e($org) ?></dd></div>
+          <?php foreach ($PROFILE['jobs'] as $n => [$org, $role, $when, $desc]): ?>
+          <article class="job reveal<?= $n === 0 ? ' is-now' : '' ?>">
+            <dl class="job-rows">
+              <div><dt>Organization</dt><dd class="job-org"><?= e($org) ?><?= $n === 0 ? ' <span class="now">Current</span>' : '' ?></dd></div>
               <div><dt>Position</dt><dd class="job-role"><?= e($role) ?></dd></div>
-              <div><dt>Time period</dt><dd class="job-when"><?= e($when) ?><?= $n === 0 ? ' <span class="now">Current</span>' : '' ?></dd></div>
+              <div><dt>Time Period</dt><dd class="job-when"><?= icon('clock') ?> <?= e($when) ?></dd></div>
             </dl>
-            <?php if ($desc): ?>
-            <div class="job-desc">
-              <h3>Job description</h3>
-              <?php foreach ($desc as $para): ?><p><?= e($para) ?></p><?php endforeach; ?>
-            </div>
-            <?php endif; ?>
+            <h3 class="job-desc-title">Job Description</h3>
+            <p class="job-desc-text"><?= e($desc) ?></p>
           </article>
           <?php endforeach; ?>
         </div>

@@ -659,3 +659,24 @@ img[src^="/gallery/"] { object-position: 50% 40% !important; }
   .p3, .p4 { display: none; }
   .portrait-name { font-size: 0.85rem; }
 }
+
+/* Work history cards (label : value) */
+.jobs { grid-template-columns: repeat(2, 1fr); gap: 1.4rem; }
+.job { position: relative; padding: 1.6rem 1.7rem 1.7rem; border-left: 4px solid #c7d2fe; display: flex; flex-direction: column; }
+.job.is-now { border-left-color: var(--accent); }
+.job-rows { margin: 0 0 1.1rem; display: grid; gap: 0.45rem; }
+.job-rows > div { display: grid; grid-template-columns: 112px 1fr; gap: 0.6rem; align-items: baseline; }
+.job-rows dt { position: relative; font-size: 0.88rem; font-weight: 700; color: var(--muted); text-transform: none; letter-spacing: 0; }
+.job-rows dt::after { content: ":"; position: absolute; right: 0; }
+.job-rows dd { margin: 0; line-height: 1.4; }
+.job-rows .job-org { font-family: var(--display); font-weight: 700; color: var(--ink); font-size: 1.12rem; }
+.job-rows .job-role { color: var(--primary); font-weight: 600; }
+.job-rows .job-when { color: var(--accent-2); font-weight: 600; font-size: 0.95rem; display: flex; align-items: center; gap: 0.4rem; }
+.job-desc-title { font-size: 0.88rem; font-family: var(--body); font-weight: 700; color: var(--muted); margin: 0 0 0.35rem; padding-top: 1rem; border-top: 1px dashed var(--line); letter-spacing: 0; }
+.job-desc-title::after { content: ":"; }
+.job-desc-text { margin: 0; font-size: 0.97rem; line-height: 1.65; color: var(--text); }
+@media (max-width: 900px) { .jobs { grid-template-columns: 1fr; } }
+@media (max-width: 680px) {
+  .job { padding: 1.3rem 1.2rem; }
+  .job-rows > div { grid-template-columns: 96px 1fr; }
+}
