@@ -1,34 +1,65 @@
 <?php
 return [
-    'title'   => 'Windows Server Lab 1: Build an office domain with Active Directory',
+    'title'   => 'Windows Server Lab 1: Active Directory Domain Setup – Domain Controller, OU, User ও Domain Join',
     'cat'     => 'windows',
     'date'    => '2026-10-02',
     'level'   => 'Beginner to intermediate',
     'time'    => '60 min lab',
     'image'   => '/images/blog/windows-server-ad-ds-domain-setup.svg',
-    'summary' => 'The first job in almost every office IT project: promote a domain controller, create OUs, groups and users (also from a CSV file) and join staff PCs to the domain.',
-    'body'    => <<<'HTML'
-<p class="lead">When an office grows past ten PCs, managing local accounts on every machine becomes impossible. Active Directory gives every employee one username and password, lets IT reset passwords centrally and makes Group Policy possible. This is the exact setup I do for new offices, done in PowerShell so you can repeat it in minutes.</p>
+    'summary' => 'Office IT-র প্রথম কাজ: Windows Server-কে Domain Controller বানানো, OU, group ও user তৈরি (CSV থেকে একসাথে অনেক user), এবং staff PC domain-এ join করা, PowerShell ও GUI দুইভাবেই।',
+    'lab'     => <<<'LAB'
+@overview
+Office-এ PC ১০টার বেশি হলে প্রতিটা PC-তে আলাদা local account manage করা অসম্ভব। **Active Directory Domain Services (AD DS)** দিয়ে প্রত্যেক কর্মী একটা username/password দিয়ে যেকোনো PC-তে login করে, IT এক জায়গা থেকে password reset করে, আর Group Policy ব্যবহার করা যায়। এই lab-এ নতুন office-এর জন্য domain তৈরি করব।
 
-<div class="table-wrap"><table>
-  <tr><th>Item</th><th>Value</th></tr>
-  <tr><td>Server</td><td>Windows Server 2022 or 2025, name DC01</td></tr>
-  <tr><td>IP address</td><td>192.168.10.10/24, gateway 192.168.10.1</td></tr>
-  <tr><td>Domain</td><td>office.local (NetBIOS name OFFICE)</td></tr>
-</table></div>
+@scenario
+Dhaka-র একটা company-তে ৩০ জন কর্মী (Accounts, HR, Sales)। এখন প্রতিটা PC-তে আলাদা account, কেউ চাকরি ছাড়লে সব PC-তে গিয়ে account মুছতে হয়। Owner চান centralized login ও management। IT admin একটা Windows Server দিয়ে **office.local** domain বানাবেন।
 
-<div class="tip"><strong>Naming tip:</strong> for a real company, use a subdomain of a domain you own, such as <code>ad.yourcompany.com</code>. <code>.local</code> is fine for labs but can clash with Apple devices and cannot get public certificates.</div>
+@objectives
+- Server-এ static IP ও DNS সেট করা
+- AD DS role install করে নতুন forest তৈরি করা
+- Department অনুযায়ী OU structure বানানো
+- Group ও user তৈরি করা (একটা করে ও CSV থেকে bulk)
+- Staff PC domain-এ join করা
+- Domain controller-এর health check করা
 
-<h2>Step 1: Prepare the server</h2>
-<p>A domain controller must have a fixed IP address and must point DNS to itself. Run PowerShell as Administrator.</p>
+@requirements
+- Windows Server 2022 বা 2025 (VM-এ চলবে), কমপক্ষে 4 GB RAM
+- Windows 10/11 Pro client PC (Home edition domain join করতে পারে না)
+- VMware Workstation, Hyper-V বা VirtualBox
+- Server ও PC একই network-এ
+
+@topology
+DC01 (Domain Controller + DNS) এবং তিনটা client PC একই LAN 192.168.10.0/24-এ। সব PC-র DNS হবে DC01।
+
+@table
+Device | Role | IP Address | Subnet Mask | Gateway | DNS
+DC01 | Domain Controller, DNS | 192.168.10.10 | 255.255.255.0 | 192.168.10.1 | 127.0.0.1
+PC-ACC01 | Accounts PC | DHCP বা 192.168.10.101 | 255.255.255.0 | 192.168.10.1 | 192.168.10.10
+PC-HR01 | HR PC | DHCP | 255.255.255.0 | 192.168.10.1 | 192.168.10.10
+Domain | office.local (NetBIOS: OFFICE) | – | – | – | –
+
+@step Server-এর নাম, static IP ও DNS সেট করা
+#purpose
+Domain controller-এর IP কখনো বদলানো যাবে না, কারণ সব PC তাকে DNS server হিসেবে খোঁজে। DC নিজেকেই DNS হিসেবে ব্যবহার করে।
+#config
 [[term title="DC01 - name and static IP"]]
 PS C:\> Rename-Computer -NewName DC01 -Restart
 PS C:\> New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 192.168.10.10 -PrefixLength 24 -DefaultGateway 192.168.10.1
 PS C:\> Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 127.0.0.1
 PS C:\> Set-TimeZone -Id "Bangladesh Standard Time"
 [[/term]]
+#explain
+- PowerShell **Run as Administrator** দিয়ে চালান।
+- `Rename-Computer` → domain তৈরির **আগে** নাম ঠিক করুন; পরে বদলানো ঝামেলা।
+- `New-NetIPAddress` → static IP, `/24` = 255.255.255.0।
+- DNS `127.0.0.1` → DC নিজেই DNS server হবে।
+#expected
+Restart-এর পরে `ipconfig`-এ 192.168.10.10।
 
-<h2>Step 2: Install AD DS and create the forest</h2>
+@step AD DS role install করে নতুন forest তৈরি করা
+#purpose
+Server-কে domain controller বানানো। নতুন company-র জন্য "new forest" তৈরি হয়, সাথে DNS-ও install হয়।
+#config
 [[term title="DC01 - promote to domain controller"]]
 PS C:\> Install-WindowsFeature AD-Domain-Services -IncludeManagementTools
 Success Restart Needed Exit Code      Feature Result
@@ -37,16 +68,24 @@ True    No             Success        {Active Directory Domain Services, Group P
 PS C:\> Install-ADDSForest -DomainName "office.local" -DomainNetbiosName "OFFICE" -InstallDns -SafeModeAdministratorPassword (Read-Host -AsSecureString "DSRM password")
 DSRM password: ************
 The target server will be configured as a domain controller and restarted when this operation is complete.
-Do you want to continue with this operation?
 [Y] Yes  [A] Yes to All  [N] No  [L] No to All  [S] Suspend  [?] Help (default is "Y"): Y
 [[/term]]
-<figure class="lab-fig"><img src="/images/blog/windows/01-sm-add-roles.svg" alt="GUI way, step 1: <strong>Server Manager → Manage → Add Roles and Features</strong>." loading="lazy"><figcaption>GUI way, step 1: <strong>Server Manager → Manage → Add Roles and Features</strong>.</figcaption></figure>
-<figure class="lab-fig"><img src="/images/blog/windows/02-adds-role.svg" alt="Step 2: tick <strong>Active Directory Domain Services</strong>, accept the management tools, then Next until Install." loading="lazy"><figcaption>Step 2: tick <strong>Active Directory Domain Services</strong>, accept the management tools, then Next until Install.</figcaption></figure>
-<figure class="lab-fig"><img src="/images/blog/windows/03-adds-new-forest.svg" alt="Step 3: click the yellow flag → <strong>Promote this server to a domain controller</strong> → <em>Add a new forest</em>, root domain <em>office.local</em>." loading="lazy"><figcaption>Step 3: click the yellow flag → <strong>Promote this server to a domain controller</strong> → <em>Add a new forest</em>, root domain <em>office.local</em>.</figcaption></figure>
-<p>The server restarts. Log in as <code>OFFICE\Administrator</code>. Store the DSRM password safely; you need it to repair Active Directory.</p>
+**GUI পদ্ধতি:**
+<figure class="lab-fig"><img src="/images/blog/windows/01-sm-add-roles.svg" alt="Server Manager: Manage, Add Roles and Features" loading="lazy"><figcaption><strong>Server Manager → Manage → Add Roles and Features</strong></figcaption></figure>
+<figure class="lab-fig"><img src="/images/blog/windows/02-adds-role.svg" alt="Select Active Directory Domain Services role" loading="lazy"><figcaption><strong>Active Directory Domain Services</strong> tick দিয়ে management tools সহ Install।</figcaption></figure>
+<figure class="lab-fig"><img src="/images/blog/windows/03-adds-new-forest.svg" alt="Deployment Configuration: Add a new forest office.local" loading="lazy"><figcaption>হলুদ flag → <strong>Promote this server to a domain controller → Add a new forest</strong>, Root domain <em>office.local</em>।</figcaption></figure>
+#explain
+- `Install-WindowsFeature` → role install (এখনো DC নয়)।
+- `Install-ADDSForest` → নতুন forest ও domain তৈরি করে DC বানায়।
+- **DSRM password** → Directory Services Restore Mode-এর password; AD repair-এ লাগে, নিরাপদে লিখে রাখুন।
+> tip: Real company-তে নিজের domain-এর subdomain (যেমন `ad.yourcompany.com`) ব্যবহার করা ভালো; `.local` lab-এর জন্য ঠিক আছে।
+#expected
+Server restart হবে; তারপর `OFFICE\Administrator` দিয়ে login করুন।
 
-<h2>Step 3: OUs that match the company</h2>
-<p>Organisational units hold users and computers so you can apply different policies to each department. Plan them around the company, for example one OU per office and a sub-OU per department.</p>
+@step Department অনুযায়ী OU তৈরি করা
+#purpose
+OU (Organizational Unit) হলো folder-এর মতো, যেখানে user ও computer রাখা হয়। আলাদা OU-তে আলাদা Group Policy দেওয়া যায়।
+#config
 [[term title="DC01 - organisational units"]]
 PS C:\> New-ADOrganizationalUnit -Name "Dhaka Office" -Path "DC=office,DC=local"
 PS C:\> "Accounts","HR","Sales","Computers" | ForEach-Object { New-ADOrganizationalUnit -Name $_ -Path "OU=Dhaka Office,DC=office,DC=local" }
@@ -60,26 +99,39 @@ HR
 Sales
 Computers
 [[/term]]
+#explain
+- `-Path "DC=office,DC=local"` → domain-এর root-এ OU।
+- `ForEach-Object` → একসাথে চারটা sub-OU।
+#expected
+Active Directory Users and Computers-এ Dhaka Office-এর নিচে চারটা OU।
 
-<h2>Step 4: Users and groups</h2>
-<p>Give permissions to groups, never to individual users. When someone joins Accounts, you add them to one group and they get every share and printer they need.</p>
+@step Group ও user তৈরি করা
+#purpose
+Permission সবসময় **group**-কে দিন, ব্যক্তিকে নয়। নতুন কর্মী এলে শুধু group-এ যোগ করলেই সব অনুমতি পাবে।
+#config
 [[term title="DC01 - one user and a group"]]
 PS C:\> New-ADGroup -Name "Accounts-Staff" -GroupScope Global -Path "OU=Accounts,OU=Dhaka Office,DC=office,DC=local"
 PS C:\> New-ADUser -Name "Karim Hasan" -GivenName Karim -Surname Hasan -SamAccountName karim -UserPrincipalName karim@office.local -Department Accounts -Path "OU=Accounts,OU=Dhaka Office,DC=office,DC=local" -AccountPassword (Read-Host -AsSecureString "Password") -ChangePasswordAtLogon $true -Enabled $true
-Password: **********
 PS C:\> Add-ADGroupMember -Identity "Accounts-Staff" -Members karim
 [[/term]]
+<figure class="lab-fig"><img src="/images/blog/windows/04-aduc-new-user.svg" alt="ADUC: New Object - User" loading="lazy"><figcaption>GUI: <strong>Tools → Active Directory Users and Computers</strong>, OU-তে right-click → <strong>New → User</strong>।</figcaption></figure>
+#explain
+- `SamAccountName` → login নাম (karim)।
+- `ChangePasswordAtLogon $true` → প্রথম login-এ user নিজের password দেবে।
+#expected
+Accounts OU-তে Karim Hasan ও Accounts-Staff group।
 
-<figure class="lab-fig"><img src="/images/blog/windows/04-aduc-new-user.svg" alt="GUI way: <strong>Tools → Active Directory Users and Computers</strong>, right-click the OU → <strong>New → User</strong>." loading="lazy"><figcaption>GUI way: <strong>Tools → Active Directory Users and Computers</strong>, right-click the OU → <strong>New → User</strong>.</figcaption></figure>
-<h3>Create many users from a CSV file</h3>
-<p>HR usually sends a staff list in Excel. Save it as <code>C:\staff.csv</code>:</p>
+@step CSV থেকে একসাথে অনেক user তৈরি করা
+#purpose
+HR সাধারণত Excel-এ staff list দেয়; একটা একটা করে user বানানো সময়সাপেক্ষ ও ভুলপ্রবণ।
+#config
+`C:\staff.csv` (Excel থেকে CSV হিসেবে save):
 <pre class="code"><code>First,Last,User,Dept
 Nusrat,Jahan,nusrat,HR
 Tanvir,Ahmed,tanvir,Sales
 Sadia,Islam,sadia,Accounts</code></pre>
 [[term title="DC01 - bulk import"]]
 PS C:\> $pw = Read-Host -AsSecureString "Temporary password"
-Temporary password: **********
 PS C:\> Import-Csv C:\staff.csv | ForEach-Object { New-ADUser -Name "$($_.First) $($_.Last)" -GivenName $_.First -Surname $_.Last -SamAccountName $_.User -UserPrincipalName "$($_.User)@office.local" -Department $_.Dept -Path "OU=$($_.Dept),OU=Dhaka Office,DC=office,DC=local" -AccountPassword $pw -ChangePasswordAtLogon $true -Enabled $true }
 PS C:\> Get-ADUser -Filter * -SearchBase "OU=Dhaka Office,DC=office,DC=local" | Select-Object Name, SamAccountName
 Name         SamAccountName
@@ -89,15 +141,27 @@ Nusrat Jahan nusrat
 Tanvir Ahmed tanvir
 Sadia Islam  sadia
 [[/term]]
+#explain
+`Import-Csv` প্রতিটা লাইন পড়ে, `$_.Dept` দিয়ে user সঠিক department OU-তে যায়।
+#expected
+সব user নিজ নিজ OU-তে।
 
-<h2>Step 5: Join PCs to the domain</h2>
-<p>On each PC, point DNS to the domain controller (or let DHCP do it, see Lab 2), then join. Moving the computer object into the right OU means department policies apply to it.</p>
+@step Client PC domain-এ join করা
+#purpose
+PC domain-এ যুক্ত হলে কর্মীরা domain account দিয়ে login করবে এবং Group Policy প্রয়োগ হবে।
+#config
 [[term title="PC-ACC01 - join the domain"]]
 PS C:\> Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 192.168.10.10
 PS C:\> Add-Computer -DomainName office.local -OUPath "OU=Computers,OU=Dhaka Office,DC=office,DC=local" -Credential OFFICE\Administrator -Restart
 [[/term]]
+#explain
+- PC-র DNS **অবশ্যই** DC01 হতে হবে, নাহলে domain খুঁজে পাবে না (সবচেয়ে সাধারণ ভুল)।
+- `-OUPath` → computer সরাসরি Computers OU-তে যাবে।
+- GUI: System → About → **Domain or workgroup** → Change → Domain: office.local।
+#expected
+Restart-এর পরে login screen-এ "Sign in to: OFFICE"; `OFFICE\karim` দিয়ে login।
 
-<h2>Verify</h2>
+@verify
 [[term title="DC01 - health checks"]]
 PS C:\> Get-ADComputer -Filter * | Select-Object Name
 Name
@@ -113,14 +177,35 @@ dns     Running
 kdc     Running
 netlogon Running
 [[/term]]
-<p><code>dcdiag /q</code> prints nothing when everything passes, which is exactly what you want to see.</p>
+- `dcdiag /q` কিছু না দেখালে মানে সব test pass।
+- PC-তে `whoami` → `office\karim`।
+- PC-তে `nltest /dsgetdc:office.local` → DC01 দেখাবে।
 
-<h2>Office checklist</h2>
-<ul class="checklist">
-  <li>Add a second domain controller as soon as the budget allows. One DC is a single point of failure.</li>
-  <li>Never use the Administrator account daily. Create a named admin account for each IT person.</li>
-  <li>Back up the system state of the DC with Windows Server Backup.</li>
-</ul>
-<p class="muted">Screens in this post are drawn illustrations of the Windows Server tools, made to show where to click. They can look slightly different between Windows Server 2019, 2022 and 2025.</p>
-HTML,
+**Lab সফল যদি:** PC domain-এ joined, domain user login করতে পারে এবং dcdiag কোনো error দেখায় না।
+
+@trouble
+Problem | Possible Cause | Solution
+"An Active Directory Domain Controller could not be contacted" | PC-র DNS DC01 নয় | PC-র DNS 192.168.10.10 দিন
+Domain join option নেই | Windows Home edition | Pro/Enterprise edition লাগবে
+Promote-এর সময় error | Static IP নেই বা নাম পরে বদলানো | Static IP দিয়ে আবার চেষ্টা করুন
+User login করতে পারে না | Account disabled বা password policy | `Enable-ADAccount`, password জটিলতা check
+
+@summary
+আমরা Windows Server-কে static IP দিয়ে DC01 নাম দিয়েছি, AD DS install করে office.local forest তৈরি করেছি, department অনুযায়ী OU, group ও user (CSV থেকে bulk) বানিয়েছি এবং client PC domain-এ join করেছি। Health check দিয়ে domain controller-এর অবস্থা verify করেছি।
+
+@outcomes
+- Domain Controller install ও configure করতে পারবেন
+- OU design করে user ও group manage করতে পারবেন
+- PowerShell দিয়ে bulk user তৈরি করতে পারবেন
+- PC domain join ও domain সমস্যা troubleshoot করতে পারবেন
+
+@practice
+- দ্বিতীয় server (DC02) যোগ করে additional domain controller বানান।
+- `Set-ADAccountPassword` দিয়ে একজন user-এর password reset করুন।
+- নিষ্ক্রিয় user খুঁজতে `Search-ADAccount -AccountInactive -TimeSpan 90` চালান।
+
+@seo
+description: Windows Server Active Directory domain setup বাংলায় step-by-step: domain controller, OU, user, CSV bulk import ও domain join, PowerShell ও GUI দিয়ে।
+keywords: Active Directory setup, Windows Server domain controller, AD DS install, OU user creation, domain join, Windows Server বাংলা
+LAB,
 ];
