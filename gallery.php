@@ -15,7 +15,6 @@ if ($demo) {
         ['src' => '/images/demo/security.svg',   'alt' => 'Cyber security lab'],
         ['src' => '/images/demo/web.svg',        'alt' => 'Web development project'],
         ['src' => '/images/demo/design.svg',     'alt' => 'Graphic design class'],
-        ['src' => '/images/demo/trainer.svg',    'alt' => 'Trainer portrait'],
     ];
 }
 

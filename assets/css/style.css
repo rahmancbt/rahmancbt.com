@@ -589,3 +589,37 @@ img[src^="/gallery/"] { object-position: 50% 40% !important; }
 @media (max-width: 680px) {
   .facts-row, .cert-cols, .skills { grid-template-columns: 1fr; }
 }
+
+/* Trainer portrait card */
+.portrait {
+  position: relative; aspect-ratio: 5 / 4; border-radius: 26px; overflow: hidden; box-shadow: var(--shadow-lg);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1rem; padding: 1.5rem; text-align: center;
+  background:
+    radial-gradient(circle at 50% 42%, rgb(34 211 238 / 35%), transparent 45%),
+    radial-gradient(circle at 15% 90%, rgb(249 115 22 / 30%), transparent 40%),
+    radial-gradient(rgb(255 255 255 / 9%) 1.5px, transparent 1.6px) 0 0 / 28px 28px,
+    linear-gradient(135deg, #0a1638, #1e2a6b);
+}
+.portrait img {
+  width: min(250px, 52%); aspect-ratio: 1; height: auto; object-fit: cover; object-position: 50% 20%; border-radius: 50%;
+  border: 6px solid #fff; box-shadow: 0 0 0 8px rgb(34 211 238 / 25%), 0 20px 40px -12px rgb(0 0 0 / 60%);
+}
+.portrait-name { margin: 0; color: #cbd5e1; font-size: 0.95rem; line-height: 1.4; display: flex; flex-direction: column; }
+.portrait-name strong { font-family: var(--display); color: #fff; font-size: 1.4rem; letter-spacing: -0.01em; }
+.p-chip {
+  position: absolute; padding: 0.35rem 0.9rem; border-radius: 999px; font-weight: 700; font-size: 0.88rem; color: #fff;
+  background: #0f1738; border: 2px solid var(--c, #22d3ee); box-shadow: 0 10px 20px -10px rgb(0 0 0 / 60%);
+  display: inline-flex; align-items: center; gap: 0.45rem;
+}
+.p-chip::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--c, #22d3ee); }
+.p1 { top: 12%; left: 7%; --c: #22d3ee; }
+.p2 { top: 10%; right: 7%; --c: #fbbf24; }
+.p3 { top: 48%; left: 5%; --c: #34d399; }
+.p4 { top: 46%; right: 5%; --c: #a78bfa; }
+@media (max-width: 680px) {
+  .portrait { aspect-ratio: auto; padding: 3.6rem 1rem 1.6rem; }
+  .portrait img { width: 190px; }
+  .p-chip { font-size: 0.78rem; padding: 0.25rem 0.7rem; }
+  .p1 { top: 14px; left: 12px; } .p2 { top: 14px; right: 12px; }
+  .p3 { top: auto; bottom: 30%; left: 10px; } .p4 { top: auto; bottom: 30%; right: 10px; }
+}

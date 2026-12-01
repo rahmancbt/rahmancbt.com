@@ -7,8 +7,11 @@ page_banner('About MD Abdur Rahman', 'Technical trainer and IT network professio
     <section class="section">
       <div class="wrap about-split">
         <div class="about-media reveal">
-          <img src="/images/demo/trainer.svg" alt="MD Abdur Rahman, technical trainer" loading="lazy">
-          <div class="about-badge"><?= icon('award') ?><span><strong>CCNA &middot; Network+ &middot; NSE 4</strong>Cisco, CompTIA, Fortinet, MikroTik</span></div>
+          <div class="portrait">
+            <span class="p-chip p1">CCNA</span><span class="p-chip p2">Network+</span><span class="p-chip p3">NSE 4</span><span class="p-chip p4">MTCNA</span>
+            <img src="/images/md-abdur-rahman.jpg" alt="MD Abdur Rahman" width="300" height="300" loading="lazy">
+            <p class="portrait-name"><strong>MD Abdur Rahman</strong>Technical Trainer &middot; IT Network Professional</p>
+          </div>
         </div>
         <div class="reveal">
           <p class="eyebrow">Who I am</p>

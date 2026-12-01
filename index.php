@@ -99,8 +99,11 @@ page_header('', 'MD Abdur Rahman trains people in networking, servers, cyber sec
     <section class="section section-alt">
       <div class="wrap about-split">
         <div class="about-media reveal">
-          <img src="/images/demo/trainer.svg" alt="MD Abdur Rahman, technical trainer" loading="lazy">
-          <div class="about-badge"><?= icon('users') ?><span><strong>Small batches</strong>Personal attention in class</span></div>
+          <div class="portrait">
+            <span class="p-chip p1">CCNA</span><span class="p-chip p2">Network+</span><span class="p-chip p3">NSE 4</span><span class="p-chip p4">MTCNA</span>
+            <img src="/images/md-abdur-rahman.jpg" alt="MD Abdur Rahman" width="300" height="300" loading="lazy">
+            <p class="portrait-name"><strong>MD Abdur Rahman</strong>Technical Trainer &middot; IT Network Professional</p>
+          </div>
         </div>
         <div class="reveal">
           <p class="eyebrow">Meet your trainer</p>
