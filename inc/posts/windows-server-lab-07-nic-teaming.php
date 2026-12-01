@@ -1,34 +1,55 @@
 <?php
 return [
-    'title'   => 'Windows Server Lab 7: NIC teaming for load balancing and failover',
+    'title'   => 'Windows Server Lab 7: NIC Teaming – Load Balancing ও Failover Configuration',
     'cat'     => 'windows',
     'date'    => '2026-11-26',
     'level'   => 'Intermediate',
     'time'    => '35 min lab',
     'image'   => '/images/blog/windows/19-new-nic-team.svg',
-    'summary' => 'Join two network cards into one team so the server survives a cable or switch-port failure and shares traffic across both links, plus Switch Embedded Teaming for Hyper-V hosts.',
-    'body'    => <<<'HTML'
-<p class="lead">A file server or Hyper-V host with one network cable is one loose plug away from stopping the whole office. NIC teaming combines two or more adapters into one logical adapter: if one link fails, traffic moves to the other in about a second, and while both work the load is shared.</p>
+    'diagram' => false,
+    'summary' => 'দুটো network card একসাথে team করে server-কে cable বা switch port নষ্ট হওয়া থেকে রক্ষা করা ও দুই link-এ traffic ভাগ করা; Hyper-V host-এর জন্য Switch Embedded Teaming (SET)।',
+    'lab'     => <<<'LAB'
+@overview
+একটা network cable-এ চলা file server বা Hyper-V host-এর plug আলগা হলেই পুরো office বন্ধ। **NIC teaming** দুই বা ততোধিক network adapter-কে একটা logical adapter বানায়: একটা link নষ্ট হলে প্রায় এক সেকেন্ডে traffic অন্যটায় যায়, আর দুটো চললে load ভাগ হয়।
 
-<h2>Which teaming mode?</h2>
-<div class="table-wrap"><table>
-  <tr><th>Mode</th><th>Switch configuration</th><th>Use when</th></tr>
-  <tr><td>Switch Independent</td><td>None</td><td>Most offices; adapters can go to two different switches</td></tr>
-  <tr><td>LACP</td><td>EtherChannel/LACP on the switch</td><td>Both adapters on one switch (or a stack) and you want the switch to balance incoming traffic too</td></tr>
-  <tr><td>Static</td><td>Static port-channel</td><td>Old switches without LACP</td></tr>
-</table></div>
-<p>Load balancing <strong>Dynamic</strong> is the recommended choice for almost every case.</p>
+@scenario
+Company-র file server FS01-এ দুটো network port আছে কিন্তু একটাই ব্যবহার হচ্ছে। গত মাসে cleaner-এর হাতে cable খুলে যাওয়ায় দুই ঘণ্টা কেউ file খুলতে পারেনি। IT admin চান দুই port একসাথে ব্যবহার করে redundancy আর বেশি throughput।
 
-<div class="warn"><strong>Hyper-V hosts:</strong> on Windows Server 2022 and 2025, the classic LBFO team cannot be used for a Hyper-V virtual switch. Use <strong>Switch Embedded Teaming (SET)</strong>, shown in Part 2. LBFO teaming is still fine for normal servers.</div>
+@objectives
+- Teaming mode ও load balancing mode বোঝা
+- GUI ও PowerShell দিয়ে LBFO team তৈরি করা
+- Team interface-এ IP দেওয়া
+- LACP mode-এর জন্য switch configure করা
+- Cable খুলে failover test করা
+- Hyper-V host-এ SET তৈরি করা
 
-<h2>Part 1: LBFO team on a file server</h2>
-<figure class="lab-fig"><img src="/images/blog/windows/18-local-server-nic-teaming.svg" alt="Server Manager Local Server with NIC Teaming Disabled link" loading="lazy"><figcaption>GUI way: <strong>Server Manager → Local Server</strong>, click <strong>Disabled</strong> next to <em>NIC Teaming</em>, then <strong>TASKS → New Team</strong>.</figcaption></figure>
-<figure class="lab-fig"><img src="/images/blog/windows/19-new-nic-team.svg" alt="New team dialog: team name, two adapters, Switch Independent, Dynamic" loading="lazy"><figcaption>Name the team, tick the two adapters, open <em>Additional properties</em> and choose <strong>Switch Independent</strong> and <strong>Dynamic</strong>.</figcaption></figure>
-<p>The PowerShell way:</p>
+@requirements
+- Windows Server 2019/2022/2025, কমপক্ষে ২টা network adapter
+- Lab-এ VM-এ দুটো virtual NIC যোগ করুন
+- LACP mode-এর জন্য managed switch (Cisco)
+
+@topology
+FS01-এর Ethernet0 ও Ethernet1 → office switch (সম্ভব হলে দুটো আলাদা switch-এ)। দুটো মিলে Team-LAN, IP 192.168.10.30।
+
+@table
+Mode | Switch configuration | কখন ব্যবহার
+Switch Independent | কিছু লাগে না | বেশিরভাগ office; দুই adapter দুই switch-এ যেতে পারে
+LACP | Switch-এ EtherChannel/LACP | দুই adapter একই switch বা stack-এ
+Static | Static port-channel | পুরনো switch যেখানে LACP নেই
+Load balancing: Dynamic | – | প্রায় সব ক্ষেত্রে recommended
+
+> warn: Windows Server 2022/2025-এ classic LBFO team Hyper-V virtual switch-এ ব্যবহার করা যায় না; Hyper-V host-এ Step 5-এর **SET** ব্যবহার করুন। সাধারণ server-এ LBFO ঠিক আছে।
+
+@step Adapter দেখা ও team তৈরি করা
+#purpose
+কোন adapter team-এ যাবে তা আগে নিশ্চিত হওয়া, তারপর team বানানো।
+#config
+<figure class="lab-fig"><img src="/images/blog/windows/18-local-server-nic-teaming.svg" alt="Server Manager Local Server, NIC Teaming Disabled" loading="lazy"><figcaption>GUI: <strong>Server Manager → Local Server</strong>, NIC Teaming-এর পাশে <strong>Disabled</strong>-এ click → <strong>TASKS → New Team</strong>।</figcaption></figure>
+<figure class="lab-fig"><img src="/images/blog/windows/19-new-nic-team.svg" alt="New team: name, adapters, Switch Independent, Dynamic" loading="lazy"><figcaption>Team name, দুই adapter tick, <em>Additional properties</em>-এ <strong>Switch Independent</strong> ও <strong>Dynamic</strong>।</figcaption></figure>
+PowerShell পদ্ধতি:
 [[term title="FS01 - create the team"]]
 PS C:\> Get-NetAdapter | Format-Table Name, InterfaceDescription, Status, LinkSpeed
 Name      InterfaceDescription                    Status LinkSpeed
-----      --------------------                    ------ ---------
 Ethernet0 Intel(R) Ethernet Connection I219-LM    Up     1 Gbps
 Ethernet1 Intel(R) I210 Gigabit Network Connection Up     1 Gbps
 PS C:\> New-NetLbfoTeam -Name "Team-LAN" -TeamMembers "Ethernet0","Ethernet1" -TeamingMode SwitchIndependent -LoadBalancingAlgorithm Dynamic -Confirm:$false
@@ -38,19 +59,34 @@ TeamingMode            : SwitchIndependent
 LoadBalancingAlgorithm : Dynamic
 Status                 : Up
 [[/term]]
-<p>The team appears as a new adapter called <em>Team-LAN</em>. Move the IP settings onto it:</p>
+#explain
+- `-TeamingMode SwitchIndependent` → switch-এ কিছু করতে হয় না।
+- `-LoadBalancingAlgorithm Dynamic` → traffic flow অনুযায়ী দুই adapter-এ ভাগ।
+#expected
+"Team-LAN" নামে নতুন adapter, Status Up।
+
+@step Team interface-এ IP দেওয়া
+#purpose
+Team তৈরি হলে আগের adapter-এর IP চলে যায়; IP এখন team interface-এ দিতে হয়।
+#config
 [[term title="FS01 - IP on the team"]]
 PS C:\> New-NetIPAddress -InterfaceAlias "Team-LAN" -IPAddress 192.168.10.30 -PrefixLength 24 -DefaultGateway 192.168.10.1
 PS C:\> Set-DnsClientServerAddress -InterfaceAlias "Team-LAN" -ServerAddresses 192.168.10.10
 PS C:\> Get-NetLbfoTeamMember | Format-Table Name, Team, AdministrativeMode, OperationalStatus
 Name      Team     AdministrativeMode OperationalStatus
-----      ----     ------------------ -----------------
 Ethernet0 Team-LAN Active             Active
 Ethernet1 Team-LAN Active             Active
 [[/term]]
+> warn: Remote desktop দিয়ে করলে IP বদলানোর সময় connection কাটতে পারে; console থেকে করুন।
+#explain
+দুই member **Active/Active** মানে দুটোই traffic বহন করছে।
+#expected
+Server 192.168.10.30-এ ping হবে।
 
-<h3>LACP mode: configure the switch too</h3>
-<p>If you choose <code>-TeamingMode Lacp</code>, both switch ports must be in an LACP port-channel (see CCNA Lab 8):</p>
+@step (Optional) LACP mode-এর জন্য switch configure করা
+#purpose
+`-TeamingMode Lacp` দিলে switch-এর দুই port একটা LACP port-channel-এ থাকতে হবে, নাহলে link আসবে না।
+#config
 [[term title="Cisco switch - LACP for the server"]]
 SW1(config)# interface range g1/0/10 - 11
 SW1(config-if-range)# description FS01 team
@@ -59,45 +95,86 @@ SW1(config-if-range)# switchport access vlan 10
 SW1(config-if-range)# channel-group 10 mode active
 SW1(config-if-range)# end
 [[/term]]
+#explain
+`channel-group 10 mode active` → switch-এ LACP (CCNA Lab 8-এর মতো)।
+#expected
+`show etherchannel summary`-এ দুই port bundled।
 
-<h2>Test the failover</h2>
-<p>Start a continuous ping from a PC, then pull one cable (or disable one adapter). You should lose at most one reply.</p>
+@step Failover test করা
+#purpose
+Team সত্যিই একটা link হারালে কাজ চালিয়ে যায় কিনা নিশ্চিত হওয়া।
+#config
+একটা PC থেকে `ping -t 192.168.10.30` চালু রাখুন, তারপর server-এ:
 [[term title="FS01 - simulate a cable failure"]]
 PS C:\> Disable-NetAdapter -Name "Ethernet0" -Confirm:$false
 PS C:\> Get-NetLbfoTeam | Format-Table Name, Status
 Name     Status
-----     ------
 Team-LAN Degraded
 PS C:\> Enable-NetAdapter -Name "Ethernet0"
 [[/term]]
 [[term title="PC-ACC01 - ping during the test"]]
 C:\> ping -t 192.168.10.30
 Reply from 192.168.10.30: bytes=32 time<1ms TTL=128
-Reply from 192.168.10.30: bytes=32 time<1ms TTL=128
 Request timed out.
 Reply from 192.168.10.30: bytes=32 time<1ms TTL=128
-Reply from 192.168.10.30: bytes=32 time<1ms TTL=128
 [[/term]]
-<p><em>Degraded</em> means the team still works with one member. Monitor this status: a degraded team gives no warning to users, so nobody notices until the second cable fails.</p>
+#explain
+**Degraded** মানে একটা member দিয়ে team চলছে। User কিছু টের পায় না, তাই এই status monitor করা জরুরি; নাহলে দ্বিতীয় cable নষ্ট না হওয়া পর্যন্ত কেউ জানবে না।
+#expected
+সর্বোচ্চ একটা ping miss।
 
-<h2>Part 2: Switch Embedded Teaming on a Hyper-V host</h2>
-<p>SET builds the team inside the Hyper-V virtual switch. All physical adapters must be the same model and speed.</p>
+@step Hyper-V host-এ Switch Embedded Teaming (SET)
+#purpose
+Hyper-V host-এ team virtual switch-এর ভেতরে বানাতে হয়।
+#config
 [[term title="HV01 - SET switch"]]
 PS C:\> New-VMSwitch -Name "SET-Switch" -NetAdapterName "Ethernet0","Ethernet1" -EnableEmbeddedTeaming $true -AllowManagementOS $true
 PS C:\> Set-VMSwitchTeam -Name "SET-Switch" -LoadBalancingAlgorithm Dynamic
-PS C:\> Get-VMSwitchTeam -Name "SET-Switch" | Format-List Name, NetAdapterInterfaceDescription, TeamingMode, LoadBalancingAlgorithm
-Name                           : SET-Switch
-NetAdapterInterfaceDescription : {Intel(R) Ethernet 10G 2P X710, Intel(R) Ethernet 10G 2P X710 #2}
-TeamingMode                    : SwitchIndependent
-LoadBalancingAlgorithm         : Dynamic
+PS C:\> Get-VMSwitchTeam -Name "SET-Switch" | Format-List Name, TeamingMode, LoadBalancingAlgorithm
+Name                   : SET-Switch
+TeamingMode            : SwitchIndependent
+LoadBalancingAlgorithm : Dynamic
 [[/term]]
+#explain
+SET-এ সব adapter একই model ও speed হতে হয়; SET শুধু Switch Independent mode সমর্থন করে।
+#expected
+VM-গুলো SET-Switch ব্যবহার করবে এবং দুই link-এর redundancy পাবে।
 
-<ul class="checklist">
-  <li>Connect team members to two different switches when you can; then a whole switch can fail.</li>
-  <li>One team does not make one connection faster: a single file copy still uses one link. Many users together use both.</li>
-  <li>Document which switch port each adapter uses.</li>
-</ul>
+@verify
+[[term title="FS01 - team status"]]
+PS C:\> Get-NetLbfoTeam | Format-Table Name, TeamingMode, LoadBalancingAlgorithm, Status
+Name     TeamingMode       LoadBalancingAlgorithm Status
+Team-LAN SwitchIndependent Dynamic                Up
+[[/term]]
+- Status **Up**, দুই member **Active**।
+- এক adapter disable → status **Degraded**, ping প্রায় নিরবচ্ছিন্ন।
+- আবার enable → **Up**।
 
-<p class="muted">Screens in this post are drawn illustrations of the Windows Server tools, made to show where to click.</p>
-HTML,
+**Lab সফল যদি:** একটা link হারালেও server reachable থাকে।
+
+@trouble
+Problem | Possible Cause | Solution
+LACP team down | Switch-এ port-channel নেই | Switch-এ `channel-group ... mode active`
+Hyper-V switch তৈরি হয় না | LBFO team-এর উপর vSwitch | SET ব্যবহার করুন
+Speed বাড়েনি | একটা file copy একটা link-ই ব্যবহার করে | স্বাভাবিক; অনেক user একসাথে দুই link ব্যবহার করে
+IP নেই | IP আগের adapter-এ ছিল | Team-LAN-এ IP দিন
+
+@summary
+আমরা দুটো adapter দিয়ে Switch Independent + Dynamic mode-এ LBFO team বানিয়েছি, team interface-এ IP দিয়েছি, LACP-এর জন্য switch configuration দেখেছি, cable খুলে failover test করেছি এবং Hyper-V host-এর জন্য SET তৈরি করেছি।
+
+@outcomes
+- NIC teaming mode বেছে নিয়ে configure করতে পারবেন
+- LBFO ও SET-এর পার্থক্য বুঝবেন
+- Server ও switch-এর LACP মিলিয়ে configure করতে পারবেন
+- Failover test ও team monitoring করতে পারবেন
+
+@practice
+- একটা adapter-কে standby (`Set-NetLbfoTeamMember -AdministrativeMode Standby`) বানিয়ে active/standby team করুন।
+- Team-এ VLAN interface (`Add-NetLbfoTeamNic -VlanID 20`) যোগ করুন।
+- Degraded হলে email পাঠানোর একটা scheduled script লিখুন।
+
+@seo
+description: Windows Server NIC teaming বাংলায় step-by-step: LBFO team, Switch Independent, LACP, Dynamic load balancing, failover test ও Hyper-V SET।
+keywords: NIC teaming Windows Server, LBFO, Switch Embedded Teaming, LACP, load balancing failover, Windows Server বাংলা
+LAB,
 ];
