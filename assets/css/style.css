@@ -897,3 +897,17 @@ a.chip-soft:hover { background: var(--primary); color: #fff; }
 .course-labs .cl-time { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--muted); font-size: 0.82rem; }
 .course-labs .cl-time svg { width: 14px; height: 14px; }
 @media (max-width: 760px) { .course-labs { grid-template-columns: 1fr; } .course-labs a { grid-template-columns: 1fr; } .course-labs .chip { grid-row: auto; justify-self: start; } }
+
+/* ---------------- Training page: category overview ---------------- */
+.cat-sec { margin-top: 2.6rem; }
+.cat-sec:first-of-type { margin-top: 0.5rem; }
+.cat-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.1rem; padding-bottom: 0.7rem; border-bottom: 1px solid var(--line); }
+.cat-head h2 { margin: 0; font-size: clamp(1.3rem, 2.4vw, 1.7rem); display: flex; align-items: baseline; gap: 0.7rem; flex-wrap: wrap; }
+.cat-count { font-size: 0.9rem; font-weight: 700; color: var(--accent-2); font-family: var(--display); }
+.btn-sm { padding: 0.5rem 1rem; font-size: 0.85rem; }
+.cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.3rem; }
+@media (max-width: 1100px) { .cat-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 620px) { .cat-grid { grid-template-columns: 1fr; } }
+.cat-grid .post-body { padding: 1.1rem 1.2rem; }
+.cat-grid .post-body h3 { font-size: 1.05rem; }
+.cat-grid .post-body > p:not(.meta) { font-size: 0.9rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
