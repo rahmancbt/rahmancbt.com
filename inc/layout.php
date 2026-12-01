@@ -92,6 +92,7 @@ function page_header(string $title, string $desc, string $active = '', array $op
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= e($full) ?></title>
   <meta name="description" content="<?= e($desc) ?>">
+  <?php if (!empty($opt['keywords'])): ?><meta name="keywords" content="<?= e(implode(', ', $opt['keywords'])) ?>"><?php endif; ?>
   <meta property="og:title" content="<?= e($full) ?>">
   <meta property="og:description" content="<?= e($desc) ?>">
   <meta name="theme-color" content="#0b1640">

@@ -21,7 +21,8 @@ if (count($after) < 3) {
 }
 $related = array_intersect_key($POSTS, array_flip($after));
 
-page_header($p['title'], $p['summary'], 'blog');
+$seo = isset($p['lab']) ? lab_seo($p) : ['description' => $p['summary'], 'keywords' => []];
+page_header($p['title'], $seo['description'], 'blog', ['keywords' => $seo['keywords']]);
 ?>
     <section class="banner banner-post">
       <img class="banner-bg" src="<?= e($p['image']) ?>" alt="" aria-hidden="true">
@@ -43,11 +44,15 @@ page_header($p['title'], $p['summary'], 'blog');
     <section class="section">
       <div class="wrap narrow">
         <article class="prose">
+          <?php if (isset($p['lab'])): ?>
+          <?= render_lab($p) ?>
+          <?php else: ?>
           <figure class="lab-fig">
             <img src="<?= e($p['image']) ?>" alt="<?= e($p['image_alt'] ?? ('Diagram: ' . $p['title'])) ?>">
             <figcaption><?= e($p['image_caption'] ?? 'Lab diagram') ?></figcaption>
           </figure>
           <?= render_post_body($p['body']) ?>
+          <?php endif; ?>
 
           <nav class="post-nav" aria-label="More in <?= e($p['tag']) ?>">
             <?php if ($prev): ?><a class="pn-prev" href="/blog/<?= e($prev) ?>"><small><?= icon('left') ?> Previous</small><?= e($POSTS[$prev]['title']) ?></a><?php else: ?><span></span><?php endif; ?>

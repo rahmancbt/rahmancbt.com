@@ -22,6 +22,8 @@ $POST_CATS = [
     'networking' => 'Networking',
 ];
 
+require_once __DIR__ . '/lab.php';
+
 $POSTS = [];
 foreach (glob(__DIR__ . '/posts/*.php') as $file) {
     $p = require $file;
