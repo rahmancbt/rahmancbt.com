@@ -46,6 +46,8 @@ lines without a prompt are shown as output
 ```
 
 Lab diagrams are drawn by `tools/make_blog_images.py` (run `python3 tools/make_blog_images.py`) into `images/blog/`.
+The MikroTik MTCNA/MTCRE lab diagrams and Winbox step pictures are drawn by `tools/make_mtc_images.py` into `images/blog/` and `images/blog/winbox/` (illustrations of the Winbox screens, not screenshots).
+A course page lists its free labs automatically; the course → blog category map is `$LAB_CATS` in `course.php`.
 You can also replace any diagram with a real photo and point the post's `image` at it.
 
 ## Registration form spam protection

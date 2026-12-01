@@ -67,6 +67,33 @@ page_header($c['title'], $c['summary'], 'courses');
     </section>
 
     <?php
+    // Free lab tutorials on the blog that belong to this course, in lab order.
+    require_once __DIR__ . '/inc/posts.php';
+    $LAB_CATS = ['cisco-ccna' => ['ccna'], 'cisco-ccnp-enterprise' => ['ccnp'], 'mikrotik-mtcna' => ['mtcna', 'mtcre', 'mikrotik'],
+                 'windows-server' => ['windows'], 'redhat-rhcsa' => ['rhcsa'], 'linux-server' => ['rhcsa'], 'aws-cloud' => ['aws'],
+                 'cyber-security-fundamentals' => ['security'], 'ethical-hacking' => ['security'], 'digital-marketing' => ['marketing']];
+    $courseLabs = array_filter($POSTS, fn($p) => in_array($p['cat'], $LAB_CATS[$slug] ?? [], true));
+    if ($courseLabs): ?>
+    <section class="section">
+      <div class="wrap">
+        <header class="sec-head sec-head-row reveal">
+          <div>
+            <p class="eyebrow">Free practice labs</p>
+            <h2><?= count($courseLabs) ?> step-by-step labs for this course</h2>
+            <p>Real commands and screen-by-screen pictures. Try them before or after each class.</p>
+          </div>
+          <a class="btn btn-outline" href="/blog?cat=<?= e(reset($courseLabs)['cat']) ?>">Open in the blog <?= icon('arrow') ?></a>
+        </header>
+        <ol class="course-labs">
+          <?php foreach ($courseLabs as $ps => $p): ?>
+          <li><a href="/blog/<?= e($ps) ?>"><span class="chip chip-soft"><?= e($p['tag']) ?></span><strong><?= e($p['title']) ?></strong><span class="cl-time"><?= icon('clock') ?> <?= e($p['time'] ?? '') ?></span></a></li>
+          <?php endforeach; ?>
+        </ol>
+      </div>
+    </section>
+    <?php endif; ?>
+
+    <?php
     $related = array_filter($COURSES, fn($x, $s) => $x['group'] === $c['group'] && $s !== $slug, ARRAY_FILTER_USE_BOTH);
     if ($related): ?>
     <section class="section section-alt">

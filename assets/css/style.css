@@ -887,3 +887,13 @@ a.chip-soft:hover { background: var(--primary); color: #fff; }
   .mosaic-4 .m-big { grid-column: span 2; grid-row: auto; }
   .mosaic-4 a:nth-child(4) { grid-column: span 2; }
 }
+
+/* Course page: list of free labs */
+.course-labs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.7rem 1rem; counter-reset: cl; }
+.course-labs a { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; gap: 0.2rem 0.8rem; align-items: center; padding: 0.85rem 1rem; background: #fff; border: 1px solid var(--line); border-radius: 14px; color: var(--ink); transition: border-color .2s, box-shadow .2s, transform .2s; }
+.course-labs a:hover { border-color: #c7d2fe; box-shadow: var(--shadow); transform: translateY(-2px); color: var(--ink); }
+.course-labs .chip { grid-row: span 2; align-self: start; }
+.course-labs strong { font-size: 0.95rem; line-height: 1.4; }
+.course-labs .cl-time { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--muted); font-size: 0.82rem; }
+.course-labs .cl-time svg { width: 14px; height: 14px; }
+@media (max-width: 760px) { .course-labs { grid-template-columns: 1fr; } .course-labs a { grid-template-columns: 1fr; } .course-labs .chip { grid-row: auto; justify-self: start; } }
