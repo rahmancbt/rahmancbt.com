@@ -31,6 +31,7 @@ $GROUP_IMAGES = [
 $COURSE_IMAGES = [
     'graphic-design' => '/images/demo/design.svg',
     'linux-server'   => '/images/demo/lab.svg',
+    'redhat-rhcsa'   => '/images/blog/rhcsa/rhcsa-course.svg',
 ];
 
 // Short line under each subject on the home page.

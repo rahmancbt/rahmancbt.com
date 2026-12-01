@@ -802,3 +802,5 @@ a.chip-soft:hover { background: var(--primary); color: #fff; }
 .banner-post .banner-bg { opacity: .35; filter: blur(4px); transform: scale(1.05); }
 .banner-post::after { background: linear-gradient(90deg, rgb(7 13 40 / 96%) 0%, rgb(7 13 40 / 86%) 55%, rgb(7 13 40 / 70%) 100%); }
 .prose p code, .prose li code, .prose td code, .tip code, .warn code { overflow-wrap: anywhere; word-break: break-word; white-space: normal; }
+.banner-course .banner-bg { opacity: .35; filter: blur(4px); transform: scale(1.05); }
+.banner-course::after { background: linear-gradient(90deg, rgb(7 13 40 / 96%) 0%, rgb(7 13 40 / 86%) 55%, rgb(7 13 40 / 70%) 100%); }
