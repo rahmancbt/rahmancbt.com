@@ -2,6 +2,7 @@
 require __DIR__ . '/inc/layout.php';
 require __DIR__ . '/inc/slides.php';
 require __DIR__ . '/inc/posts.php';
+require __DIR__ . '/inc/certificates.php';
 
 $featured = ['cisco-ccna', 'linux-server', 'aws-cloud', 'cyber-security-fundamentals', 'web-development', 'digital-marketing'];
 $counts = array_count_values(array_column($COURSES, 'group'));
@@ -49,6 +50,28 @@ page_header('', 'Rahman trains people in networking, servers, cyber security, cl
         </ul>
       </div>
     </section>
+
+    <?php $homeCerts = array_values(array_filter($CERTIFICATES, fn($c) => $c['home'])); ?>
+    <?php if ($homeCerts): ?>
+    <section class="certs" aria-labelledby="certs-title">
+      <div class="wrap certs-head">
+        <h2 id="certs-title"><?= icon('award') ?> Trainer certifications</h2>
+        <a class="more" href="/gallery#certificates">View all <?= icon('arrow') ?></a>
+      </div>
+      <div class="cert-track-wrap">
+        <ul class="cert-track">
+          <?php foreach ([0, 1] as $copy): foreach ($homeCerts as $c): ?>
+          <li<?= $copy ? ' aria-hidden="true"' : '' ?>>
+            <a href="/gallery#certificates"<?= $copy ? ' tabindex="-1"' : '' ?>>
+              <img src="/images/certificates/<?= e($c['file']) ?>-thumb.jpg" alt="<?= $copy ? '' : e($c['title'] . ' certificate') ?>" loading="lazy" width="180" height="138">
+              <span><strong><?= e($c['title']) ?></strong><?= e($c['issuer']) ?> &middot; <?= e($c['year']) ?></span>
+            </a>
+          </li>
+          <?php endforeach; endforeach; ?>
+        </ul>
+      </div>
+    </section>
+    <?php endif; ?>
 
     <section class="section">
       <div class="wrap">

@@ -522,3 +522,43 @@ code { font-family: var(--mono); font-size: 0.9em; background: #eef2ff; color: v
 
 /* Real photos are centred when cropped (demo art leans right). */
 img[src^="/gallery/"] { object-position: 50% 40% !important; }
+
+/* Certificate strip (home) */
+.certs { padding: 2.6rem 0 0.5rem; }
+.certs-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.certs-head h2 { display: flex; align-items: center; gap: 0.6rem; font-size: 1.25rem; margin: 0; }
+.certs-head h2 .i { color: var(--accent-2); }
+.cert-track-wrap {
+  overflow: hidden; padding: 0.6rem 0 1rem;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.cert-track { list-style: none; margin: 0; padding: 0; display: flex; gap: 1rem; width: max-content; animation: cert-scroll 38s linear infinite; }
+.cert-track-wrap:hover .cert-track, .cert-track-wrap:focus-within .cert-track { animation-play-state: paused; }
+@keyframes cert-scroll { to { transform: translateX(calc(-50% - 0.5rem)); } }
+.cert-track a {
+  display: flex; align-items: center; gap: 0.9rem; width: 340px; padding: 0.6rem 0.9rem 0.6rem 0.6rem;
+  background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow-sm); color: var(--muted);
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+.cert-track a:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: #c7d2fe; color: var(--muted); }
+.cert-track img { width: 112px; height: 82px; object-fit: cover; object-position: top; border-radius: 10px; border: 1px solid var(--line); flex: none; }
+.cert-track span { display: flex; flex-direction: column; font-size: 0.85rem; line-height: 1.35; }
+.cert-track strong { color: var(--ink); font-size: 0.93rem; margin-bottom: 0.2rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .cert-track-wrap { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .cert-track { animation: none; }
+  .cert-track li[aria-hidden="true"] { display: none; }
+}
+@media (max-width: 680px) {
+  .cert-track a { width: 280px; }
+  .cert-track img { width: 92px; height: 68px; }
+}
+
+/* Gallery groups */
+.filters a.filter { text-decoration: none; }
+.gal-group + .gal-group { margin-top: 3.6rem; }
+.gallery-certs a { aspect-ratio: 4 / 3; background: #fff; border: 1px solid var(--line); }
+.gallery-certs img { object-fit: contain !important; object-position: center !important; padding: 6px; }
+.cert-cap { margin: 0.7rem 0.2rem 0; display: flex; flex-direction: column; line-height: 1.4; font-size: 0.92rem; color: var(--muted); }
+.cert-cap strong { color: var(--ink); }
