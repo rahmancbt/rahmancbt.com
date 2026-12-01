@@ -217,13 +217,13 @@ N = lambda t, x, y, label='', sub=(), **k: dict(type=t, x=x, y=y, label=label, s
 L = lambda a, b, **k: dict(a=a, b=b, **k)
 
 # ============================================================== CCNA / CCNP
-make('ccna-lab-01-basic-device-setup-ssh', 'CCNA Lab 1', 'Basic router and switch setup with SSH', 'Hostname, passwords, banner, SSH v2 and saving the configuration',
+make('ccna-lab-01-basic-device-setup-ssh', 'CCNA Lab 3', 'Basic router and switch setup with SSH', 'Hostname, passwords, banner, SSH v2 and saving the configuration',
      {'pc': N('laptop', 300, 560, 'Admin PC', ['192.168.10.10/24']),
       'sw': N('switch', 800, 560, 'SW1', ['VLAN 1: 192.168.10.2']),
       'r1': N('router', 1300, 560, 'R1', ['G0/0: 192.168.10.1'])},
      [L('pc', 'sw', lb='Fa0/1'), L('sw', 'r1', la='Gi0/1', lb='G0/0', mid='SSH v2 only', mc='#34d399')])
 
-make('ccna-lab-02-vlans-and-trunks', 'CCNA Lab 2', 'VLANs and 802.1Q trunks', 'Two switches, two departments, one trunk link',
+make('ccna-lab-02-vlans-and-trunks', 'CCNA Lab 4', 'VLANs and 802.1Q trunks', 'Two switches, two departments, one trunk link',
      {'sw1': N('switch', 520, 420, 'SW1', lp='above'), 'sw2': N('switch', 1080, 420, 'SW2', lp='above'),
       'p1': N('pc', 330, 700, 'PC1', ['VLAN 10 SALES', '192.168.10.11'], subc='#67e8f9'),
       'p2': N('pc', 700, 700, 'PC2', ['VLAN 20 ACCOUNTS', '192.168.20.11'], subc='#fbbf24'),
@@ -232,14 +232,14 @@ make('ccna-lab-02-vlans-and-trunks', 'CCNA Lab 2', 'VLANs and 802.1Q trunks', 'T
      [L('sw1', 'sw2', style='trunk', la='Gi0/1', lb='Gi0/1', mid='802.1Q trunk · native VLAN 99'),
       L('sw1', 'p1', la='Fa0/1'), L('sw1', 'p2', la='Fa0/2'), L('sw2', 'p3', la='Fa0/1'), L('sw2', 'p4', la='Fa0/2')])
 
-make('ccna-lab-03-router-on-a-stick', 'CCNA Lab 3', 'Inter-VLAN routing: router-on-a-stick', 'One router port, three sub-interfaces, VLANs that can talk',
+make('ccna-lab-03-router-on-a-stick', 'CCNA Lab 5', 'Inter-VLAN routing: router-on-a-stick', 'One router port, three sub-interfaces, VLANs that can talk',
      {'r1': N('router', 800, 300, 'R1', ['G0/0.10  192.168.10.1', 'G0/0.20  192.168.20.1'], lp='right'),
       'sw': N('switch', 800, 540, 'SW1', lp='right'),
       'p1': N('pc', 470, 740, 'PC1', ['VLAN 10 · 192.168.10.10', 'gateway 192.168.10.1'], subc='#67e8f9'),
       'p2': N('pc', 1130, 740, 'PC2', ['VLAN 20 · 192.168.20.10', 'gateway 192.168.20.1'], subc='#fbbf24')},
      [L('r1', 'sw', style='trunk', la='G0/0', lb='Gi0/1', mid='trunk'), L('sw', 'p1', la='Fa0/1', ta=.4), L('sw', 'p2', la='Fa0/2', ta=.4)])
 
-make('ccna-lab-04-static-and-default-routes', 'CCNA Lab 4', 'Static, default and floating routes', 'Three routers, a primary path and a backup path',
+make('ccna-lab-04-static-and-default-routes', 'CCNA Lab 6', 'Static, default and floating routes', 'Three routers, a primary path and a backup path',
      {'r1': N('router', 360, 470, 'R1', lp='left'), 'r2': N('router', 800, 290, 'R2', lp='above'), 'r3': N('router', 1240, 470, 'R3 (ISP)', lp='right'),
       'pa': N('pc', 360, 730, 'PC-A', ['192.168.1.10/24']), 'pb': N('pc', 800, 560, 'PC-B', ['LAN 192.168.2.0/24', '192.168.2.10']),
       'net': N('cloud', 1240, 740, text='Internet', label='', sub=['R3 Lo0: 8.8.8.8'])},
@@ -247,7 +247,7 @@ make('ccna-lab-04-static-and-default-routes', 'CCNA Lab 4', 'Static, default and
       L('r1', 'r3', style='wan', mid='backup 10.0.13.0/30', mc='#fb923c', tm=.27),
       L('r1', 'pa', mid='192.168.1.0/24', mc='#67e8f9'),  L('r2', 'pb'), L('r3', 'net')])
 
-make('ccna-lab-05-ospf-single-area', 'CCNA Lab 5', 'OSPFv2 in a single area', 'Three routers learn every network automatically',
+make('ccna-lab-05-ospf-single-area', 'CCNA Lab 7', 'OSPFv2 in a single area', 'Three routers learn every network automatically',
      {'r1': N('router', 430, 360, 'R1', ['RID 1.1.1.1'], lp='above'), 'r2': N('router', 1170, 360, 'R2', ['RID 2.2.2.2'], lp='above'),
       'r3': N('router', 800, 600, 'R3', ['RID 3.3.3.3'], lp='right'),
       'p1': N('pc', 200, 600, 'LAN 1', ['192.168.1.0/24']), 'p2': N('pc', 1400, 600, 'LAN 2', ['192.168.2.0/24']),
@@ -256,7 +256,7 @@ make('ccna-lab-05-ospf-single-area', 'CCNA Lab 5', 'OSPFv2 in a single area', 'T
       L('r1', 'p1'), L('r2', 'p2'), L('r3', 'p3')],
      [dict(box=(120, 220, 1360, 650), label='OSPF Area 0', color='#22d3ee')])
 
-make('ccna-lab-06-dhcp-and-nat-pat', 'CCNA Lab 6', 'DHCP server and NAT/PAT on a router', 'Give out addresses, share one public IP, publish a web server',
+make('ccna-lab-06-dhcp-and-nat-pat', 'CCNA Lab 8', 'DHCP server and NAT/PAT on a router', 'Give out addresses, share one public IP, publish a web server',
      {'p1': N('pc', 290, 330, 'PC1', ['DHCP client'], lp='left'), 'p2': N('pc', 290, 560, 'PC2', ['DHCP client'], lp='left'),
       'web': N('server', 290, 780, 'Web server', ['192.168.10.5 (static)'], lp='right'),
       'sw': N('switch', 680, 560, 'SW1', lp='above'),
@@ -265,7 +265,7 @@ make('ccna-lab-06-dhcp-and-nat-pat', 'CCNA Lab 6', 'DHCP server and NAT/PAT on a
      [L('p1', 'sw'), L('p2', 'sw'), L('web', 'sw'), L('sw', 'r1', lb='G0/0'),
       L('r1', 'isp', style='wan', la='G0/1', mid='203.0.113.0/30', mc='#fb923c')])
 
-make('ccna-lab-07-access-control-lists', 'CCNA Lab 7', 'Standard and extended ACLs', 'Guests get the internet only, and only the admin PC can SSH',
+make('ccna-lab-07-access-control-lists', 'CCNA Lab 9', 'Standard and extended ACLs', 'Guests get the internet only, and only the admin PC can SSH',
      {'r1': N('router', 800, 520, 'R1', lp='right'),
       'st': N('pc', 380, 320, 'Staff LAN', ['192.168.10.0/24', 'admin PC .50'], lp='left'),
       'gu': N('laptop', 380, 720, 'Guest Wi-Fi', ['192.168.20.0/24'], lp='left'),
@@ -274,7 +274,7 @@ make('ccna-lab-07-access-control-lists', 'CCNA Lab 7', 'Standard and extended AC
      [L('r1', 'st', la='G0/0'), L('r1', 'gu', la='G0/1', mid='ACL GUEST-IN (in)', mc='#f87171'),
       L('r1', 'sv', la='G0/2'), L('r1', 'net', style='wan', la='G0/3')])
 
-make('ccna-lab-08-etherchannel-and-stp', 'CCNA Lab 8', 'EtherChannel (LACP) and Rapid PVST+', 'Two links act as one, and the root bridge is chosen on purpose',
+make('ccna-lab-08-etherchannel-and-stp', 'CCNA Lab 10', 'EtherChannel (LACP) and Rapid PVST+', 'Two links act as one, and the root bridge is chosen on purpose',
      {'d1': N('l3switch', 500, 330, 'DSW1', ['root bridge', 'VLAN 10, 20'], lp='left', subc='#34d399'),
       'd2': N('l3switch', 1100, 330, 'DSW2', ['secondary root'], lp='right'),
       'a1': N('switch', 800, 560, 'ASW1', ['PortFast + BPDU Guard'], lp='right', subc='#fbbf24'),

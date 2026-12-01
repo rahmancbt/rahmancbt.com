@@ -1,6 +1,6 @@
 <?php
 return [
-    'title'   => 'CCNA Lab 7: Standard ও Extended ACL Configuration – Guest Network Security',
+    'title'   => 'CCNA Lab 9: Standard ও Extended ACL Configuration – Guest Network Security',
     'cat'     => 'ccna',
     'date'    => '2026-09-19',
     'level'   => 'Intermediate',
@@ -27,7 +27,7 @@ return [
 @requirements
 - Cisco Packet Tracer বা Cisco router (৪টা interface)
 - Staff PC, Guest laptop, Server
-- Lab 1 (SSH) ও Lab 6 (DHCP)-এর configuration থাকলে ভালো
+- Lab 3 (SSH) ও Lab 8 (DHCP)-এর configuration থাকলে ভালো
 
 @topology
 R1-এর চার interface: G0/0 Staff, G0/1 Guest, G0/2 Server, G0/3 Internet।

@@ -23,7 +23,7 @@ Office network-এর বেশিরভাগ attack শুরু হয় ক
 
 @requirements
 - Cisco Catalyst 2960 বা Packet Tracer (DAI-এর জন্য real switch বা CML ভালো)
-- Router (DHCP server হিসেবে, CCNA Lab 6)
+- Router (DHCP server হিসেবে, CCNA Lab 8)
 - কয়েকটা PC ও একটা "rogue" laptop
 - VLAN 10, 20 configured
 

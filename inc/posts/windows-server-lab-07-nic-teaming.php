@@ -96,7 +96,7 @@ SW1(config-if-range)# channel-group 10 mode active
 SW1(config-if-range)# end
 [[/term]]
 #explain
-`channel-group 10 mode active` → switch-এ LACP (CCNA Lab 8-এর মতো)।
+`channel-group 10 mode active` → switch-এ LACP (CCNA Lab 10-এর মতো)।
 #expected
 `show etherchannel summary`-এ দুই port bundled।
 

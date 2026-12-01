@@ -1,6 +1,6 @@
 <?php
 return [
-    'title'   => 'CCNA Lab 3: Inter-VLAN Routing – Router-on-a-Stick Configuration (Step-by-Step)',
+    'title'   => 'CCNA Lab 5: Inter-VLAN Routing – Router-on-a-Stick Configuration (Step-by-Step)',
     'cat'     => 'ccna',
     'date'    => '2026-09-07',
     'level'   => 'Beginner to intermediate',
@@ -12,7 +12,7 @@ return [
 VLAN আলাদা রাখে, কিন্তু বাস্তবে Sales-এর লোকেরও Accounts-এর shared printer বা server লাগে। VLAN-এর মধ্যে traffic পাঠাতে **routing** লাগে। **Router-on-a-stick** পদ্ধতিতে router-এর একটা physical port-কে কয়েকটা **sub-interface**-এ ভাগ করা হয়, প্রতিটা VLAN-এর জন্য একটা।
 
 @scenario
-Lab 2-এর office-এ Sales (VLAN 10) আর Accounts (VLAN 20) আলাদা আছে। এখন Accounts-এর printer Sales-কেও ব্যবহার করতে হবে। Office-এর একটাই router (**R1**) আছে, যার একটা port free। নতুন router না কিনে এই এক port দিয়েই দুই VLAN-এর routing করতে হবে।
+Lab 4-এর office-এ Sales (VLAN 10) আর Accounts (VLAN 20) আলাদা আছে। এখন Accounts-এর printer Sales-কেও ব্যবহার করতে হবে। Office-এর একটাই router (**R1**) আছে, যার একটা port free। নতুন router না কিনে এই এক port দিয়েই দুই VLAN-এর routing করতে হবে।
 
 @objectives
 - Switch থেকে router পর্যন্ত trunk তৈরি করা
@@ -24,7 +24,7 @@ Lab 2-এর office-এ Sales (VLAN 10) আর Accounts (VLAN 20) আলাদ�
 @requirements
 - Cisco Packet Tracer বা real router (ISR) + Catalyst 2960 switch
 - ২টা PC
-- Lab 2-এর VLAN 10, 20, 99 আগে থেকে তৈরি
+- Lab 4-এর VLAN 10, 20, 99 আগে থেকে তৈরি
 
 @topology
 R1-এর **G0/0** port switch-এর **Gi0/1**-এ trunk হিসেবে যুক্ত। PC1 (VLAN 10) Fa0/1-এ আর PC2 (VLAN 20) Fa0/2-এ।
@@ -164,7 +164,7 @@ Sub-interface down | Physical g0/0 shutdown | `interface g0/0` → `no shutdown`
 
 @practice
 - VLAN 30 (HR, 192.168.30.0/24) যোগ করে R1-এ নতুন sub-interface দিন।
-- R1-এ DHCP pool বানিয়ে প্রতিটা VLAN-এর PC-কে auto IP দিন (Lab 6 দেখুন)।
+- R1-এ DHCP pool বানিয়ে প্রতিটা VLAN-এর PC-কে auto IP দিন (Lab 8 দেখুন)।
 - একই topology layer 3 switch দিয়ে বানিয়ে দুটো পদ্ধতির পার্থক্য লিখুন।
 
 @seo

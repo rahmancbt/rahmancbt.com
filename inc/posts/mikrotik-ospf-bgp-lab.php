@@ -31,7 +31,7 @@ return [
 @requirements
 - ৪টা MikroTik (RouterOS v7) বা CHR VM (GNS3/EVE-NG)
 - Winbox 3.40+ বা Winbox 4
-- MikroTik Lab 1 এবং OSPF/BGP-র মৌলিক ধারণা (CCNA Lab 5, CCNP Lab 2)
+- MikroTik Lab 1 এবং OSPF/BGP-র মৌলিক ধারণা (CCNA Lab 7, CCNP Lab 2)
 
 @topology
 R1 ও R2 একে অপরের সাথে এবং R3-এর সাথে যুক্ত (triangle, OSPF area 0)। R3-এর ether1 ISP-র সাথে eBGP।

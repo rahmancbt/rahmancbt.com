@@ -1,6 +1,6 @@
 <?php
 return [
-    'title'   => 'CCNA Lab 6: Cisco Router-এ DHCP Server ও NAT/PAT Configuration',
+    'title'   => 'CCNA Lab 8: Cisco Router-এ DHCP Server ও NAT/PAT Configuration',
     'cat'     => 'ccna',
     'date'    => '2026-09-16',
     'level'   => 'Intermediate',

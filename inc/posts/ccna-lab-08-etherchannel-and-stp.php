@@ -1,6 +1,6 @@
 <?php
 return [
-    'title'   => 'CCNA Lab 8: EtherChannel (LACP) ও Rapid PVST+ Configuration – Redundant Switch Network',
+    'title'   => 'CCNA Lab 10: EtherChannel (LACP) ও Rapid PVST+ Configuration – Redundant Switch Network',
     'cat'     => 'ccna',
     'date'    => '2026-09-22',
     'level'   => 'Intermediate',
@@ -24,7 +24,7 @@ Redundant link থাকলে একটা cable নষ্ট হলেও netw
 @requirements
 - Cisco Packet Tracer বা ২টা layer 3 switch (3560/3650) + ১টা 2960
 - ২টা PC
-- VLAN ও trunk (Lab 2)-এর ধারণা
+- VLAN ও trunk (Lab 4)-এর ধারণা
 
 @topology
 DSW1 ও DSW2 **Gi0/1–2** দুই link দিয়ে Port-channel 1-এ যুক্ত। দুটোই Gi0/3 দিয়ে ASW1-এর Gi0/1 ও Gi0/2-তে trunk। PC দুটো ASW1-এ।

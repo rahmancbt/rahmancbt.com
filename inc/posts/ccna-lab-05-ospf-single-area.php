@@ -1,6 +1,6 @@
 <?php
 return [
-    'title'   => 'CCNA Lab 5: Single-Area OSPFv2 Configuration – তিন Router-এ Dynamic Routing',
+    'title'   => 'CCNA Lab 7: Single-Area OSPFv2 Configuration – তিন Router-এ Dynamic Routing',
     'cat'     => 'ccna',
     'date'    => '2026-09-13',
     'level'   => 'Intermediate',
@@ -25,7 +25,7 @@ return [
 @requirements
 - Cisco Packet Tracer বা ৩টা Cisco router
 - ৩টা PC (প্রতিটা LAN-এ একটা)
-- Static routing (Lab 4) ও wildcard mask-এর ধারণা
+- Static routing (Lab 6) ও wildcard mask-এর ধারণা
 
 @topology
 তিনটা router triangle আকারে যুক্ত; প্রতিটা router-এর নিজস্ব LAN আছে। সব interface OSPF **Area 0**-তে।
@@ -40,7 +40,7 @@ R3 | 3.3.3.3 | 192.168.3.0/24 (G0/0) | 10.0.13.0/30 (G0/1), 10.0.23.0/30 (G0/2)
 #purpose
 OSPF শুধু configured ও up interface-এই কাজ করে।
 #config
-Table অনুযায়ী প্রতিটা router-এর LAN ও link interface-এ IP দিয়ে `no shutdown` দিন (Lab 4-এর মতো)।
+Table অনুযায়ী প্রতিটা router-এর LAN ও link interface-এ IP দিয়ে `no shutdown` দিন (Lab 6-এর মতো)।
 #explain
 Link-গুলো /30 subnet; প্রতিটা LAN /24।
 #expected

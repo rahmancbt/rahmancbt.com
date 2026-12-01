@@ -226,7 +226,7 @@ page_header('', 'MD Abdur Rahman Sumon, IT infrastructure and network security t
           <a class="btn btn-outline" href="/blog">All posts <?= icon('arrow') ?></a>
         </header>
         <div class="post-grid">
-          <?php $featuredPosts = array_intersect_key($POSTS, array_flip(['ccna-lab-01-basic-device-setup-ssh', 'windows-server-ad-ds-domain-setup', 'rhcsa-lab-01-essential-tools'])); ?>
+          <?php $featuredPosts = array_intersect_key($POSTS, array_flip(['ccna-lab-ipv4-address-subnet-mask', 'windows-server-ad-ds-domain-setup', 'rhcsa-lab-01-essential-tools'])); ?>
           <?php foreach ($featuredPosts ?: array_slice($LATEST_POSTS, 0, 3, true) as $slug => $p): ?>
           <article class="post-card reveal">
             <a href="/blog/<?= e($slug) ?>" class="post-media" tabindex="-1" aria-hidden="true"><img src="<?= e($p['image']) ?>" alt="" loading="lazy"></a>

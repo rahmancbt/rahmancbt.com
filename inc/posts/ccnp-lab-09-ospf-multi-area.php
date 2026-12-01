@@ -26,7 +26,7 @@ return [
 
 @requirements
 - Cisco Packet Tracer / CML / GNS3 বা ৪টা Cisco router
-- Single-area OSPF (CCNA Lab 5)-এর পূর্ণ ধারণা
+- Single-area OSPF (CCNA Lab 7)-এর পূর্ণ ধারণা
 - Subnetting ও summarization হিসাব
 
 @topology

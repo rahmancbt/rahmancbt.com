@@ -1,6 +1,6 @@
 <?php
 return [
-    'title'   => 'CCNA Lab 2: Cisco VLAN ও 802.1Q Trunk Configuration (দুই Switch, Step-by-Step)',
+    'title'   => 'CCNA Lab 4: Cisco VLAN ও 802.1Q Trunk Configuration (দুই Switch, Step-by-Step)',
     'cat'     => 'ccna',
     'date'    => '2026-09-04',
     'level'   => 'Beginner',
@@ -31,7 +31,7 @@ return [
 - Cisco Packet Tracer অথবা দুটো Catalyst 2960 switch
 - ৪টা PC
 - Straight-through cable (PC-switch) ও crossover/auto-MDIX link (switch-switch)
-- CCNA Lab 1-এর basic CLI জ্ঞান
+- CCNA Lab 3-এর basic CLI জ্ঞান
 
 @topology
 SW1 আর SW2 **Gi0/1** port দিয়ে trunk link-এ যুক্ত। প্রতিটা switch-এর **Fa0/1**-এ Sales PC আর **Fa0/2**-এ Accounts PC।
@@ -118,7 +118,7 @@ SW1# write memory
 #purpose
 একই VLAN-এর PC-গুলো একই subnet-এ থাকতে হবে, তবেই তারা সরাসরি কথা বলতে পারে।
 #config
-Packet Tracer-এ PC → **Desktop → IP Configuration**-এ table অনুযায়ী IP ও subnet mask দিন। (Gateway এখন লাগবে না; Lab 3-এ লাগবে।)
+Packet Tracer-এ PC → **Desktop → IP Configuration**-এ table অনুযায়ী IP ও subnet mask দিন। (Gateway এখন লাগবে না; Lab 5-এ লাগবে।)
 #explain
 VLAN 10 = 192.168.10.0/24 আর VLAN 20 = 192.168.20.0/24। প্রতিটা VLAN আলাদা subnet, এটাই নিয়ম।
 #expected
@@ -161,7 +161,7 @@ Trunk "trunking" দেখায় না | এক পাশে access mode | �
 PC কোনো VLAN-এ নেই | Port এখনো VLAN 1-এ | `switchport access vlan` দিয়ে check করুন `show vlan brief`
 
 @summary
-আমরা দুটো switch-এ Sales (VLAN 10) ও Accounts (VLAN 20) তৈরি করেছি, PC port-গুলো access mode-এ সঠিক VLAN-এ দিয়েছি, এবং দুই switch-এর মধ্যে native VLAN 99 সহ 802.1Q trunk বানিয়েছি। Test-এ দেখেছি একই VLAN-এর PC দুই তলা থেকেও কথা বলে, কিন্তু আলাদা VLAN-এর PC পারে না। VLAN-এর মধ্যে communication-এর জন্য router লাগে, যা Lab 3-এ করব।
+আমরা দুটো switch-এ Sales (VLAN 10) ও Accounts (VLAN 20) তৈরি করেছি, PC port-গুলো access mode-এ সঠিক VLAN-এ দিয়েছি, এবং দুই switch-এর মধ্যে native VLAN 99 সহ 802.1Q trunk বানিয়েছি। Test-এ দেখেছি একই VLAN-এর PC দুই তলা থেকেও কথা বলে, কিন্তু আলাদা VLAN-এর PC পারে না। VLAN-এর মধ্যে communication-এর জন্য router লাগে, যা Lab 5-এ করব।
 
 @outcomes
 - VLAN তৈরি, নামকরণ ও port assign করতে পারবেন

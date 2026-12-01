@@ -1,6 +1,6 @@
 <?php
 return [
-    'title'   => 'CCNA Lab 1: Cisco Router ও Switch Basic Configuration এবং SSH Setup (Step-by-Step)',
+    'title'   => 'CCNA Lab 3: Cisco Router ও Switch Basic Configuration এবং SSH Setup (Step-by-Step)',
     'cat'     => 'ccna',
     'date'    => '2026-09-01',
     'level'   => 'Beginner',

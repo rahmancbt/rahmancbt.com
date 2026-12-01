@@ -1,6 +1,6 @@
 <?php
 return [
-    'title'   => 'CCNA Lab 4: Static Route, Default Route ও Floating Static Route Configuration',
+    'title'   => 'CCNA Lab 6: Static Route, Default Route ও Floating Static Route Configuration',
     'cat'     => 'ccna',
     'date'    => '2026-09-10',
     'level'   => 'Beginner to intermediate',
@@ -146,7 +146,7 @@ R1# traceroute 8.8.8.8 source g0/0
 - **Main link down:** default route `[200/0] via 10.0.13.2` হয়ে যায় এবং 8.8.8.8 ping হয়।
 - **Link up করলে:** আবার `[1/0] via 10.0.12.2` ফিরে আসে।
 
-> warn: Floating static route শুধু interface down হলে কাজ করে। দূরে সমস্যা হলে (link up কিন্তু ISP নষ্ট) route বদলায় না, আর ফেরার পথও নিজে বদলায় না। Production-এ IP SLA + `track` অথবা OSPF (Lab 5) ব্যবহার করা হয়।
+> warn: Floating static route শুধু interface down হলে কাজ করে। দূরে সমস্যা হলে (link up কিন্তু ISP নষ্ট) route বদলায় না, আর ফেরার পথও নিজে বদলায় না। Production-এ IP SLA + `track` অথবা OSPF (Lab 7) ব্যবহার করা হয়।
 
 @trouble
 Problem | Possible Cause | Solution
