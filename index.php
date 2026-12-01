@@ -133,12 +133,21 @@ page_header('', 'Rahman trains people in networking, servers, cyber security, cl
           </div>
           <a class="btn btn-outline" href="/gallery">View gallery <?= icon('arrow') ?></a>
         </header>
+        <?php
+        $mosaic = array_slice(gallery_photos(), 0, 5);
+        $demoPics = [
+            ['src' => '/images/demo/classroom.svg', 'alt' => 'Students in a networking class'],
+            ['src' => '/images/demo/lab.svg', 'alt' => 'Router lab with a laptop terminal'],
+            ['src' => '/images/demo/networking.svg', 'alt' => 'Network rack and topology'],
+            ['src' => '/images/demo/security.svg', 'alt' => 'Cyber security lab'],
+            ['src' => '/images/demo/design.svg', 'alt' => 'Graphic design class'],
+        ];
+        $mosaic = array_merge($mosaic, array_slice($demoPics, count($mosaic)));
+        ?>
         <div class="mosaic reveal">
-          <a href="/gallery" class="m-big"><img src="/images/demo/classroom.svg" alt="Students in a networking class" loading="lazy"></a>
-          <a href="/gallery"><img src="/images/demo/lab.svg" alt="Router lab with a laptop terminal" loading="lazy"></a>
-          <a href="/gallery"><img src="/images/demo/networking.svg" alt="Network rack and topology" loading="lazy"></a>
-          <a href="/gallery"><img src="/images/demo/security.svg" alt="Cyber security lab" loading="lazy"></a>
-          <a href="/gallery"><img src="/images/demo/design.svg" alt="Graphic design class" loading="lazy"></a>
+          <?php foreach ($mosaic as $n => $m): ?>
+          <a href="/gallery"<?= $n === 0 ? ' class="m-big"' : '' ?>><img src="<?= e($m['src']) ?>" alt="<?= e($m['alt']) ?>" loading="lazy"></a>
+          <?php endforeach; ?>
         </div>
       </div>
     </section>

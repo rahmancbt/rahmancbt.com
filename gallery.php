@@ -3,22 +3,7 @@ require_once __DIR__ . '/inc/layout.php';
 
 // Photos uploaded to the /gallery folder appear here automatically, newest first.
 // Until real photos are uploaded, demo pictures are shown.
-$photos = [];
-$dir = __DIR__ . '/gallery';
-if (is_dir($dir)) {
-    foreach (scandir($dir) as $file) {
-        $ext = strtolower(pathinfo($file, PATHINFO_EXTENSION));
-        if ($file[0] === '.' || !in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'gif'], true)) {
-            continue;
-        }
-        $photos[] = [
-            'src'   => '/gallery/' . rawurlencode($file),
-            'alt'   => trim(preg_replace('/[-_]+/', ' ', pathinfo($file, PATHINFO_FILENAME)) ?? ''),
-            'mtime' => filemtime($dir . '/' . $file),
-        ];
-    }
-    usort($photos, fn($a, $b) => $b['mtime'] <=> $a['mtime']);
-}
+$photos = gallery_photos();
 $demo = !$photos;
 if ($demo) {
     $photos = [

@@ -44,6 +44,27 @@ function icon(string $name): string
     return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' . ($p[$name] ?? '') . '</svg>';
 }
 
+// Photos uploaded to /gallery, newest first. The file name becomes the caption.
+function gallery_photos(): array
+{
+    $out = [];
+    $dir = dirname(__DIR__) . '/gallery';
+    if (!is_dir($dir)) {
+        return $out;
+    }
+    foreach (scandir($dir) as $file) {
+        $ext = strtolower(pathinfo($file, PATHINFO_EXTENSION));
+        if ($file[0] === '.' || !in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'gif'], true)) {
+            continue;
+        }
+        $alt = trim(preg_replace('/[-_]+/', ' ', pathinfo($file, PATHINFO_FILENAME)) ?? '');
+        $alt = preg_replace(['/\bcctv\b/i', '/\bip\b/i', '/\bccna\b/i'], ['CCTV', 'IP', 'CCNA'], $alt);
+        $out[] = ['src' => '/gallery/' . rawurlencode($file), 'alt' => ucfirst($alt), 'mtime' => filemtime($dir . '/' . $file)];
+    }
+    usort($out, fn($a, $b) => [$b['mtime'], $a['alt']] <=> [$a['mtime'], $b['alt']]);
+    return $out;
+}
+
 const GROUP_ICONS = ['networking' => 'network', 'servers' => 'server', 'security' => 'shield', 'digital' => 'code'];
 
 function page_header(string $title, string $desc, string $active = '', array $opt = []): void

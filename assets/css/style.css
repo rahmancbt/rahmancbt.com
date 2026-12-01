@@ -519,3 +519,6 @@ code { font-family: var(--mono); font-size: 0.9em; background: #eef2ff; color: v
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   .js .reveal { opacity: 1; transform: none; }
 }
+
+/* Real photos are centred when cropped (demo art leans right). */
+img[src^="/gallery/"] { object-position: 50% 40% !important; }
