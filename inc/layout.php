@@ -123,7 +123,7 @@ function page_header(string $title, string $desc, string $active = '', array $op
     <div class="wrap head-in">
       <a class="logo" href="/" aria-label="<?= e($SITE['brand']) ?> home">
         <span class="logo-mark">R</span>
-        <span class="logo-text"><?= e($SITE['brand']) ?><small><?= e($SITE['tagline']) ?></small></span>
+        <span class="logo-text"><?= e($SITE['brand']) ?><small><?= e($SITE['tagline_short'] ?? $SITE['tagline']) ?></small></span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
         <?= icon('menu') ?><span class="sr">Menu</span>
@@ -194,7 +194,7 @@ function page_footer(array $scripts = []): void
       <div class="foot-brand">
         <a class="logo logo-light" href="/">
           <span class="logo-mark">R</span>
-          <span class="logo-text"><?= e($SITE['brand']) ?><small><?= e($SITE['tagline']) ?></small></span>
+          <span class="logo-text"><?= e($SITE['brand']) ?><small><?= e($SITE['tagline_short'] ?? $SITE['tagline']) ?></small></span>
         </a>
         <p>Hands-on training in networking, Windows and Linux servers, cloud, cyber security, CCTV, web development and digital marketing, with preparation for Cisco, CompTIA, Fortinet, MikroTik and NSDA certifications.</p>
         <?php $social = array_filter(['Facebook page' => $SITE['facebook'], 'Facebook profile' => $SITE['facebook_profile'] ?? '', 'YouTube' => $SITE['youtube'], 'LinkedIn' => $SITE['linkedin']]); ?>

@@ -3,6 +3,7 @@ require __DIR__ . '/inc/layout.php';
 require __DIR__ . '/inc/slides.php';
 require __DIR__ . '/inc/posts.php';
 require __DIR__ . '/inc/certificates.php';
+require __DIR__ . '/inc/profile.php';
 
 $featured = ['cisco-ccna', 'linux-server', 'aws-cloud', 'cyber-security-fundamentals', 'web-development', 'digital-marketing'];
 $counts = array_count_values(array_column($COURSES, 'group'));
@@ -12,7 +13,7 @@ page_header('', 'MD Abdur Rahman Sumon, IT infrastructure and network security t
     <section class="slider" aria-roledescription="carousel" aria-label="Featured training">
       <div class="slides">
         <?php foreach ($SLIDES as $i => $s): ?>
-        <div class="slide<?= $i === 0 ? ' is-active' : '' ?>" role="group" aria-roledescription="slide" aria-label="<?= $i + 1 ?> of <?= count($SLIDES) ?>"<?= $i === 0 ? '' : ' aria-hidden="true"' ?>>
+        <div class="slide<?= $i === 0 ? ' is-active' : '' ?><?= !empty($s['photo']) ? ' slide-photo' : '' ?>" role="group" aria-roledescription="slide" aria-label="<?= $i + 1 ?> of <?= count($SLIDES) ?>"<?= $i === 0 ? '' : ' aria-hidden="true"' ?>>
           <img class="slide-bg" src="<?= e($s['image']) ?>" alt="" <?= $i === 0 ? 'fetchpriority="high"' : 'loading="lazy"' ?>>
           <div class="wrap slide-in">
             <p class="eyebrow"><?= e($s['eyebrow']) ?></p>
@@ -42,11 +43,12 @@ page_header('', 'MD Abdur Rahman Sumon, IT infrastructure and network security t
 
     <section class="stats-wrap">
       <div class="wrap">
+        <?php $labCount = count(array_filter($POSTS, fn($p) => isset($p['lab']))); ?>
         <ul class="stats">
-          <li><?= icon('book') ?><strong><?= count($COURSES) ?></strong><span>Courses</span></li>
-          <li><?= icon('network') ?><strong><?= count($GROUPS) ?></strong><span>Subject areas</span></li>
-          <li><?= icon('lab') ?><strong>Hands-on</strong><span>Labs in every class</span></li>
-          <li><?= icon('award') ?><strong>Exam prep</strong><span>Cisco, AWS, Microsoft and more</span></li>
+          <li><?= icon('clock') ?><strong>15+ years</strong><span>In IT, networking and training</span></li>
+          <li><?= icon('award') ?><strong>8+ certifications</strong><span>Cisco, CompTIA, Fortinet, MikroTik, Microsoft</span></li>
+          <li><?= icon('users') ?><strong>NSDA Assessor</strong><span>Competency-based training (CBT&amp;A)</span></li>
+          <li><?= icon('lab') ?><strong><?= $labCount ?> free labs</strong><span>Step-by-step with real commands</span></li>
         </ul>
       </div>
     </section>
@@ -54,20 +56,24 @@ page_header('', 'MD Abdur Rahman Sumon, IT infrastructure and network security t
     <?php $homeCerts = array_values(array_filter($CERTIFICATES, fn($c) => $c['home'])); ?>
     <?php if ($homeCerts): ?>
     <section class="certs" aria-labelledby="certs-title">
-      <div class="wrap certs-head">
-        <h2 id="certs-title"><?= icon('award') ?> Trainer certifications</h2>
-        <a class="more" href="/gallery#certificates">View all <?= icon('arrow') ?></a>
-      </div>
-      <div class="cert-track-wrap">
-        <ul class="cert-track">
-          <?php foreach ([0, 1] as $copy): foreach ($homeCerts as $c): ?>
-          <li<?= $copy ? ' aria-hidden="true"' : '' ?>>
-            <a href="/gallery#certificates"<?= $copy ? ' tabindex="-1"' : '' ?>>
-              <img src="/images/certificates/<?= e($c['file']) ?>-thumb.jpg" alt="<?= $copy ? '' : e($c['title'] . ' certificate') ?>" loading="lazy" width="180" height="138">
-              <span><strong><?= e($c['title']) ?></strong><?= e($c['issuer']) ?> &middot; <?= e($c['year']) ?></span>
+      <div class="wrap">
+        <div class="certs-head">
+          <div>
+            <p class="eyebrow">Verified credentials</p>
+            <h2 id="certs-title">Certified by industry leaders</h2>
+          </div>
+          <a class="btn btn-outline" href="/gallery#certificates">View certificates <?= icon('arrow') ?></a>
+        </div>
+        <p class="vendors" aria-label="Certification vendors"><span>Cisco</span><span>CompTIA</span><span>Fortinet</span><span>MikroTik</span><span>Microsoft</span><span>ICSI</span><span>NSDA</span></p>
+        <ul class="cert-grid">
+          <?php foreach ($homeCerts as $c): ?>
+          <li class="reveal">
+            <a href="/gallery#certificates">
+              <span class="cert-img"><img src="/images/certificates/<?= e($c['file']) ?>-thumb.jpg" alt="<?= e($c['title']) ?> certificate" loading="lazy" width="280" height="216"></span>
+              <span class="cert-txt"><strong><?= e($c['title']) ?></strong><?= e($c['issuer']) ?> &middot; <?= e($c['year']) ?></span>
             </a>
           </li>
-          <?php endforeach; endforeach; ?>
+          <?php endforeach; ?>
         </ul>
       </div>
     </section>
@@ -120,6 +126,15 @@ page_header('', 'MD Abdur Rahman Sumon, IT infrastructure and network security t
       </div>
     </section>
 
+    <section class="experience" aria-label="Work experience">
+      <div class="wrap exp-in">
+        <p class="exp-label">Experience at</p>
+        <ul>
+          <?php foreach (array_slice($PROFILE['jobs'], 0, 5) as $job): ?><li><strong><?= e($job[0]) ?></strong><span><?= e($job[1]) ?></span></li><?php endforeach; ?>
+        </ul>
+      </div>
+    </section>
+
     <section class="section">
       <div class="wrap">
         <header class="sec-head sec-head-row reveal">
@@ -131,6 +146,38 @@ page_header('', 'MD Abdur Rahman Sumon, IT infrastructure and network security t
         </header>
         <div class="course-grid">
           <?php foreach ($featured as $slug) { if (isset($COURSES[$slug])) course_card($slug, $COURSES[$slug]); } ?>
+        </div>
+      </div>
+    </section>
+
+    <?php
+    $labCats = [];
+    foreach ($POSTS as $slug => $p) {
+        if (!isset($p['lab'])) continue;
+        $labCats[$p['cat']] ??= ['count' => 0, 'first' => $slug];
+        $labCats[$p['cat']]['count']++;
+    }
+    $catIcons = ['ccna' => 'network', 'ccnp' => 'network', 'windows' => 'server', 'rhcsa' => 'code', 'security' => 'shield', 'mikrotik' => 'globe', 'aws' => 'server'];
+    ?>
+    <section class="section section-alt">
+      <div class="wrap">
+        <header class="sec-head sec-head-row reveal">
+          <div>
+            <p class="eyebrow">Free lab library</p>
+            <h2><?= $labCount ?> step-by-step labs with real commands</h2>
+            <p>Every lab follows the same structure: scenario, topology, IP plan, configuration with explanations, verification and troubleshooting.</p>
+          </div>
+          <a class="btn btn-outline" href="/blog">Browse all labs <?= icon('arrow') ?></a>
+        </header>
+        <div class="lab-lib">
+          <?php foreach ($labCats as $k => $c): ?>
+          <a class="lib-card reveal" href="/blog?cat=<?= e($k) ?>">
+            <span class="f-icon"><?= icon($catIcons[$k] ?? 'book') ?></span>
+            <span class="lib-name"><?= e($POST_CATS[$k]) ?></span>
+            <span class="lib-count"><?= $c['count'] ?> labs</span>
+            <span class="lib-go">Start with Lab 1 <?= icon('arrow') ?></span>
+          </a>
+          <?php endforeach; ?>
         </div>
       </div>
     </section>
@@ -159,20 +206,10 @@ page_header('', 'MD Abdur Rahman Sumon, IT infrastructure and network security t
           </div>
           <a class="btn btn-outline" href="/gallery">View gallery <?= icon('arrow') ?></a>
         </header>
-        <?php
-        $mosaic = array_slice(gallery_photos(), 0, 5);
-        $demoPics = [
-            ['src' => '/images/demo/classroom.svg', 'alt' => 'Students in a networking class'],
-            ['src' => '/images/demo/lab.svg', 'alt' => 'Router lab with a laptop terminal'],
-            ['src' => '/images/demo/networking.svg', 'alt' => 'Network rack and topology'],
-            ['src' => '/images/demo/security.svg', 'alt' => 'Cyber security lab'],
-            ['src' => '/images/demo/design.svg', 'alt' => 'Graphic design class'],
-        ];
-        $mosaic = array_merge($mosaic, array_slice($demoPics, count($mosaic)));
-        ?>
-        <div class="mosaic reveal">
-          <?php foreach ($mosaic as $n => $m): ?>
-          <a href="/gallery"<?= $n === 0 ? ' class="m-big"' : '' ?>><img src="<?= e($m['src']) ?>" alt="<?= e($m['alt']) ?>" loading="lazy"></a>
+        <?php $photos = array_slice(gallery_photos(), 0, 4); ?>
+        <div class="mosaic mosaic-<?= count($photos) ?> reveal">
+          <?php foreach ($photos as $n => $m): ?>
+          <a href="/gallery"<?= $n === 0 ? ' class="m-big"' : '' ?>><img src="<?= e($m['src']) ?>" alt="<?= e($m['alt']) ?>" loading="lazy"><span class="cap"><?= e($m['alt']) ?></span></a>
           <?php endforeach; ?>
         </div>
       </div>
@@ -183,17 +220,18 @@ page_header('', 'MD Abdur Rahman Sumon, IT infrastructure and network security t
       <div class="wrap">
         <header class="sec-head sec-head-row reveal">
           <div>
-            <p class="eyebrow">From the blog</p>
-            <h2>Tutorials and tips</h2>
+            <p class="eyebrow">Start here</p>
+            <h2>Begin with Lab 1 of each track</h2>
           </div>
           <a class="btn btn-outline" href="/blog">All posts <?= icon('arrow') ?></a>
         </header>
         <div class="post-grid">
-          <?php foreach (array_slice($LATEST_POSTS, 0, 3, true) as $slug => $p): ?>
+          <?php $featuredPosts = array_intersect_key($POSTS, array_flip(['ccna-lab-01-basic-device-setup-ssh', 'windows-server-ad-ds-domain-setup', 'rhcsa-lab-01-essential-tools'])); ?>
+          <?php foreach ($featuredPosts ?: array_slice($LATEST_POSTS, 0, 3, true) as $slug => $p): ?>
           <article class="post-card reveal">
             <a href="/blog/<?= e($slug) ?>" class="post-media" tabindex="-1" aria-hidden="true"><img src="<?= e($p['image']) ?>" alt="" loading="lazy"></a>
             <div class="post-body">
-              <p class="meta"><span class="chip chip-soft"><?= e($p['tag']) ?></span> <time datetime="<?= e($p['date']) ?>"><?= e(date('j M Y', strtotime($p['date']))) ?></time></p>
+              <p class="meta"><span class="chip chip-soft"><?= e($p['tag']) ?></span> <span><?= icon('clock') ?> <?= e($p['time'] ?? '') ?></span></p>
               <h3><a href="/blog/<?= e($slug) ?>"><?= e($p['title']) ?></a></h3>
               <p><?= e($p['summary']) ?></p>
             </div>

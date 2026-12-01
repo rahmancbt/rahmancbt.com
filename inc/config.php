@@ -5,6 +5,7 @@
 $SITE = [
     'brand'         => 'MD Abdur Rahman Sumon',
     'name'          => 'MD Abdur Rahman Sumon',
+    'tagline_short' => 'IT Professional & Certified Trainer',   // shown under the name in the header
     'tagline'       => 'IT Professional | Cloud | Networking | Server | Cybersecurity | Digital Marketing | Trainer-CBTA',
     'email'         => 'rahman@rahmancbt.com',
     'phone'         => '01912-429315',

@@ -4,6 +4,15 @@
 
 $SLIDES = [
     [
+        'image'   => '/gallery/networking-training-batch-in-the-lab.jpg',
+        'photo'   => true,   // a real photo: centred and darkened more than the drawings
+        'eyebrow' => 'Certified IT trainer · 15+ years',
+        'title'   => 'Learn IT from a certified trainer with real-world experience.',
+        'text'    => 'Hands-on training in networking, servers, cloud and cyber security on real equipment, with preparation for Cisco, CompTIA, Fortinet, Microsoft and NSDA certification.',
+        'button'  => ['Explore courses', '/courses'],
+        'link'    => ['Meet your trainer', '/about'],
+    ],
+    [
         'image'   => '/images/demo/networking.svg',
         'eyebrow' => 'Networking',
         'title'   => 'Build and fix real networks, from your first cable to CCNA.',
