@@ -128,7 +128,7 @@ function page_header(string $title, string $desc, string $active = '', array $op
 <?php
 }
 
-function page_banner(string $title, string $lead, array $crumbs = [], string $image = '/images/demo/classroom.svg'): void
+function page_banner(string $title, string $lead, array $crumbs = [], string $image = '/images/demo/classroom.svg', string $eyebrow = ''): void
 {
     ?>
     <section class="banner">
@@ -143,6 +143,7 @@ function page_banner(string $title, string $lead, array $crumbs = [], string $im
           <?php endforeach; ?>
         </nav>
         <?php endif; ?>
+        <?php if ($eyebrow): ?><p class="eyebrow"><?= e($eyebrow) ?></p><?php endif; ?>
         <h1><?= e($title) ?></h1>
         <?php if ($lead): ?><p class="lead"><?= e($lead) ?></p><?php endif; ?>
       </div>

@@ -623,3 +623,39 @@ img[src^="/gallery/"] { object-position: 50% 40% !important; }
   .p1 { top: 14px; left: 12px; } .p2 { top: 14px; right: 12px; }
   .p3 { top: auto; bottom: 30%; left: 10px; } .p4 { top: auto; bottom: 30%; right: 10px; }
 }
+
+/* About: facts list and job cards */
+.facts-list { list-style: none; margin: 1.3rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem 1.2rem; }
+.facts-list li { display: flex; align-items: flex-start; gap: 0.6rem; line-height: 1.45; color: var(--ink); font-weight: 600; font-size: 0.98rem; }
+.facts-list .i { width: 22px; height: 22px; padding: 4px; border-radius: 50%; background: var(--grad); color: #fff; margin-top: 1px; }
+.jobs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+.job { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 1.3rem 1.4rem; box-shadow: var(--shadow-sm); transition: transform .25s, box-shadow .25s; }
+.job:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.job-main { grid-column: 1 / -1; display: grid; grid-template-columns: 280px 1fr; gap: 2rem; padding: 1.8rem 2rem; border-top: 4px solid var(--accent); }
+.job-meta { margin: 0; display: grid; gap: 0.75rem; align-content: start; }
+.job-meta dt { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; color: var(--muted); }
+.job-meta dd { margin: 0.1rem 0 0; line-height: 1.35; }
+.job-org { font-family: var(--display); font-weight: 700; color: var(--ink); font-size: 1.1rem; }
+.job-role { color: var(--primary); font-weight: 600; }
+.job-when { color: var(--accent-2); font-weight: 600; font-size: 0.95rem; }
+.now { display: inline-block; margin-left: 0.4rem; padding: 0.05rem 0.55rem; border-radius: 999px; background: #dcfce7; color: #15803d; font-size: 0.75rem; font-weight: 700; vertical-align: 1px; }
+.job-desc h3 { font-size: 1.05rem; margin-bottom: 0.6rem; }
+.job-desc p { color: var(--text); font-size: 0.98rem; line-height: 1.65; margin-bottom: 0.8rem; }
+.job-desc p:last-child { margin-bottom: 0; }
+/* Long title under the logo: one line, cut neatly on smaller screens */
+.logo-text small { max-width: 470px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.portrait-name { max-width: 92%; }
+@media (max-width: 1080px) {
+  .jobs { grid-template-columns: 1fr 1fr; }
+  .job-main { grid-template-columns: 1fr; gap: 1.2rem; }
+  .logo-text small { max-width: 300px; }
+}
+@media (max-width: 680px) {
+  .jobs, .facts-list { grid-template-columns: 1fr; }
+  .job-main { padding: 1.4rem; }
+  .logo-text small { max-width: 200px; }
+}
+@media (max-width: 680px) {
+  .p3, .p4 { display: none; }
+  .portrait-name { font-size: 0.85rem; }
+}

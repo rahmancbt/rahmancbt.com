@@ -1,8 +1,8 @@
 <?php
 require __DIR__ . '/inc/layout.php';
 require __DIR__ . '/inc/profile.php';
-page_header('About', 'About MD Abdur Rahman Sumon, technical trainer and IT network professional with over 15 years of experience in networking, Windows Server and cyber security.', 'about');
-page_banner('About MD Abdur Rahman Sumon', $SITE['tagline'] . ', Dhaka.', [['About', '']], '/images/demo/classroom.svg');
+page_header('About', 'About MD Abdur Rahman Sumon: IT professional and certified technical trainer with over 15 years of experience in networking, servers, cloud and cyber security.', 'about');
+page_banner($SITE['name'], $SITE['tagline'], [['About', '']], '/images/demo/classroom.svg', 'About me');
 ?>
     <section class="section">
       <div class="wrap about-split">
@@ -15,12 +15,10 @@ page_banner('About MD Abdur Rahman Sumon', $SITE['tagline'] . ', Dhaka.', [['Abo
         </div>
         <div class="reveal">
           <p class="eyebrow">Who I am</p>
-          <h2>I'm MD Abdur Rahman Sumon, an IT infrastructure and network security trainer.</h2>
+          <h2><?= e($PROFILE['heading']) ?></h2>
           <p><?= e($PROFILE['objective']) ?></p>
-          <ul class="facts-row">
-            <?php foreach ($PROFILE['facts'] as [$big, $small]): ?>
-            <li><strong><?= e($big) ?></strong><span><?= e($small) ?></span></li>
-            <?php endforeach; ?>
+          <ul class="facts-list">
+            <?php foreach ($PROFILE['facts'] as $f): ?><li><?= icon('check') ?><span><?= e($f) ?></span></li><?php endforeach; ?>
           </ul>
           <p class="actions"><a class="btn" href="/contact">Get in touch <?= icon('arrow') ?></a><a class="btn btn-outline" href="/gallery#certificates">View certificates</a></p>
         </div>
@@ -33,15 +31,23 @@ page_banner('About MD Abdur Rahman Sumon', $SITE['tagline'] . ', Dhaka.', [['Abo
           <p class="eyebrow">Experience</p>
           <h2>Work history</h2>
         </header>
-        <ol class="timeline">
-          <?php foreach ($PROFILE['jobs'] as $n => [$org, $role, $when]): ?>
-          <li class="reveal<?= $n === 0 ? ' is-now' : '' ?>">
-            <span class="tl-when"><?= e($when) ?></span>
-            <h3><?= e($role) ?></h3>
-            <p><?= e($org) ?></p>
-          </li>
+        <div class="jobs">
+          <?php foreach ($PROFILE['jobs'] as $n => $job): [$org, $role, $when] = $job; $desc = $job[3] ?? []; ?>
+          <article class="job reveal<?= $desc ? ' job-main' : '' ?>">
+            <dl class="job-meta">
+              <div><dt>Organization</dt><dd class="job-org"><?= e($org) ?></dd></div>
+              <div><dt>Position</dt><dd class="job-role"><?= e($role) ?></dd></div>
+              <div><dt>Time period</dt><dd class="job-when"><?= e($when) ?><?= $n === 0 ? ' <span class="now">Current</span>' : '' ?></dd></div>
+            </dl>
+            <?php if ($desc): ?>
+            <div class="job-desc">
+              <h3>Job description</h3>
+              <?php foreach ($desc as $para): ?><p><?= e($para) ?></p><?php endforeach; ?>
+            </div>
+            <?php endif; ?>
+          </article>
           <?php endforeach; ?>
-        </ol>
+        </div>
       </div>
     </section>
 

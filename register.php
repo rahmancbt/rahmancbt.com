@@ -2,7 +2,7 @@
 // Receives the registration form from /contact.
 // Saves each submission to a file outside public_html and emails a copy.
 
-const NOTIFY_EMAIL = 'hello@rahmancbt.com';   // where registrations are emailed
+const NOTIFY_EMAIL = 'rahman@rahmancbt.com';   // where registrations are emailed
 const FROM_EMAIL   = 'no-reply@rahmancbt.com'; // must be an address on this domain
 
 function go(string $url): void {
