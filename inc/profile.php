@@ -6,13 +6,14 @@ $PROFILE = [
 
     'facts' => [
         ['15+ years', 'in IT, networking and training'],
-        ['Technical Trainer', 'at Tech Solution Ltd since 2023'],
+        ['Technical Trainer', 'at Tech Solution Ltd since 2024'],
         ['NSDA Assessor', 'Competency Based Assessment, Level 4'],
     ],
 
     'jobs' => [
-        ['Tech Solution Ltd', 'Technical Trainer', 'Jan 2023 – Present'],
-        ['DiziT Ltd', 'Assistant Manager, Facility and Exam', 'Apr 2021 – Dec 2021'],
+        ['Tech Solution Ltd', 'Technical Trainer', 'Oct 2024 – Present'],
+        ['E-Learning and Earning Ltd', 'Manager, Training', 'May 2022 – Sep 2024'],
+        ['DiziT Ltd', 'Assistant Manager, Facility and Exam', 'Apr 2021 – Mar 2022'],
         ['ADN EduServices Ltd', 'Facility (IT) and Technical Trainer', 'Feb 2018 – Jan 2020'],
         ['RM Group', 'Network Administrator', 'Jul 2017 – Jan 2018'],
         ['CSL Training', 'Assistant Operation', 'Feb 2014 – Jun 2017'],
