@@ -9,6 +9,14 @@ function e(?string $v): string
     return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
 }
 
+// Adds the file's last-changed time to its address, so browsers fetch the new
+// version as soon as a file changes instead of using an old cached copy.
+function asset(string $path): string
+{
+    $file = dirname(__DIR__) . $path;
+    return $path . (is_file($file) ? '?v=' . filemtime($file) : '');
+}
+
 function course_image(string $slug): string
 {
     global $COURSES, $COURSE_IMAGES, $GROUP_IMAGES;
@@ -88,7 +96,7 @@ function page_header(string $title, string $desc, string $active = '', array $op
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=2">
+  <link rel="stylesheet" href="<?= asset('/assets/css/style.css') ?>">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body class="<?= e($opt['body'] ?? '') ?>">
@@ -227,8 +235,8 @@ function page_footer(array $scripts = []): void
   <a class="wa-float" href="https://wa.me/<?= e($SITE['whatsapp']) ?>" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><?= icon('chat') ?></a>
   <?php endif; ?>
 
-  <script src="/assets/js/main.js?v=2"></script>
-  <?php foreach ($scripts as $s): ?><script src="<?= e($s) ?>"></script><?php endforeach; ?>
+  <script src="<?= asset('/assets/js/main.js') ?>"></script>
+  <?php foreach ($scripts as $s): ?><script src="<?= e(asset($s)) ?>"></script><?php endforeach; ?>
 </body>
 </html>
 <?php
