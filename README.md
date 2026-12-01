@@ -28,7 +28,25 @@ Gallery: upload `.jpg`, `.png` or `.webp` photos to the `gallery/` folder on the
 - `index.php` home page with slider
 - `about.php`, `courses.php`, `course.php` (one template for every course), `blog.php`, `post.php`, `gallery.php`, `contact.php`, `thanks.php`, `404.php`
 - `inc/layout.php` shared header, footer, menu and helpers
-- `register.php` receives the registration form, saves it to `registrations/registrations.csv` outside `public_html` and emails `hello@rahmancbt.com`
+- `register.php` receives the registration form, saves it to `registrations/registrations.csv` outside `public_html` and emails `rahman@rahmancbt.com`
+
+## Blog posts
+
+Each post is one file in `inc/posts/` (the file name becomes the address, e.g. `/blog/ccna-lab-01-basic-device-setup-ssh`).
+Copy an existing file, change the title, category (`cat`), date, summary and body, and it appears on the blog automatically.
+Categories are listed in `inc/posts.php`.
+
+Commands that type themselves out are written inside a terminal block:
+
+```
+[[term title="R1 - basic setup"]]
+R1(config)# hostname R1
+lines without a prompt are shown as output
+[[/term]]
+```
+
+Lab diagrams are drawn by `tools/make_blog_images.py` (run `python3 tools/make_blog_images.py`) into `images/blog/`.
+You can also replace any diagram with a real photo and point the post's `image` at it.
 
 ## Preview locally
 

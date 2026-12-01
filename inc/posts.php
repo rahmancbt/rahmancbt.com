@@ -1,30 +1,50 @@
 <?php
-// Blog posts, newest first. 'body' is HTML.
+// Blog posts. Each post is one file in inc/posts/ that returns its details.
+// To add a post: copy any file there, rename it (the file name becomes the web address), edit it.
+//
+// In a post body, a terminal that types itself out is written like this:
+//   [[term title="R1 - basic setup"]]
+//   R1(config)# hostname R1
+//   output lines are shown without typing
+//   [[/term]]
+// Lines that start with a device prompt (R1#, SW1(config)#, PS C:\>, $, [admin@MikroTik] >, ...)
+// are typed as commands; every other line appears as output.
 
-$POSTS = [
-    'read-a-traceroute' => [
-        'title'   => 'How to read a traceroute',
-        'date'    => '2026-11-01',
-        'image'   => '/images/demo/lab.svg',
-        'tag'     => 'Networking',
-        'summary' => 'What each line means, what the asterisks mean, and how to spot where a connection slows down.',
-        'body'    => <<<'HTML'
-<p class="lead">A traceroute shows the path your data takes to reach a destination, one router at a time.</p>
-
-<h2>Run it</h2>
-<p>On Windows, open Command Prompt and type <code>tracert rahmancbt.com</code>. On Linux or macOS, type <code>traceroute rahmancbt.com</code>.</p>
-
-<h2>Read each line</h2>
-<p>Every line is a hop, which is one router between you and the destination. The first hop is usually your own router. The numbers on the line are how long the reply took, in milliseconds. Most tools send three probes per hop, so you see three times.</p>
-
-<h2>What the asterisks mean</h2>
-<p>An asterisk means that probe got no reply in time. That is not always a fault. Many routers and firewalls are set to ignore these probes while still passing normal traffic. If later hops reply, the path is working.</p>
-
-<h2>Find where it slows down</h2>
-<p>Look for the hop where the time jumps and stays high on every hop after it. That is where the delay starts. A single slow hop followed by fast ones is usually just a router that answers probes slowly.</p>
-
-<h2>When it stops</h2>
-<p>If every line ends in asterisks from one hop onward, the problem is at or just after the last hop that replied. Note that hop's address, because it is the first place to check or to report to your provider.</p>
-HTML,
-    ],
+$POST_CATS = [
+    'ccna'       => 'CCNA Labs',
+    'ccnp'       => 'CCNP Labs',
+    'windows'    => 'Windows Server',
+    'security'   => 'Cyber Security',
+    'mikrotik'   => 'MikroTik',
+    'aws'        => 'AWS Cloud',
+    'marketing'  => 'Facebook Marketing',
+    'networking' => 'Networking',
 ];
+
+$POSTS = [];
+foreach (glob(__DIR__ . '/posts/*.php') as $file) {
+    $p = require $file;
+    $p['tag'] = $POST_CATS[$p['cat']] ?? 'Blog';
+    $POSTS[basename($file, '.php')] = $p;
+}
+uasort($POSTS, fn($a, $b) => strcmp($b['date'], $a['date']));
+
+// Turns [[term]] blocks into animated terminal windows.
+function render_post_body(string $html): string
+{
+    return preg_replace_callback('/\[\[term(?: title="([^"]*)")?\]\]\n?(.*?)\n?\[\[\/term\]\]/s', function ($m) {
+        $title = $m[1] !== '' ? $m[1] : 'Terminal';
+        $prompt = '/^((?:PS [^>]*>)|(?:[A-Z]:\\\\[^>]*>)|(?:\[[^\]]+\]\s*[^>$#]*>)|(?:\[[^\]]+\][$#])|(?:[a-z][a-z0-9_-]*@[^\s$#]+[$#])|(?:\$)|(?:[A-Za-z0-9_-]+(?: \([^)]*\))? #)|(?:[A-Za-z0-9_.-]+(?:\([a-z0-9\/.\-]+\))?[#>]))\s?(.*)$/';
+        $lines = '';
+        foreach (explode("\n", rtrim($m[2])) as $ln) {
+            if (preg_match($prompt, $ln, $p)) {
+                $lines .= '<span class="tl tc"><span class="tp">' . e($p[1]) . '</span> <span class="tx">' . e($p[2]) . '</span></span>';
+            } else {
+                $lines .= '<span class="tl to">' . ($ln === '' ? '&nbsp;' : e($ln)) . '</span>';
+            }
+        }
+        return '<figure class="term"><div class="term-bar"><span class="term-dots"><i></i><i></i><i></i></span><b>' . e($title) . '</b>'
+             . '<span class="term-actions"><button type="button" class="t-replay">Replay</button><button type="button" class="t-copy">Copy commands</button></span></div>'
+             . '<pre class="term-body"><code>' . $lines . '</code></pre></figure>';
+    }, $html);
+}
