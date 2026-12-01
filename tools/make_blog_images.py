@@ -434,4 +434,16 @@ make('facebook-lead-ads-course-enrollment', 'Facebook Marketing 2', 'Lead ads th
       'win': N('box', 1420, 520, 'Enrolled', ['new student'], text='✓', color='#16a34a', size=96, fs=48)},
      [L('aud', 'ad', style='flow'), L('ad', 'form', style='flow'), L('form', 'call', style='flow'), L('call', 'win', style='flow')])
 
+make('mikrotik-ospf-bgp-lab', 'MikroTik Lab 4', 'OSPF inside, eBGP to the ISP (RouterOS v7)', 'Three office routers share routes with OSPF; the edge router peers with the ISP',
+     {'r1': N('mikrotik', 330, 330, 'R1 Branch-A', ['loopback 1.1.1.1', 'LAN 192.168.1.0/24'], lp='left'),
+      'r2': N('mikrotik', 330, 700, 'R2 Branch-B', ['loopback 2.2.2.2', 'LAN 192.168.2.0/24'], lp='left'),
+      'r3': N('mikrotik', 820, 515, 'R3 Edge', ['loopback 3.3.3.3', 'AS 65001'], lp='below'),
+      'isp': N('mikrotik', 1300, 515, 'ISP', ['AS 65002', '203.0.113.1'], lp='below'),
+      'net': N('cloud', 1300, 260, text='Internet')},
+     [L('r1', 'r3', la='ether1', lb='ether2', mid='10.0.13.0/30'), L('r2', 'r3', la='ether1', lb='ether3', mid='10.0.23.0/30'),
+      L('r1', 'r2', la='ether3', lb='ether3', mid='10.0.12.0/30'),
+      L('r3', 'isp', style='wan', la='ether1', mid='eBGP 203.0.113.0/30', mc='#34d399'), L('isp', 'net', style='wan')],
+     [dict(box=(110, 230, 900, 610), label='OSPF area 0 (backbone)', color='#22d3ee'),
+      dict(box=(1110, 380, 380, 300), label='ISP network', color='#fb923c')])
+
 print('diagrams written to', OUT)
