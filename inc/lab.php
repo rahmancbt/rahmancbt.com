@@ -144,7 +144,8 @@ function lab_blocks(string $text): string
             continue;
         }
         if (preg_match('/^\d+\. /', $l)) {
-            $html .= '<ol>';
+            $start = (int)$l;
+            $html .= $start > 1 ? '<ol start="' . $start . '">' : '<ol>';
             while ($i < $n && preg_match('/^\d+\. (.*)$/', $lines[$i], $m)) { $html .= '<li>' . lab_inline($m[1]) . '</li>'; $i++; }
             $html .= '</ol>';
             continue;
