@@ -4,10 +4,11 @@
 
 $SITE = [
     'brand'         => 'rahmancbt',
-    'name'          => 'Rahman',
+    'name'          => 'MD Abdur Rahman',
     'tagline'       => 'Technology skills trainer',
     'email'         => 'hello@rahmancbt.com',
-    'phone'         => '',   // e.g. '+880 1XXX-XXXXXX'
+    'phone'         => '01912-429315',
+    'phone2'        => '01886-275274',   // second number, optional
     'whatsapp'      => '',   // digits only with country code, e.g. '8801XXXXXXXXX'
     'address'       => 'CloudBridge Technologies',
     'training_site' => 'https://trainingcbt.com/',

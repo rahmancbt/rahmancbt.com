@@ -210,7 +210,7 @@ function page_footer(array $scripts = []): void
         <h2>Contact</h2>
         <ul class="foot-contact">
           <li><?= icon('pin') ?> <?= e($SITE['address']) ?></li>
-          <?php if ($SITE['phone']): ?><li><?= icon('phone') ?> <a href="tel:<?= e(preg_replace('/[^0-9+]/', '', $SITE['phone'])) ?>"><?= e($SITE['phone']) ?></a></li><?php endif; ?>
+          <?php foreach (array_filter([$SITE['phone'], $SITE['phone2'] ?? '']) as $ph): ?><li><?= icon('phone') ?> <a href="tel:<?= e(preg_replace('/[^0-9+]/', '', $ph)) ?>"><?= e($ph) ?></a></li><?php endforeach; ?>
           <?php if ($SITE['email']): ?><li><?= icon('mail') ?> <a href="mailto:<?= e($SITE['email']) ?>"><?= e($SITE['email']) ?></a></li><?php endif; ?>
           <li><?= icon('globe') ?> <a href="<?= e($SITE['training_site']) ?>" rel="noopener"><?= e(parse_url($SITE['training_site'], PHP_URL_HOST)) ?></a></li>
         </ul>
