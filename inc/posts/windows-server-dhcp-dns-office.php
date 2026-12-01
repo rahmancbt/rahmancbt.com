@@ -40,6 +40,7 @@ PS C:\> Add-DhcpServerv4Scope -Name "Office LAN" -StartRange 192.168.10.100 -End
 PS C:\> Set-DhcpServerv4OptionValue -ScopeId 192.168.10.0 -Router 192.168.10.1 -DnsServer 192.168.10.10 -DnsDomain office.local
 PS C:\> Add-DhcpServerv4Reservation -ScopeId 192.168.10.0 -IPAddress 192.168.10.150 -ClientId "00-15-5D-0A-1B-2C" -Name "Printer-Accounts" -Description "HP LaserJet, Accounts room"
 [[/term]]
+<figure class="lab-fig"><img src="/images/blog/windows/05-dhcp-new-scope.svg" alt="GUI way: <strong>Tools → DHCP</strong>, right-click <strong>IPv4 → New Scope...</strong> and enter the range." loading="lazy"><figcaption>GUI way: <strong>Tools → DHCP</strong>, right-click <strong>IPv4 → New Scope...</strong> and enter the range.</figcaption></figure>
 <p>Reserve printers, IP phones and CCTV recorders instead of typing static IPs on each device. If you ever change the gateway or DNS, every device picks it up automatically.</p>
 
 <h2>Step 3: DNS records for internal servers</h2>
@@ -50,6 +51,7 @@ PS C:\> Add-DnsServerResourceRecordA -ZoneName office.local -Name erp -IPv4Addre
 PS C:\> Add-DnsServerResourceRecordCName -ZoneName office.local -Name intranet -HostNameAlias erp.office.local
 PS C:\> Set-DnsServerForwarder -IPAddress 8.8.8.8, 1.1.1.1
 [[/term]]
+<figure class="lab-fig"><img src="/images/blog/windows/06-dns-new-host.svg" alt="GUI way: <strong>Tools → DNS</strong>, right-click the zone <em>office.local</em> → <strong>New Host (A or AAAA)...</strong>" loading="lazy"><figcaption>GUI way: <strong>Tools → DNS</strong>, right-click the zone <em>office.local</em> → <strong>New Host (A or AAAA)...</strong></figcaption></figure>
 <p>Forwarders send internet lookups to public DNS servers. Your server answers for office.local itself and forwards everything else.</p>
 
 <h2>Step 4: Clean up old records</h2>
@@ -89,5 +91,6 @@ IPAddress       HostName                AddressState
   <li>For two DHCP servers, use <code>Add-DhcpServerv4Failover</code> instead of two separate scopes.</li>
   <li>Document every reservation with a clear name and description.</li>
 </ul>
+<p class="muted">Screens in this post are drawn illustrations of the Windows Server tools, made to show where to click. They can look slightly different between Windows Server 2019, 2022 and 2025.</p>
 HTML,
 ];

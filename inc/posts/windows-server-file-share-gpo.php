@@ -35,6 +35,7 @@ D:\Shares\Accounts OFFICE\Domain Admins:(OI)(CI)(F)
                    OFFICE\Accounts-Staff:(OI)(CI)(M)
 [[/term]]
 
+<figure class="lab-fig"><img src="/images/blog/windows/07-folder-ntfs-permissions.svg" alt="GUI way: right-click the folder → <strong>Properties → Security</strong>, select <em>Accounts-Staff</em>, tick <strong>Modify</strong>." loading="lazy"><figcaption>GUI way: right-click the folder → <strong>Properties → Security</strong>, select <em>Accounts-Staff</em>, tick <strong>Modify</strong>.</figcaption></figure>
 <h2>Step 3: Map the S: drive with Group Policy</h2>
 <p>Create the GPO and link it to the Accounts OU from PowerShell:</p>
 [[term title="DC01 - create and link the GPO"]]
@@ -48,6 +49,7 @@ PS C:\> New-GPO -Name "Map Accounts Drive" | New-GPLink -Target "OU=Accounts,OU=
   <li>On the <strong>Common</strong> tab, tick <em>Item-level targeting</em> and target the security group <em>OFFICE\Accounts-Staff</em>, so the drive only appears for that team.</li>
 </ol>
 
+<figure class="lab-fig"><img src="/images/blog/windows/08-gpo-drive-map.svg" alt="The drive map in the Group Policy Management Editor: <strong>User Configuration → Preferences → Windows Settings → Drive Maps</strong>." loading="lazy"><figcaption>The drive map in the Group Policy Management Editor: <strong>User Configuration → Preferences → Windows Settings → Drive Maps</strong>.</figcaption></figure>
 <h2>Step 4: Company password and lockout policy</h2>
 <p>The domain-wide password policy lives in the Default Domain Policy. These settings follow common guidance: long passwords, lockout after repeated failures.</p>
 [[term title="DC01 - password policy"]]
@@ -96,5 +98,6 @@ OK           S:        \\DC01\Accounts           Microsoft Windows Network
   <li>Keep shares on a separate data disk, not on C:.</li>
   <li>Shadow copies are not a backup. Also copy the data off the server (see the AWS S3 backup lab).</li>
 </ul>
+<p class="muted">Screens in this post are drawn illustrations of the Windows Server tools, made to show where to click. They can look slightly different between Windows Server 2019, 2022 and 2025.</p>
 HTML,
 ];

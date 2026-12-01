@@ -40,6 +40,9 @@ The target server will be configured as a domain controller and restarted when t
 Do you want to continue with this operation?
 [Y] Yes  [A] Yes to All  [N] No  [L] No to All  [S] Suspend  [?] Help (default is "Y"): Y
 [[/term]]
+<figure class="lab-fig"><img src="/images/blog/windows/01-sm-add-roles.svg" alt="GUI way, step 1: <strong>Server Manager → Manage → Add Roles and Features</strong>." loading="lazy"><figcaption>GUI way, step 1: <strong>Server Manager → Manage → Add Roles and Features</strong>.</figcaption></figure>
+<figure class="lab-fig"><img src="/images/blog/windows/02-adds-role.svg" alt="Step 2: tick <strong>Active Directory Domain Services</strong>, accept the management tools, then Next until Install." loading="lazy"><figcaption>Step 2: tick <strong>Active Directory Domain Services</strong>, accept the management tools, then Next until Install.</figcaption></figure>
+<figure class="lab-fig"><img src="/images/blog/windows/03-adds-new-forest.svg" alt="Step 3: click the yellow flag → <strong>Promote this server to a domain controller</strong> → <em>Add a new forest</em>, root domain <em>office.local</em>." loading="lazy"><figcaption>Step 3: click the yellow flag → <strong>Promote this server to a domain controller</strong> → <em>Add a new forest</em>, root domain <em>office.local</em>.</figcaption></figure>
 <p>The server restarts. Log in as <code>OFFICE\Administrator</code>. Store the DSRM password safely; you need it to repair Active Directory.</p>
 
 <h2>Step 3: OUs that match the company</h2>
@@ -67,6 +70,7 @@ Password: **********
 PS C:\> Add-ADGroupMember -Identity "Accounts-Staff" -Members karim
 [[/term]]
 
+<figure class="lab-fig"><img src="/images/blog/windows/04-aduc-new-user.svg" alt="GUI way: <strong>Tools → Active Directory Users and Computers</strong>, right-click the OU → <strong>New → User</strong>." loading="lazy"><figcaption>GUI way: <strong>Tools → Active Directory Users and Computers</strong>, right-click the OU → <strong>New → User</strong>.</figcaption></figure>
 <h3>Create many users from a CSV file</h3>
 <p>HR usually sends a staff list in Excel. Save it as <code>C:\staff.csv</code>:</p>
 <pre class="code"><code>First,Last,User,Dept
@@ -117,5 +121,6 @@ netlogon Running
   <li>Never use the Administrator account daily. Create a named admin account for each IT person.</li>
   <li>Back up the system state of the DC with Windows Server Backup.</li>
 </ul>
+<p class="muted">Screens in this post are drawn illustrations of the Windows Server tools, made to show where to click. They can look slightly different between Windows Server 2019, 2022 and 2025.</p>
 HTML,
 ];
