@@ -1,21 +1,21 @@
 <?php
 require __DIR__ . '/inc/layout.php';
 require __DIR__ . '/inc/profile.php';
-page_header('About', 'About MD Abdur Rahman, technical trainer and IT network professional with over 15 years of experience in networking, Windows Server and cyber security.', 'about');
-page_banner('About MD Abdur Rahman', 'Technical trainer and IT network professional, Dhaka.', [['About', '']], '/images/demo/classroom.svg');
+page_header('About', 'About MD Abdur Rahman Sumon, technical trainer and IT network professional with over 15 years of experience in networking, Windows Server and cyber security.', 'about');
+page_banner('About MD Abdur Rahman Sumon', $SITE['tagline'] . ', Dhaka.', [['About', '']], '/images/demo/classroom.svg');
 ?>
     <section class="section">
       <div class="wrap about-split">
         <div class="about-media reveal">
           <div class="portrait">
             <span class="p-chip p1">CCNA</span><span class="p-chip p2">Network+</span><span class="p-chip p3">NSE 4</span><span class="p-chip p4">MTCNA</span>
-            <img src="/images/md-abdur-rahman.jpg" alt="MD Abdur Rahman" width="300" height="300" loading="lazy">
-            <p class="portrait-name"><strong>MD Abdur Rahman</strong>Technical Trainer &middot; IT Network Professional</p>
+            <img src="/images/md-abdur-rahman.jpg" alt="MD Abdur Rahman Sumon" width="300" height="300" loading="lazy">
+            <p class="portrait-name"><strong><?= e($SITE['name']) ?></strong><?= e($SITE['tagline']) ?></p>
           </div>
         </div>
         <div class="reveal">
           <p class="eyebrow">Who I am</p>
-          <h2>I'm MD Abdur Rahman, an IT network professional and technical trainer.</h2>
+          <h2>I'm MD Abdur Rahman Sumon, an IT infrastructure and network security trainer.</h2>
           <p><?= e($PROFILE['objective']) ?></p>
           <ul class="facts-row">
             <?php foreach ($PROFILE['facts'] as [$big, $small]): ?>

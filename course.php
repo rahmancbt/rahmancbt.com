@@ -58,7 +58,7 @@ page_header($c['title'], $c['summary'], 'courses');
               <div><dt><?= icon('users') ?> Who it is for</dt><dd><?= e($c['who']) ?></dd></div>
               <div><dt><?= icon('book') ?> Before you start</dt><dd><?= e($c['prereq']) ?></dd></div>
               <div><dt><?= icon('shield') ?> Certification</dt><dd><?= e($c['cert']) ?></dd></div>
-              <div><dt><?= icon('clock') ?> Duration and fee</dt><dd>Confirmed when you register. Set by CloudBridge Technologies for each batch.</dd></div>
+              <div><dt><?= icon('clock') ?> Duration and fee</dt><dd>Confirmed when you register, as they are set for each batch.</dd></div>
             </dl>
             <a class="btn btn-block" href="/contact?course=<?= e($slug) ?>">Register now <?= icon('arrow') ?></a>
           </div>

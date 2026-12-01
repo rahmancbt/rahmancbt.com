@@ -1,7 +1,7 @@
 <?php
 require __DIR__ . '/inc/layout.php';
 require __DIR__ . '/inc/posts.php';
-page_header('Blog', 'Tutorials and technology tips from MD Abdur Rahman.', 'blog');
+page_header('Blog', 'Tutorials and technology tips from MD Abdur Rahman Sumon.', 'blog');
 page_banner('Blog and tutorials', 'Short, practical write-ups on networking, servers, security and the web.', [['Blog', '']], '/images/demo/lab.svg');
 ?>
     <section class="section">

@@ -11,7 +11,7 @@ $errors = [
 $err = $errors[$_GET['error'] ?? ''] ?? '';
 $picked = (string)($_GET['course'] ?? '');
 
-page_header('Register or contact', 'Register for a course or send a question to MD Abdur Rahman at CloudBridge Technologies.', 'contact');
+page_header('Register or contact', 'Register for a course or send a question to MD Abdur Rahman Sumon, IT infrastructure and network security trainer in Dhaka.', 'contact');
 page_banner('Register or ask a question', 'Fill in the form and I will contact you about the next batch, the fee and how to join.', [['Contact', '']], '/images/demo/web.svg');
 ?>
     <section class="section">
@@ -68,10 +68,10 @@ page_banner('Register or ask a question', 'Fill in the form and I will contact y
           <div class="info-body">
             <h2>Contact details</h2>
             <ul class="info-list">
-              <li><span class="f-icon"><?= icon('pin') ?></span><span><strong>Training centre</strong><?= e($SITE['address']) ?></span></li>
+              <li><span class="f-icon"><?= icon('pin') ?></span><span><strong>Location</strong><?= e($SITE['address']) ?></span></li>
               <?php if ($SITE['phone']): ?><li><span class="f-icon"><?= icon('phone') ?></span><span><strong>Phone</strong><?php foreach (array_filter([$SITE['phone'], $SITE['phone2'] ?? '']) as $ph): ?><a href="tel:<?= e(preg_replace('/[^0-9+]/', '', $ph)) ?>"><?= e($ph) ?></a><?php endforeach; ?></span></li><?php endif; ?>
               <?php if ($SITE['email']): ?><li><span class="f-icon"><?= icon('mail') ?></span><span><strong>Email</strong><a href="mailto:<?= e($SITE['email']) ?>"><?= e($SITE['email']) ?></a></span></li><?php endif; ?>
-              <li><span class="f-icon"><?= icon('globe') ?></span><span><strong>Class schedules</strong><a href="<?= e($SITE['training_site']) ?>" rel="noopener"><?= e(parse_url($SITE['training_site'], PHP_URL_HOST)) ?></a></span></li>
+              <?php if ($SITE['training_site']): ?><li><span class="f-icon"><?= icon('globe') ?></span><span><strong>Class schedules</strong><a href="<?= e($SITE['training_site']) ?>" rel="noopener"><?= e(parse_url($SITE['training_site'], PHP_URL_HOST)) ?></a></span></li><?php endif; ?>
             </ul>
             <?php if ($SITE['whatsapp']): ?><a class="btn btn-wa btn-block" href="https://wa.me/<?= e($SITE['whatsapp']) ?>" target="_blank" rel="noopener"><?= icon('chat') ?> Chat on WhatsApp</a><?php endif; ?>
           </div>

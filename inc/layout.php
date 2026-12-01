@@ -182,7 +182,7 @@ function page_footer(array $scripts = []): void
           <span class="logo-mark">R</span>
           <span class="logo-text"><?= e($SITE['brand']) ?><small><?= e($SITE['tagline']) ?></small></span>
         </a>
-        <p>Practical training in networking, servers, cloud, cyber security, web development and digital marketing at CloudBridge Technologies.</p>
+        <p>Hands-on training in networking, Windows and Linux servers, cloud, cyber security, CCTV, web development and digital marketing, with preparation for Cisco, CompTIA, Fortinet, MikroTik and NSDA certifications.</p>
         <?php $social = array_filter(['Facebook' => $SITE['facebook'], 'YouTube' => $SITE['youtube'], 'LinkedIn' => $SITE['linkedin']]); ?>
         <?php if ($social): ?>
         <p class="social">
@@ -212,7 +212,7 @@ function page_footer(array $scripts = []): void
           <li><?= icon('pin') ?> <?= e($SITE['address']) ?></li>
           <?php foreach (array_filter([$SITE['phone'], $SITE['phone2'] ?? '']) as $ph): ?><li><?= icon('phone') ?> <a href="tel:<?= e(preg_replace('/[^0-9+]/', '', $ph)) ?>"><?= e($ph) ?></a></li><?php endforeach; ?>
           <?php if ($SITE['email']): ?><li><?= icon('mail') ?> <a href="mailto:<?= e($SITE['email']) ?>"><?= e($SITE['email']) ?></a></li><?php endif; ?>
-          <li><?= icon('globe') ?> <a href="<?= e($SITE['training_site']) ?>" rel="noopener"><?= e(parse_url($SITE['training_site'], PHP_URL_HOST)) ?></a></li>
+          <?php if ($SITE['training_site']): ?><li><?= icon('globe') ?> <a href="<?= e($SITE['training_site']) ?>" rel="noopener"><?= e(parse_url($SITE['training_site'], PHP_URL_HOST)) ?></a></li><?php endif; ?>
         </ul>
       </div>
     </div>

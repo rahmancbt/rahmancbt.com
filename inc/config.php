@@ -3,15 +3,15 @@
 // Anything left empty ('') is simply hidden on the site.
 
 $SITE = [
-    'brand'         => 'rahmancbt',
-    'name'          => 'MD Abdur Rahman',
-    'tagline'       => 'Technology skills trainer',
+    'brand'         => 'MD Abdur Rahman Sumon',
+    'name'          => 'MD Abdur Rahman Sumon',
+    'tagline'       => 'IT Infrastructure & Network Security Trainer',
     'email'         => 'hello@rahmancbt.com',
     'phone'         => '01912-429315',
     'phone2'        => '01886-275274',   // second number, optional
     'whatsapp'      => '',   // digits only with country code, e.g. '8801XXXXXXXXX'
-    'address'       => 'CloudBridge Technologies',
-    'training_site' => 'https://trainingcbt.com/',
+    'address'       => 'Dhaka, Bangladesh',
+    'training_site' => '',   // optional link to a training centre website
     'facebook'      => '',
     'youtube'       => '',
     'linkedin'      => '',

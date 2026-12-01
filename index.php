@@ -7,7 +7,7 @@ require __DIR__ . '/inc/certificates.php';
 $featured = ['cisco-ccna', 'linux-server', 'aws-cloud', 'cyber-security-fundamentals', 'web-development', 'digital-marketing'];
 $counts = array_count_values(array_column($COURSES, 'group'));
 
-page_header('', 'MD Abdur Rahman trains people in networking, servers, cyber security, cloud, web development and digital marketing at CloudBridge Technologies.', 'home', ['body' => 'home']);
+page_header('', 'MD Abdur Rahman Sumon, IT infrastructure and network security trainer in Dhaka. Hands-on courses in networking, servers, cyber security, cloud, web development and digital marketing.', 'home', ['body' => 'home']);
 ?>
     <section class="slider" aria-roledescription="carousel" aria-label="Featured training">
       <div class="slides">
@@ -101,13 +101,13 @@ page_header('', 'MD Abdur Rahman trains people in networking, servers, cyber sec
         <div class="about-media reveal">
           <div class="portrait">
             <span class="p-chip p1">CCNA</span><span class="p-chip p2">Network+</span><span class="p-chip p3">NSE 4</span><span class="p-chip p4">MTCNA</span>
-            <img src="/images/md-abdur-rahman.jpg" alt="MD Abdur Rahman" width="300" height="300" loading="lazy">
-            <p class="portrait-name"><strong>MD Abdur Rahman</strong>Technical Trainer &middot; IT Network Professional</p>
+            <img src="/images/md-abdur-rahman.jpg" alt="MD Abdur Rahman Sumon" width="300" height="300" loading="lazy">
+            <p class="portrait-name"><strong><?= e($SITE['name']) ?></strong><?= e($SITE['tagline']) ?></p>
           </div>
         </div>
         <div class="reveal">
           <p class="eyebrow">Meet your trainer</p>
-          <h2>Hi, I'm MD Abdur Rahman. I teach the skills people need to work in IT.</h2>
+          <h2>Hi, I'm MD Abdur Rahman Sumon. I teach the skills people need to work in IT.</h2>
           <p>I have worked in IT, networking and training for over 15 years, and I hold CCNA, CompTIA Network+, Fortinet NSE 4 and MikroTik MTCNA certifications. Classes are practical: you work on real devices, servers and websites from the first week, make mistakes on purpose, and learn to find and fix them.</p>
           <ul class="ticks">
             <li><?= icon('check') ?> Real equipment and live labs, not only slides</li>
