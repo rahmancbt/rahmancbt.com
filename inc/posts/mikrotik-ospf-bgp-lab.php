@@ -1,29 +1,52 @@
 <?php
 return [
-    'title'   => 'MikroTik Lab 4: OSPF inside, eBGP to the ISP (RouterOS v7, CLI and Winbox)',
+    'title'   => 'MikroTik Lab 4: OSPF ও eBGP Configuration – RouterOS v7 (CLI + Winbox Step-by-Step)',
     'cat'     => 'mikrotik',
     'date'    => '2026-12-01',
     'level'   => 'Intermediate to advanced',
     'time'    => '75 min lab',
     'image'   => '/images/blog/mikrotik-ospf-bgp-lab.svg',
-    'summary' => 'Build a real company design on MikroTik: three routers share routes with OSPF, the edge router peers with the ISP using eBGP, and the ISP default route reaches every branch. Every step shown as terminal commands and as Winbox screens.',
-    'body'    => <<<'HTML'
-<p class="lead">This is the design you find in many companies and ISPs: OSPF inside the network, so branches find each other automatically, and BGP at the edge, so the company can announce its own public IP block to the ISP. Each step below is shown twice: as RouterOS v7 commands you can paste into <strong>New Terminal</strong>, and as the same step in <strong>Winbox</strong>.</p>
+    'summary' => 'Company-র তিনটা MikroTik router OSPF দিয়ে route শেয়ার করবে, edge router ISP-র সাথে eBGP চালাবে, এবং ISP-র default route OSPF দিয়ে সব branch-এ পৌঁছাবে। প্রতিটা step CLI ও Winbox দুইভাবেই।',
+    'lab'     => <<<'LAB'
+@overview
+অনেক company ও ISP-র design এমন: ভেতরে **OSPF** (branch-গুলো নিজে থেকে একে অপরকে খুঁজে পায়) আর edge-এ **BGP** (company নিজের public IP block ISP-কে announce করে)। RouterOS v7-এ OSPF ও BGP সম্পূর্ণ নতুনভাবে লেখা হয়েছে। এই lab-এ প্রতিটা step terminal command ও Winbox screen দুইভাবে দেখানো হয়েছে।
 
-<div class="warn"><strong>RouterOS v7 only.</strong> OSPF and BGP were completely rewritten in RouterOS 7. Commands such as <code>/routing ospf network</code> or <code>/routing bgp peer</code> are from v6 and do not exist in v7. Check your version with <code>/system resource print</code>.</div>
+> warn: এই lab শুধু RouterOS v7-এর জন্য। v6-এর `/routing ospf network` বা `/routing bgp peer` command v7-এ নেই। Version দেখুন: `/system resource print`।
 
-<h2>Lab plan</h2>
-<div class="table-wrap"><table>
-  <tr><th>Router</th><th>Loopback / Router ID</th><th>Interfaces</th><th>Role</th></tr>
-  <tr><td>R1 Branch-A</td><td>1.1.1.1</td><td>ether1 10.0.13.1/30 (to R3), ether3 10.0.12.1/30 (to R2), ether2 LAN 192.168.1.1/24</td><td>OSPF</td></tr>
-  <tr><td>R2 Branch-B</td><td>2.2.2.2</td><td>ether1 10.0.23.1/30 (to R3), ether3 10.0.12.2/30 (to R1), ether2 LAN 192.168.2.1/24</td><td>OSPF</td></tr>
-  <tr><td>R3 Edge</td><td>3.3.3.3</td><td>ether2 10.0.13.2/30, ether3 10.0.23.2/30, ether1 WAN 203.0.113.2/30</td><td>OSPF + eBGP, AS 65001</td></tr>
-  <tr><td>ISP</td><td>9.9.9.9</td><td>203.0.113.1/30</td><td>eBGP, AS 65002</td></tr>
-</table></div>
-<p>The company owns the public block <strong>198.51.100.0/24</strong> and announces it to the ISP with BGP. The ISP sends back only a default route. R3 passes that default route into OSPF, so R1 and R2 reach the internet without any static routes.</p>
+@scenario
+একটা company-র দুটো branch router (R1, R2) আর একটা edge router (R3)। Company-র নিজস্ব public block **198.51.100.0/24**। চাহিদা:
 
-<h2>Part 1: Addresses and a loopback</h2>
-<p>A loopback is an address that never goes down, because it is not tied to a cable. We use it as the router ID. In RouterOS a loopback is simply an empty bridge.</p>
+- Branch-গুলো একে অপরের LAN নিজে থেকে শিখবে, একটা link নষ্ট হলে অন্য পথে যাবে।
+- Edge router ISP (AS 65002)-র সাথে eBGP চালিয়ে company-র block announce করবে।
+- ISP শুধু default route পাঠাবে, যা OSPF দিয়ে সব branch-এ যাবে; branch-এ কোনো static route থাকবে না।
+
+@objectives
+- Loopback তৈরি করে router ID হিসেবে ব্যবহার করা
+- v7 OSPF: instance, area ও interface template
+- ptp link ও passive interface বোঝা
+- BGP announcement-এর জন্য blackhole route ও address list
+- Routing filter দিয়ে শুধু default route গ্রহণ
+- eBGP connection ও `originate-default`
+
+@requirements
+- ৪টা MikroTik (RouterOS v7) বা CHR VM (GNS3/EVE-NG)
+- Winbox 3.40+ বা Winbox 4
+- MikroTik Lab 1 এবং OSPF/BGP-র মৌলিক ধারণা (CCNA Lab 5, CCNP Lab 2)
+
+@topology
+R1 ও R2 একে অপরের সাথে এবং R3-এর সাথে যুক্ত (triangle, OSPF area 0)। R3-এর ether1 ISP-র সাথে eBGP।
+
+@table
+Router | Loopback / Router ID | Interfaces | Role
+R1 Branch-A | 1.1.1.1 | ether1 10.0.13.1/30 (R3), ether3 10.0.12.1/30 (R2), ether2 LAN 192.168.1.1/24 | OSPF
+R2 Branch-B | 2.2.2.2 | ether1 10.0.23.1/30 (R3), ether3 10.0.12.2/30 (R1), ether2 LAN 192.168.2.1/24 | OSPF
+R3 Edge | 3.3.3.3 | ether2 10.0.13.2/30, ether3 10.0.23.2/30, ether1 WAN 203.0.113.2/30 | OSPF + eBGP AS 65001
+ISP | 9.9.9.9 | 203.0.113.1/30 | eBGP AS 65002
+
+@step Identity, loopback ও address দেওয়া
+#purpose
+Loopback কোনো cable-এর উপর নির্ভর করে না, তাই কখনো down হয় না। এটাকে router ID হিসেবে ব্যবহার করলে ID স্থির থাকে। RouterOS-এ loopback = খালি bridge।
+#config
 [[term title="R1 - identity, loopback and addresses"]]
 [admin@MikroTik] > /system identity set name=R1
 [admin@R1] > /interface bridge add name=loopback
@@ -32,82 +55,82 @@ return [
 [admin@R1] > /ip address add address=10.0.12.1/30 interface=ether3 comment="to R2"
 [admin@R1] > /ip address add address=192.168.1.1/24 interface=ether2 comment="Branch-A LAN"
 [[/term]]
-<figure class="lab-fig"><img src="/images/blog/winbox/01-loopback-address.svg" alt="Winbox: IP, Addresses, add 1.1.1.1/32 on interface loopback" loading="lazy"><figcaption>Winbox: <strong>IP → Addresses → +</strong>, enter 1.1.1.1/32, choose interface <em>loopback</em>, OK. (Create the bridge first under Bridge → +.)</figcaption></figure>
-<p>Do the same on R2 and R3 with their own addresses from the table.</p>
+<figure class="lab-fig"><img src="/images/blog/winbox/01-loopback-address.svg" alt="Winbox: IP, Addresses, add 1.1.1.1/32 on interface loopback" loading="lazy"><figcaption>Winbox: <strong>IP → Addresses → +</strong>, Address 1.1.1.1/32, Interface <em>loopback</em>, OK।</figcaption></figure>
+R2 ও R3-তে table অনুযায়ী একইভাবে করুন।
+#explain
+`/32` → loopback-এ একটা মাত্র address।
+#expected
+`/ip address print`-এ সব address।
 
-<h2>Part 2: OSPF instance</h2>
-<p>In v7 OSPF has three building blocks: the <strong>instance</strong> (process and router ID), the <strong>area</strong>, and <strong>interface templates</strong> (which interfaces and networks join the area).</p>
+@step OSPF instance তৈরি করা
+#purpose
+v7 OSPF-এর তিন অংশ: **instance** (process ও router ID), **area**, **interface template**। প্রথমে instance।
+#config
 [[term title="R1 - OSPF instance"]]
 [admin@R1] > /routing ospf instance add name=ospf-1 version=2 router-id=1.1.1.1
 [[/term]]
-<figure class="lab-fig"><img src="/images/blog/winbox/02-ospf-instance.svg" alt="Winbox: Routing, OSPF, Instances, new instance ospf-1 with router ID 1.1.1.1" loading="lazy"><figcaption>Winbox: <strong>Routing → OSPF → Instances → +</strong>. Name <em>ospf-1</em>, Version 2, Router ID <em>1.1.1.1</em>.</figcaption></figure>
+<figure class="lab-fig"><img src="/images/blog/winbox/02-ospf-instance.svg" alt="Winbox: Routing, OSPF, Instances, new instance" loading="lazy"><figcaption>Winbox: <strong>Routing → OSPF → Instances → +</strong>, Name <em>ospf-1</em>, Router ID <em>1.1.1.1</em>।</figcaption></figure>
+#explain
+`version=2` → IPv4-এর OSPFv2।
+#expected
+Instances tab-এ ospf-1।
 
-<h2>Part 3: Backbone area</h2>
+@step Backbone area তৈরি করা
+#purpose
+সব router area 0 (backbone)-এ থাকবে।
+#config
 [[term title="R1 - area 0"]]
 [admin@R1] > /routing ospf area add name=backbone area-id=0.0.0.0 instance=ospf-1
 [[/term]]
-<figure class="lab-fig"><img src="/images/blog/winbox/03-ospf-area.svg" alt="Winbox: OSPF Areas tab, new area backbone with area ID 0.0.0.0" loading="lazy"><figcaption>Winbox: <strong>Areas</strong> tab → <strong>+</strong>. Name <em>backbone</em>, Instance <em>ospf-1</em>, Area ID <em>0.0.0.0</em>.</figcaption></figure>
+<figure class="lab-fig"><img src="/images/blog/winbox/03-ospf-area.svg" alt="Winbox: OSPF Areas tab, new area backbone" loading="lazy"><figcaption>Winbox: <strong>Areas → +</strong>, Name <em>backbone</em>, Instance <em>ospf-1</em>, Area ID <em>0.0.0.0</em>।</figcaption></figure>
+#explain
+Area ID 0.0.0.0 = area 0।
+#expected
+Areas tab-এ backbone।
 
-<h2>Part 4: Interface templates</h2>
-<p>The two router links use <code>type=ptp</code>: on a link with only two routers there is no need to elect a designated router, so neighbors come up faster. The loopback and the LAN are <code>passive</code>: they are advertised, but OSPF does not send hellos there, so nobody on the LAN can inject routes.</p>
+@step Interface template দিয়ে network যোগ করা
+#purpose
+কোন interface/network OSPF-এ থাকবে তা template ঠিক করে। Router-to-router link **ptp** (DR election লাগে না, দ্রুত neighbor), loopback ও LAN **passive** (advertise হবে, কিন্তু hello যাবে না)।
+#config
 [[term title="R1 - interface templates"]]
 [admin@R1] > /routing ospf interface-template add area=backbone networks=1.1.1.1/32 passive
 [admin@R1] > /routing ospf interface-template add area=backbone networks=192.168.1.0/24 passive
 [admin@R1] > /routing ospf interface-template add area=backbone interfaces=ether1 networks=10.0.13.0/30 type=ptp cost=10
 [admin@R1] > /routing ospf interface-template add area=backbone interfaces=ether3 networks=10.0.12.0/30 type=ptp cost=10
-[admin@R1] > /routing ospf interface-template print
-Columns: AREA, INTERFACES, NETWORKS, TYPE, COST, PASSIVE
-#  AREA      INTERFACES  NETWORKS        TYPE       COST  PASSIVE
-0  backbone              1.1.1.1/32      broadcast     1  yes
-1  backbone              192.168.1.0/24  broadcast     1  yes
-2  backbone  ether1      10.0.13.0/30    ptp          10
-3  backbone  ether3      10.0.12.0/30    ptp          10
 [[/term]]
-<figure class="lab-fig"><img src="/images/blog/winbox/04-ospf-interface-template.svg" alt="Winbox: OSPF Interface Templates tab, new template for network 10.0.13.0/30 type ptp" loading="lazy"><figcaption>Winbox: <strong>Interface Templates</strong> tab → <strong>+</strong>. Networks <em>10.0.13.0/30</em>, Area <em>backbone</em>, Type <em>ptp</em>. For the loopback and LAN, tick <em>Passive</em>.</figcaption></figure>
+<figure class="lab-fig"><img src="/images/blog/winbox/04-ospf-interface-template.svg" alt="Winbox: OSPF Interface Templates, new template type ptp" loading="lazy"><figcaption>Winbox: <strong>Interface Templates → +</strong>, Networks <em>10.0.13.0/30</em>, Area <em>backbone</em>, Type <em>ptp</em>। Loopback ও LAN-এ <em>Passive</em> tick।</figcaption></figure>
+R2 ও R3-তে নিজের address দিয়ে একইভাবে instance, area ও template দিন।
+> warn: R3-এর WAN ether1 কখনো OSPF template-এ যোগ করবেন না; ISP-র সাথে শুধু BGP।
+#explain
+- `networks` → এই subnet-এর address থাকা interface OSPF-এ।
+- `cost=10` → link-এর cost; ছোট cost-এর পথ পছন্দ হয়।
+#expected
+neighbor router configure হলে কয়েক সেকেন্ডে neighbor আসবে।
 
-<h3>R2 and R3, the same pattern</h3>
-[[term title="R2 - OSPF"]]
-[admin@R2] > /routing ospf instance add name=ospf-1 version=2 router-id=2.2.2.2
-[admin@R2] > /routing ospf area add name=backbone area-id=0.0.0.0 instance=ospf-1
-[admin@R2] > /routing ospf interface-template add area=backbone networks=2.2.2.2/32 passive
-[admin@R2] > /routing ospf interface-template add area=backbone networks=192.168.2.0/24 passive
-[admin@R2] > /routing ospf interface-template add area=backbone interfaces=ether1 networks=10.0.23.0/30 type=ptp cost=10
-[admin@R2] > /routing ospf interface-template add area=backbone interfaces=ether3 networks=10.0.12.0/30 type=ptp cost=10
-[[/term]]
-[[term title="R3 - OSPF (the WAN ether1 is NOT added)"]]
-[admin@R3-Edge] > /routing ospf instance add name=ospf-1 version=2 router-id=3.3.3.3
-[admin@R3-Edge] > /routing ospf area add name=backbone area-id=0.0.0.0 instance=ospf-1
-[admin@R3-Edge] > /routing ospf interface-template add area=backbone networks=3.3.3.3/32 passive
-[admin@R3-Edge] > /routing ospf interface-template add area=backbone interfaces=ether2 networks=10.0.13.0/30 type=ptp cost=10
-[admin@R3-Edge] > /routing ospf interface-template add area=backbone interfaces=ether3 networks=10.0.23.0/30 type=ptp cost=10
-[[/term]]
-<div class="warn"><strong>Never run OSPF towards the ISP.</strong> The WAN link uses BGP only. If you add ether1 to an OSPF template, you may form an OSPF neighborship with the ISP and leak your internal routes.</div>
-
-<h2>Part 5: Check OSPF</h2>
+@step OSPF neighbor ও route check করা
+#purpose
+BGP-তে যাওয়ার আগে নিশ্চিত হওয়া যে ভেতরের routing ঠিক আছে।
+#config
 [[term title="R1 - neighbors and OSPF routes"]]
 [admin@R1] > /routing ospf neighbor print
-Flags: V - virtual; D - dynamic
- 0  D instance=ospf-1 area=backbone address=10.0.13.2 router-id=3.3.3.3 state="Full" state-changes=5 adjacency=4m12s timeout=37s
- 1  D instance=ospf-1 area=backbone address=10.0.12.2 router-id=2.2.2.2 state="Full" state-changes=5 adjacency=3m58s timeout=33s
+ 0  D instance=ospf-1 area=backbone address=10.0.13.2 router-id=3.3.3.3 state="Full"
+ 1  D instance=ospf-1 area=backbone address=10.0.12.2 router-id=2.2.2.2 state="Full"
 [admin@R1] > /ip route print where ospf
-Flags: D - DYNAMIC; A - ACTIVE; c - CONNECT, s - STATIC, o - OSPF, b - BGP
-Columns: DST-ADDRESS, GATEWAY, DISTANCE
     DST-ADDRESS      GATEWAY           DISTANCE
 DAo 2.2.2.2/32       10.0.12.2%ether3       110
 DAo 3.3.3.3/32       10.0.13.2%ether1       110
-DAo 10.0.23.0/30     10.0.13.2%ether1       110
 DAo 192.168.2.0/24   10.0.12.2%ether3       110
 [[/term]]
-<figure class="lab-fig"><img src="/images/blog/winbox/05-ospf-neighbors.svg" alt="Winbox: OSPF Neighbors tab showing two neighbors in Full state" loading="lazy"><figcaption>Winbox: the <strong>Neighbors</strong> tab. Both neighbors must show state <em>Full</em>.</figcaption></figure>
-<p>R1 reaches Branch-B's LAN directly over the R1–R2 link. If you disable that link, the route moves to the path through R3 within seconds; try it with <code>/interface disable ether3</code> and print the routes again.</p>
+<figure class="lab-fig"><img src="/images/blog/winbox/05-ospf-neighbors.svg" alt="Winbox: OSPF Neighbors tab, state Full" loading="lazy"><figcaption>Winbox: <strong>Neighbors</strong> tab-এ দুই neighbor <em>Full</em>।</figcaption></figure>
+#explain
+`DAo` → Dynamic, Active, OSPF। Distance 110 = OSPF।
+#expected
+দুই neighbor Full; অন্য branch-এর LAN route দেখা যাচ্ছে।
 
-<h2>Part 6: Prepare BGP on the edge router</h2>
-<p>Three things come before the BGP connection itself:</p>
-<ol>
-  <li><strong>A route for the block you announce.</strong> BGP only announces a prefix that exists in the routing table. A blackhole route for the whole /24 is the standard way to do this.</li>
-  <li><strong>An address list</strong> naming what to announce. The BGP connection reads it with <code>output.network</code>.</li>
-  <li><strong>An input filter</strong> that accepts only the default route from the ISP. Never accept everything an ISP sends unless you have planned for a full internet table.</li>
-</ol>
+@step BGP-র প্রস্তুতি: announce list ও input filter
+#purpose
+BGP শুধু সেই prefix announce করে যা routing table-এ আছে, তাই company block-এর জন্য **blackhole route** লাগে। Address list বলে কী announce হবে, আর input filter ISP থেকে শুধু default route নেয়।
+#config
 [[term title="R3 - announce list and input filter"]]
 [admin@R3-Edge] > /ip address add address=203.0.113.2/30 interface=ether1 comment="WAN to ISP"
 [admin@R3-Edge] > /ip route add dst-address=198.51.100.0/24 blackhole comment="our public block, for BGP"
@@ -115,73 +138,101 @@ DAo 192.168.2.0/24   10.0.12.2%ether3       110
 [admin@R3-Edge] > /routing filter rule add chain=isp-in rule="if (dst == 0.0.0.0/0) { accept }"
 [admin@R3-Edge] > /routing filter rule add chain=isp-in rule="reject"
 [[/term]]
+#explain
+- `blackhole` route → prefix routing table-এ থাকে; ভেতরের নির্দিষ্ট subnet-এর route আরো specific বলে traffic ঠিক জায়গায় যায়।
+- `routing filter rule` → v7-এর নতুন script-ধর্মী filter; প্রথম rule default route accept, দ্বিতীয়টা বাকি সব reject।
+#expected
+`/ip route print`-এ 198.51.100.0/24 blackhole।
 
-<h2>Part 7: The eBGP connection</h2>
+@step eBGP connection তৈরি করা
+#purpose
+ISP-র সাথে BGP session চালু করে company block announce করা ও default route নেওয়া।
+#config
 [[term title="R3 - BGP connection to the ISP"]]
 [admin@R3-Edge] > /routing bgp connection add name=to-ISP as=65001 router-id=3.3.3.3 remote.address=203.0.113.1 remote.as=65002 local.role=ebgp output.network=bgp-networks input.filter=isp-in
 [[/term]]
-<figure class="lab-fig"><img src="/images/blog/winbox/06-bgp-connection.svg" alt="Winbox: Routing, BGP, Connections, new connection to-ISP with remote address 203.0.113.1, remote AS 65002, local role ebgp" loading="lazy"><figcaption>Winbox: <strong>Routing → BGP → Connections → +</strong>. Remote address and AS are on the <em>Remote</em> tab, Role on the <em>Local</em> tab, Output Network and Input Filter on the <em>Filter</em> tab.</figcaption></figure>
-
-<p>In the lab, the ISP router is also a MikroTik. Its side sends a default route to the customer and accepts only the customer's block:</p>
+<figure class="lab-fig"><img src="/images/blog/winbox/06-bgp-connection.svg" alt="Winbox: Routing, BGP, Connections, new connection" loading="lazy"><figcaption>Winbox: <strong>Routing → BGP → Connections → +</strong>। Remote address ও AS <em>Remote</em> tab-এ, Role <em>Local</em> tab-এ, Output Network ও Input Filter <em>Filter</em> tab-এ।</figcaption></figure>
+Lab-এ ISP router-ও MikroTik; তার দিকে:
 [[term title="ISP - BGP connection to the customer"]]
 [admin@ISP] > /routing filter rule add chain=customer-in rule="if (dst in 198.51.100.0/24 && dst-len == 24) { accept }"
 [admin@ISP] > /routing filter rule add chain=customer-in rule="reject"
 [admin@ISP] > /routing bgp connection add name=to-customer as=65002 router-id=9.9.9.9 remote.address=203.0.113.2 remote.as=65001 local.role=ebgp output.default-originate=always input.filter=customer-in
 [[/term]]
+#explain
+- `local.role=ebgp` → ভিন্ন AS-এর সাথে session।
+- `output.network=bgp-networks` → address list-এর prefix announce।
+- ISP-র `output.default-originate=always` → customer-কে default route পাঠায়।
+#expected
+কয়েক সেকেন্ডে session established।
 
-<h2>Part 8: Check BGP</h2>
+@step Default route OSPF-এ পাঠানো ও NAT
+#purpose
+R3-এর BGP default route branch-গুলোকে OSPF দিয়ে জানাতে হবে। `if-installed` থাকলে BGP down হলে default route-ও সরে যায়, যা second exit থাকলে জরুরি।
+#config
+[[term title="R3 - default route into OSPF, and NAT"]]
+[admin@R3-Edge] > /routing ospf instance set ospf-1 originate-default=if-installed
+[admin@R3-Edge] > /ip firewall nat add chain=srcnat out-interface=ether1 src-address=192.168.0.0/16 action=src-nat to-addresses=198.51.100.1 comment="branches to internet"
+[[/term]]
+#explain
+Branch-এর traffic company-র নিজের block-এর IP (198.51.100.1) হয়ে বের হবে, যার ফেরার পথ ISP এখন জানে।
+#expected
+R1 ও R2-এর routing table-এ OSPF default route আসবে।
+
+@verify
+**১. BGP session:**
 [[term title="R3 - session and BGP routes"]]
 [admin@R3-Edge] > /routing bgp session print
-Flags: E - established
  0 E name="to-ISP-1"
-     remote.address=203.0.113.1 .as=65002 .id=9.9.9.9 .capabilities=mp,rr,gr,as4 .afi=ip .messages=14 .bytes=412
-     local.role=ebgp .address=203.0.113.2 .as=65001 .id=3.3.3.3 .capabilities=mp,rr,gr,as4 .afi=ip .messages=13 .bytes=318
-     output.procid=20 .network=bgp-networks
-     input.procid=20 .filter=isp-in ebgp
-     hold-time=3m keepalive-time=1m uptime=6m12s prefix-count=1
+     remote.address=203.0.113.1 .as=65002 .id=9.9.9.9
+     local.role=ebgp .address=203.0.113.2 .as=65001 .id=3.3.3.3
+     uptime=6m12s prefix-count=1
 [admin@R3-Edge] > /ip route print where bgp
     DST-ADDRESS  GATEWAY      DISTANCE
 DAb 0.0.0.0/0    203.0.113.1        20
 [[/term]]
-<figure class="lab-fig"><img src="/images/blog/winbox/07-bgp-session.svg" alt="Winbox: BGP Sessions tab, session to-ISP-1 established with prefix count 1" loading="lazy"><figcaption>Winbox: the <strong>Sessions</strong> tab. <em>Established</em> means the session is up; <em>Prefix Count 1</em> is the default route.</figcaption></figure>
+<figure class="lab-fig"><img src="/images/blog/winbox/07-bgp-session.svg" alt="Winbox: BGP Sessions, established, prefix count 1" loading="lazy"><figcaption>Winbox: <strong>Sessions</strong> tab-এ <em>Established</em> ও <em>Prefix Count 1</em>।</figcaption></figure>
+**২. ISP-তে company block পৌঁছেছে কিনা:**
 [[term title="ISP - the customer block arrived"]]
 [admin@ISP] > /ip route print where bgp
     DST-ADDRESS       GATEWAY      DISTANCE
 DAb 198.51.100.0/24   203.0.113.2        20
 [[/term]]
-
-<h2>Part 9: Give the default route to the branches</h2>
-<p><code>originate-default=if-installed</code> tells R3 to advertise a default route into OSPF only while it has one itself. If the BGP session drops, the default disappears from the branches too, which is exactly what you want when a second exit exists.</p>
-[[term title="R3 - default route into OSPF, and NAT"]]
-[admin@R3-Edge] > /routing ospf instance set ospf-1 originate-default=if-installed
-[admin@R3-Edge] > /ip firewall nat add chain=srcnat out-interface=ether1 src-address=192.168.0.0/16 action=src-nat to-addresses=198.51.100.1 comment="branches to internet"
-[[/term]]
-<p>The NAT rule makes branch traffic leave with an address from the company's own block, which the ISP now knows how to route back.</p>
-
-<h2>Part 10: Final test from a branch</h2>
+**৩. Branch থেকে test:**
 [[term title="R1 - default route and ping"]]
 [admin@R1] > /ip route print where dst-address=0.0.0.0/0
     DST-ADDRESS  GATEWAY           DISTANCE
 DAo 0.0.0.0/0    10.0.13.2%ether1       110
 [admin@R1] > /ping 203.0.113.1 src-address=192.168.1.1 count=3
-  SEQ HOST                                     SIZE TTL TIME       STATUS
-    0 203.0.113.1                                56  63 1ms210us
-    1 203.0.113.1                                56  63 1ms87us
-    2 203.0.113.1                                56  63 1ms102us
-    sent=3 received=3 packet-loss=0% min-rtt=1ms87us avg-rtt=1ms133us max-rtt=1ms210us
+    sent=3 received=3 packet-loss=0%
 [[/term]]
-<figure class="lab-fig"><img src="/images/blog/winbox/08-route-list.svg" alt="Winbox: IP, Routes on R1 showing the default route and 192.168.2.0/24 learned by OSPF" loading="lazy"><figcaption>Winbox: <strong>IP → Routes</strong> on R1. The <em>o</em> flag marks routes learned by OSPF, including the default route that came from the ISP through BGP and R3.</figcaption></figure>
+<figure class="lab-fig"><img src="/images/blog/winbox/08-route-list.svg" alt="Winbox: IP Routes on R1 with OSPF default route" loading="lazy"><figcaption>Winbox: R1-এর <strong>IP → Routes</strong>; <em>o</em> চিহ্ন = OSPF থেকে শেখা, default route-ও।</figcaption></figure>
+**Lab সফল যদি:** BGP session established, ISP-তে 198.51.100.0/24, R1/R2-তে OSPF default route এবং branch থেকে ISP-তে ping সফল।
 
-<h2>Troubleshooting</h2>
-<div class="table-wrap"><table>
-  <tr><th>Symptom</th><th>Check</th></tr>
-  <tr><td>OSPF neighbor missing</td><td>Same area ID and same network type (ptp) on both ends; the link subnet in both templates; the interface is not passive</td></tr>
-  <tr><td>Neighbor stuck in ExStart</td><td>MTU differs between the two ends</td></tr>
-  <tr><td>BGP session not Established</td><td>Ping the neighbor address; check remote.as on both sides; firewall must allow TCP 179 in the input chain</td></tr>
-  <tr><td>Prefix not announced</td><td>The blackhole route exists and is active; the address list name matches <code>output.network</code></td></tr>
-  <tr><td>Branches have no default route</td><td><code>originate-default</code> is set and R3 has an active BGP default route</td></tr>
-</table></div>
+@trouble
+Problem | Possible Cause | Solution
+OSPF neighbor নেই | Area ID বা network type (ptp) দুই পাশে আলাদা | দুই পাশে একই area ও `type=ptp`
+Neighbor ExStart-এ আটকে | দুই পাশে MTU আলাদা | MTU সমান করুন
+BGP established হয় না | Ping হয় না, AS ভুল, বা firewall TCP 179 block | Connectivity, `remote.as` ও input firewall check
+Prefix announce হয় না | Blackhole route নেই বা list-এর নাম ভুল | Route active কিনা ও `output.network` নাম মিলিয়ে দেখুন
+Branch-এ default route নেই | `originate-default` নেই বা R3-এ BGP default নেই | `originate-default=if-installed` ও BGP route check
 
-<p class="muted">Winbox pictures in this post are drawn illustrations of the Winbox screens, made to show where to click. Field positions can differ slightly between RouterOS versions.</p>
-HTML,
+@summary
+আমরা তিনটা MikroTik-এ loopback ও v7 OSPF (instance, area, ptp/passive interface template) দিয়ে ভেতরের routing তৈরি করেছি। Edge router-এ blackhole route, address list আর routing filter দিয়ে eBGP connection চালু করে company block announce করেছি এবং ISP-র default route নিয়েছি, যা `originate-default` দিয়ে OSPF-এর মাধ্যমে সব branch-এ পৌঁছেছে।
+
+@outcomes
+- RouterOS v7-এ OSPF configure ও troubleshoot করতে পারবেন
+- v7 routing filter rule লিখতে পারবেন
+- MikroTik-এ eBGP দিয়ে নিজের prefix announce করতে পারবেন
+- OSPF ও BGP একসাথে ব্যবহার করে enterprise design বানাতে পারবেন
+- CLI ও Winbox দুইভাবে configure করতে পারবেন
+
+@practice
+- R1–R2 link disable করে (`/interface disable ether3`) দেখুন route কীভাবে R3 হয়ে যায়।
+- দ্বিতীয় ISP যোগ করে BGP local-preference দিয়ে primary/backup ঠিক করুন।
+- OSPF-এ authentication (`auth=md5`) যোগ করুন।
+
+@seo
+description: MikroTik RouterOS v7 OSPF ও eBGP configuration বাংলায় CLI ও Winbox দিয়ে step-by-step: interface template, routing filter, originate-default। MikroTik MTCRE/MTCINE lab।
+keywords: MikroTik OSPF v7, MikroTik BGP, RouterOS v7 routing, Winbox OSPF, MikroTik routing filter, MikroTik বাংলা
+LAB,
 ];
