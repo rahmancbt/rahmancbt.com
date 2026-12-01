@@ -86,7 +86,19 @@ function lab_inline(string $s): string
 
 function lab_table(array $lines): string
 {
-    $rows = array_map(fn($l) => array_map('trim', explode(' | ', trim($l))), $lines);
+    // split on " | " but not inside `code`
+    $split = function (string $l): array {
+        $cells = []; $cur = ''; $code = false; $len = strlen($l);
+        for ($i = 0; $i < $len; $i++) {
+            $c = $l[$i];
+            if ($c === '`') $code = !$code;
+            if (!$code && substr($l, $i, 3) === ' | ') { $cells[] = trim($cur); $cur = ''; $i += 2; continue; }
+            $cur .= $c;
+        }
+        $cells[] = trim($cur);
+        return $cells;
+    };
+    $rows = array_map(fn($l) => $split(trim($l)), $lines);
     $head = array_shift($rows);
     $h = '<div class="table-wrap"><table><tr>' . implode('', array_map(fn($c) => '<th>' . lab_inline($c) . '</th>', $head)) . '</tr>';
     foreach ($rows as $r) {

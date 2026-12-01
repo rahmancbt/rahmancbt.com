@@ -1,34 +1,87 @@
 <?php
 return [
-    'title'   => 'CCNA Lab 4: Static, default and floating static routes',
+    'title'   => 'CCNA Lab 4: Static Route, Default Route ও Floating Static Route Configuration',
     'cat'     => 'ccna',
     'date'    => '2026-09-10',
     'level'   => 'Beginner to intermediate',
     'time'    => '40 min lab',
     'image'   => '/images/blog/ccna-lab-04-static-and-default-routes.svg',
-    'summary' => 'Route between three routers by hand, send internet traffic with a default route, and add a backup path that takes over automatically when the main link fails.',
-    'body'    => <<<'HTML'
-<p class="lead">Static routes are still everywhere: branch offices, the default route to an ISP, and backup links. In this lab you build a primary path, a default route to the internet and a floating static route that only appears when the primary link goes down.</p>
+    'summary' => 'তিনটা router-এর মধ্যে হাতে route দেওয়া, ISP-র দিকে default route পাঠানো এবং main link বন্ধ হলে নিজে থেকে চালু হওয়া backup (floating static) route তৈরি করা।',
+    'lab'     => <<<'LAB'
+@overview
+Router নিজের সাথে সরাসরি যুক্ত network চেনে। দূরের network-এ পৌঁছাতে তাকে route শেখাতে হয়। **Static route** হলো admin-এর হাতে লেখা route। ছোট branch office, ISP-র দিকে **default route** আর backup link-এর **floating static route**, এগুলো real network-এ প্রতিদিন ব্যবহার হয়।
 
-<div class="table-wrap"><table>
-  <tr><th>Link</th><th>Network</th><th>Addresses</th></tr>
-  <tr><td>R1 – R2</td><td>10.0.12.0/30</td><td>R1 .1, R2 .2</td></tr>
-  <tr><td>R2 – R3</td><td>10.0.23.0/30</td><td>R2 .1, R3 .2</td></tr>
-  <tr><td>R1 – R3 (backup)</td><td>10.0.13.0/30</td><td>R1 .1, R3 .2</td></tr>
-  <tr><td>LAN A (R1)</td><td>192.168.1.0/24</td><td>R1 .1</td></tr>
-  <tr><td>LAN B (R2)</td><td>192.168.2.0/24</td><td>R2 .1</td></tr>
-  <tr><td>"Internet" (R3)</td><td>Loopback 0</td><td>8.8.8.8/32</td></tr>
-</table></div>
+@scenario
+একটা company-র দুটো office router (**R1**, **R2**) আর একটা ISP router (**R3**)। R1 থেকে internet-এ যাওয়ার মূল পথ R2 হয়ে। একটা সস্তা backup link R1 থেকে সরাসরি R3-তে আছে। Management চায়: main link নষ্ট হলে internet যেন নিজে থেকেই backup link দিয়ে চলে।
 
-<h2>Step 1: Routes on R1</h2>
-<p>R1 needs to reach LAN B and everything else (the internet). The default route <code>0.0.0.0 0.0.0.0</code> catches every destination that has no better match.</p>
+@objectives
+- Static route দিয়ে দূরের LAN-এ পৌঁছানো
+- Default route (0.0.0.0/0) দিয়ে internet traffic পাঠানো
+- Return route-এর গুরুত্ব বোঝা
+- Administrative distance দিয়ে floating static route তৈরি করা
+- Failover test করা
+
+@requirements
+- Cisco Packet Tracer বা ৩টা Cisco router (প্রতিটায় কমপক্ষে ৩টা interface)
+- ২টা PC
+- Basic IP addressing ও subnetting (/30, /24) জ্ঞান
+
+@topology
+R1–R2–R3 হলো main path। R1–R3 সরাসরি link হলো backup। R3-এর Loopback0 (8.8.8.8) internet-কে simulate করে।
+
+@table
+Device | Interface | IP Address | Subnet Mask | Connected to | Role
+R1 | G0/0 | 192.168.1.1 | 255.255.255.0 | PC-A LAN | LAN A gateway
+R1 | G0/1 | 10.0.12.1 | 255.255.255.252 | R2 | Main link
+R1 | G0/2 | 10.0.13.1 | 255.255.255.252 | R3 | Backup link
+R2 | G0/0 | 192.168.2.1 | 255.255.255.0 | PC-B LAN | LAN B gateway
+R2 | G0/1 | 10.0.12.2 | 255.255.255.252 | R1 | Main link
+R2 | G0/2 | 10.0.23.1 | 255.255.255.252 | R3 | To ISP
+R3 | G0/2 | 10.0.23.2 | 255.255.255.252 | R2 | ISP
+R3 | G0/1 | 10.0.13.2 | 255.255.255.252 | R1 | ISP backup
+R3 | Lo0 | 8.8.8.8 | 255.255.255.255 | – | "Internet"
+PC-A | NIC | 192.168.1.10 | 255.255.255.0 | gateway 192.168.1.1 | User
+PC-B | NIC | 192.168.2.10 | 255.255.255.0 | gateway 192.168.2.1 | User
+
+@step সব interface-এ IP দেওয়া
+#purpose
+Routing-এর আগে প্রতিটা link-এ সঠিক IP থাকতে হবে; next-hop সবসময় directly connected subnet-এ থাকে।
+#config
+Table অনুযায়ী প্রতিটা router-এর interface-এ IP দিন, যেমন:
+[[term title="R1 - interfaces"]]
+R1(config)# interface g0/0
+R1(config-if)# ip address 192.168.1.1 255.255.255.0
+R1(config-if)# no shutdown
+R1(config-if)# interface g0/1
+R1(config-if)# ip address 10.0.12.1 255.255.255.252
+R1(config-if)# no shutdown
+R1(config-if)# interface g0/2
+R1(config-if)# ip address 10.0.13.1 255.255.255.252
+R1(config-if)# no shutdown
+[[/term]]
+#explain
+/30 (255.255.255.252) subnet-এ শুধু ২টা usable IP, router-to-router link-এর জন্য উপযুক্ত।
+#expected
+`show ip interface brief`-এ সব interface up/up।
+
+@step R1-এ static ও default route দেওয়া
+#purpose
+R1 জানে না 192.168.2.0 বা internet কোথায়। আমরা বলে দেব: "এগুলোর জন্য R2 (10.0.12.2)-কে পাঠাও"।
+#config
 [[term title="R1 - static and default routes"]]
 R1(config)# ip route 192.168.2.0 255.255.255.0 10.0.12.2
 R1(config)# ip route 0.0.0.0 0.0.0.0 10.0.12.2
 [[/term]]
+#explain
+- `ip route <network> <mask> <next-hop>` → নির্দিষ্ট network-এর পথ।
+- `0.0.0.0 0.0.0.0` → **default route**: যে destination-এর জন্য অন্য কোনো route নেই, সব এখানে যাবে (internet)।
+#expected
+`show ip route`-এ "S 192.168.2.0" আর "S* 0.0.0.0/0" দেখাবে এবং "Gateway of last resort is 10.0.12.2"।
 
-<h2>Step 2: Routes on R2 and R3</h2>
-<p>Every router needs a way back. A very common mistake is to add routes in one direction only; the ping then fails because replies have no route home. On R3 one summary route covers both office LANs (192.168.0.0/22 includes 192.168.0.0 to 192.168.3.255).</p>
+@step R2 ও R3-এ return route দেওয়া
+#purpose
+Ping শুধু যাওয়া নয়, reply ফেরাও লাগে। প্রতিটা router-এর ফেরার পথ না থাকলে ping fail করবে। এটা নতুনদের সবচেয়ে সাধারণ ভুল।
+#config
 [[term title="R2 and R3 - return routes"]]
 R2(config)# ip route 192.168.1.0 255.255.255.0 10.0.12.1
 R2(config)# ip route 0.0.0.0 0.0.0.0 10.0.23.2
@@ -38,30 +91,29 @@ R3(config-if)# exit
 R3(config)# ip route 192.168.0.0 255.255.252.0 10.0.23.1
 R3(config)# ip route 10.0.12.0 255.255.255.252 10.0.23.1
 [[/term]]
+#explain
+- R3-এ `192.168.0.0 255.255.252.0` হলো **summary route**: 192.168.0.0 থেকে 192.168.3.255 পর্যন্ত (LAN A ও LAN B দুটোই) একটা route-এ।
+- Loopback-এর IP সবসময় up থাকে, তাই internet simulate করতে ভালো।
+#expected
+PC-A থেকে PC-B এবং 8.8.8.8-এ ping সফল হবে।
 
-<h2>Step 3: A floating static route as backup</h2>
-<p>A floating static route has a higher administrative distance than the main route for the <strong>same prefix</strong>, so it stays out of the routing table until the main route disappears. Static routes normally have a distance of 1; we give the backup 200.</p>
+@step Floating static route (backup) তৈরি করা
+#purpose
+Main route-এর **administrative distance (AD)** 1। Backup route-এ বড় AD (200) দিলে সেটা routing table-এ লুকিয়ে থাকে, main route চলে গেলেই সক্রিয় হয়।
+#config
 [[term title="R1 - floating default route"]]
 R1(config)# ip route 0.0.0.0 0.0.0.0 10.0.13.2 200
 [[/term]]
-<p>The prefix must match exactly. A backup route for 0.0.0.0/0 only competes with the other 0.0.0.0/0 route. If you added, for example, a backup 192.168.1.0/24 on R3 while the main route is the 192.168.0.0/22 summary, the /24 would win immediately because the router always prefers the longest match, whatever the distance.</p>
+#explain
+- শেষের `200` হলো AD। Router একই prefix-এর জন্য কম AD-র route পছন্দ করে।
+- Floating route কাজ করে শুধু **একই prefix**-এর জন্য। ভিন্ন prefix হলে router সবসময় longest match বেছে নেয়, AD যাই হোক।
+#expected
+এখন `show ip route`-এ backup route **দেখাবে না** (কারণ main route সক্রিয়)। এটাই সঠিক।
 
-<h2>Verify the primary path</h2>
-[[term title="R1 - routing table"]]
-R1# show ip route static
-Gateway of last resort is 10.0.12.2 to network 0.0.0.0
-
-S*    0.0.0.0/0 [1/0] via 10.0.12.2
-S     192.168.2.0/24 [1/0] via 10.0.12.2
-R1# traceroute 8.8.8.8 source g0/0
-Type escape sequence to abort.
-Tracing the route to 8.8.8.8
-  1 10.0.12.2 1 msec 0 msec 1 msec
-  2 10.0.23.2 1 msec 1 msec 0 msec
-[[/term]]
-
-<h2>Test the failover</h2>
-<p>Shut down the R1 to R2 link and look again. The route with distance 1 is gone, so the backup with distance 200 is installed. Test with a plain ping from R1: it uses the 10.0.13.1 address of the backup link, which R3 can answer directly.</p>
+@step Failover test করা
+#purpose
+Backup সত্যিই কাজ করে কিনা নিশ্চিত হওয়া।
+#config
 [[term title="R1 - failover test"]]
 R1(config)# interface g0/1
 R1(config-if)# shutdown
@@ -71,19 +123,54 @@ Gateway of last resort is 10.0.13.2 to network 0.0.0.0
 
 S*    0.0.0.0/0 [200/0] via 10.0.13.2
 R1# ping 8.8.8.8
-Type escape sequence to abort.
-Sending 5, 100-byte ICMP Echos to 8.8.8.8, timeout is 2 seconds:
 !!!!!
 Success rate is 100 percent (5/5), round-trip min/avg/max = 1/1/2 ms
 [[/term]]
+#explain
+Main link বন্ধ হতেই AD 1-এর route চলে গেছে, তাই AD 200-এর backup route `[200/0]` সক্রিয় হয়েছে।
+#expected
+Ping 8.8.8.8 সফল। Test শেষে `no shutdown` দিয়ে link আবার চালু করুন; main route ফিরে আসবে।
 
-<div class="warn"><strong>Real-world note:</strong> static failover has two limits. First, the floating route only takes over when the interface goes down; if the failure is further away while your link stays up, nothing changes. Second, the return path: R3 still sends replies for LAN A towards R2, which can no longer reach R1. That is why production networks pair static routes with IP SLA and <code>track</code> on both sides, or simply run a routing protocol such as OSPF, which handles both directions automatically (see Lab 5).</div>
+@verify
+[[term title="R1 - normal state"]]
+R1# show ip route static
+Gateway of last resort is 10.0.12.2 to network 0.0.0.0
 
-<h2>Common mistakes</h2>
-<ul class="checklist">
-  <li>No return route on the far router.</li>
-  <li>Using the wrong next-hop address. It must be on a directly connected subnet.</li>
-  <li>Giving the backup route the same distance as the main one, which makes the router share traffic across both links.</li>
-</ul>
-HTML,
+S*    0.0.0.0/0 [1/0] via 10.0.12.2
+S     192.168.2.0/24 [1/0] via 10.0.12.2
+R1# traceroute 8.8.8.8 source g0/0
+  1 10.0.12.2 1 msec 0 msec 1 msec
+  2 10.0.23.2 1 msec 1 msec 0 msec
+[[/term]]
+- **Normal অবস্থায়:** traceroute R2 (10.0.12.2) হয়ে যায়।
+- **Main link down:** default route `[200/0] via 10.0.13.2` হয়ে যায় এবং 8.8.8.8 ping হয়।
+- **Link up করলে:** আবার `[1/0] via 10.0.12.2` ফিরে আসে।
+
+> warn: Floating static route শুধু interface down হলে কাজ করে। দূরে সমস্যা হলে (link up কিন্তু ISP নষ্ট) route বদলায় না, আর ফেরার পথও নিজে বদলায় না। Production-এ IP SLA + `track` অথবা OSPF (Lab 5) ব্যবহার করা হয়।
+
+@trouble
+Problem | Possible Cause | Solution
+Ping যায় কিন্তু reply আসে না | Far-end router-এ return route নেই | R2/R3-এ return route দিন
+"% Invalid next hop address" | Next-hop directly connected নয় | নিজের subnet-এর neighbour IP দিন
+Backup route কখনো সক্রিয় হয় না | AD main route-এর সমান বা কম | AD 200 দিন, prefix main route-এর সমান রাখুন
+দুই link-এ traffic ভাগ হয়ে যায় | দুই route-এর AD সমান | Backup-এ বেশি AD দিন
+
+@summary
+আমরা তিনটা router-এ static route, default route আর summary route দিয়ে পূর্ণ connectivity তৈরি করেছি। Return route কেন লাগে তা দেখেছি। তারপর AD 200 দিয়ে floating static route বানিয়ে main link বন্ধ করে failover test করেছি।
+
+@outcomes
+- Static, default ও summary route লিখতে পারবেন
+- Administrative distance বুঝে route-এর অগ্রাধিকার ঠিক করতে পারবেন
+- Floating static route দিয়ে backup link বানাতে পারবেন
+- `show ip route` পড়ে routing সমস্যা ধরতে পারবেন
+
+@practice
+- R2-তে LAN B-র জন্য backup route দিন যা R3 হয়ে যায়, AD 210 দিয়ে।
+- R3-এর summary route সরিয়ে দুটো আলাদা /24 route দিন এবং table-এর পার্থক্য দেখুন।
+- `ip sla` আর `track` দিয়ে 8.8.8.8 ping-এর উপর নির্ভরশীল default route বানানোর চেষ্টা করুন।
+
+@seo
+description: Cisco static route, default route ও floating static route configuration বাংলায়: administrative distance, return route, summary route ও failover test। CCNA lab।
+keywords: static route CCNA, default route Cisco, floating static route, administrative distance, CCNA routing lab, Packet Tracer
+LAB,
 ];
