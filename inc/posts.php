@@ -46,7 +46,7 @@ function render_post_body(string $html): string
 {
     return preg_replace_callback('/\[\[term(?: title="([^"]*)")?\]\]\n?(.*?)\n?\[\[\/term\]\]/s', function ($m) {
         $title = $m[1] !== '' ? $m[1] : 'Terminal';
-        $prompt = '/^((?:switch_root:[^#]*#)|(?:\(Cisco Controller\) >)|(?:PS [^>]*>)|(?:[A-Z]:\\\\[^>]*>)|(?:\[[^\]]+\]\s*[^>$#]*>)|(?:\[[^\]]+\][$#])|(?:[a-z][a-z0-9_-]*@[^\s$#]+[$#])|(?:\$)|(?:[A-Za-z0-9_-]+(?: \([^)]*\))? #)|(?:[A-Za-z0-9_.-]+(?:\([a-z0-9\/.\-]+\))?[#>]))\s?(.*)$/';
+        $prompt = '/^((?:switch_root:[^#]*#)|(?:\(Cisco Controller\) >)|(?:msf\d* [^>]*>)|(?:meterpreter >)|(?:smb: [^>]*>)|(?:\*Evil-WinRM\* PS [^>]*>)|(?:PS [^>]*>)|(?:[A-Z]:\\\\[^>]*>)|(?:\[[^\]]+\]\s*[^>$#]*>)|(?:\[[^\]]+\][$#])|(?:[a-z][a-z0-9_-]*@[^\s$#]+[$#])|(?:\$)|(?:[A-Za-z0-9_-]+(?: \([^)]*\))? #)|(?:[A-Za-z0-9_.-]+(?:\([a-z0-9\/.\-]+\))?[#>]))\s?(.*)$/';
         $lines = '';
         foreach (explode("\n", rtrim($m[2])) as $ln) {
             if (preg_match($prompt, $ln, $p)) {
