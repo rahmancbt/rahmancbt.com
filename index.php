@@ -157,7 +157,7 @@ page_header('', 'MD Abdur Rahman Sumon, IT infrastructure and network security t
         $labCats[$p['cat']] ??= ['count' => 0, 'first' => $slug];
         $labCats[$p['cat']]['count']++;
     }
-    $catIcons = ['ccna' => 'network', 'ccnp' => 'network', 'windows' => 'server', 'rhcsa' => 'code', 'security' => 'shield', 'mtcna' => 'globe', 'mtcre' => 'network', 'mikrotik' => 'globe', 'aws' => 'server'];
+    $catIcons = ['ccna' => 'network', 'ccnp' => 'network', 'windows' => 'server', 'rhcsa' => 'code', 'security' => 'shield', 'mtcna' => 'globe', 'mtcre' => 'network', 'mikrotik' => 'globe', 'aws' => 'server', 'marketing' => 'chat'];
     ?>
     <section class="section section-alt">
       <div class="wrap">
@@ -223,7 +223,7 @@ page_header('', 'MD Abdur Rahman Sumon, IT infrastructure and network security t
             <p class="eyebrow">Start here</p>
             <h2>Begin with Lab 1 of each track</h2>
           </div>
-          <a class="btn btn-outline" href="/blog">All posts <?= icon('arrow') ?></a>
+          <a class="btn btn-outline" href="/blog">All training labs <?= icon('arrow') ?></a>
         </header>
         <div class="post-grid">
           <?php $featuredPosts = array_intersect_key($POSTS, array_flip(['ccna-lab-ipv4-address-subnet-mask', 'windows-server-ad-ds-domain-setup', 'rhcsa-lab-01-essential-tools'])); ?>

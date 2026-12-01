@@ -29,6 +29,15 @@ const LAB_SECTIONS = [
     'practice'     => 'Practice Task',
 ];
 
+// Section and step labels that differ by category (marketing labs are not network configs).
+const LAB_LABELS = [
+    'marketing' => [
+        'sections' => ['topology' => 'Workflow / Funnel', 'table' => 'Plan, Tools ও Setup Table', 'steps' => 'Step-by-Step Hands-on',
+                       'verify' => 'Result Check', 'trouble' => 'Common Mistakes ও সমাধান'],
+        'parts'    => ['config' => 'কী করবেন'],
+    ],
+];
+
 const LAB_STEP_PARTS = [
     'purpose'  => 'Purpose',
     'config'   => 'Configuration',
@@ -181,11 +190,14 @@ function render_lab(array $post): string
     $d = lab_parse($post['lab']);
     $seo = lab_seo($post);
     $diagram = $post['diagram'] ?? true;
+    $labels = LAB_LABELS[$post['cat'] ?? ''] ?? [];
+    $sections = array_merge(LAB_SECTIONS, $labels['sections'] ?? []);
+    $stepParts = array_merge(LAB_STEP_PARTS, $labels['parts'] ?? []);
     $h = '';
 
     // contents box
     $h .= '<nav class="lab-toc" aria-label="Lab contents"><p>এই lab-এ যা আছে</p><ol>';
-    foreach (LAB_SECTIONS as $k => $label) {
+    foreach ($sections as $k => $label) {
         if ($k === 'steps' ? $d['steps'] : !empty($d[$k]) || ($k === 'topology' && $diagram)) {
             $h .= '<li><a href="#' . $k . '">' . $label . '</a></li>';
         }
@@ -196,13 +208,13 @@ function render_lab(array $post): string
         $h .= '<figure class="lab-fig"><img src="' . e($post['image']) . '" alt="' . e($post['title']) . '"></figure>';
     }
 
-    foreach (LAB_SECTIONS as $k => $label) {
+    foreach ($sections as $k => $label) {
         if ($k === 'steps') {
             if (!$d['steps']) continue;
             $h .= '<section class="lab-sec" id="steps"><h2>' . $label . '</h2>';
             foreach ($d['steps'] as $n => $st) {
                 $h .= '<div class="step-card" id="step-' . ($n + 1) . '"><div class="step-head"><span class="step-no">Step ' . ($n + 1) . '</span><h3>' . lab_inline(e($st['title'])) . '</h3></div>';
-                foreach (LAB_STEP_PARTS as $pk => $plabel) {
+                foreach ($stepParts as $pk => $plabel) {
                     if (empty($st['parts'][$pk])) continue;
                     $h .= '<div class="step-part step-' . $pk . '"><h4>' . $plabel . ':</h4>' . lab_blocks($st['parts'][$pk]) . '</div>';
                 }

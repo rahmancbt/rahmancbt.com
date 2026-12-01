@@ -83,7 +83,7 @@ function page_header(string $title, string $desc, string $active = '', array $op
     global $SITE;
     $full = $title === '' ? $SITE['name'] . ' | ' . $SITE['tagline'] : $title . ' | ' . $SITE['name'];
     $nav  = ['home' => ['Home', '/'], 'about' => ['About', '/about'], 'courses' => ['Courses', '/courses'],
-             'blog' => ['Blog', '/blog'], 'gallery' => ['Gallery', '/gallery'], 'contact' => ['Contact', '/contact']];
+             'blog' => ['Training', '/blog'], 'gallery' => ['Gallery', '/gallery'], 'contact' => ['Contact', '/contact']];
     ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -209,7 +209,7 @@ function page_footer(array $scripts = []): void
         <ul>
           <li><a href="/about">About me</a></li>
           <li><a href="/courses">All courses</a></li>
-          <li><a href="/blog">Blog and tutorials</a></li>
+          <li><a href="/blog">Training labs</a></li>
           <li><a href="/gallery">Gallery</a></li>
           <li><a href="/contact">Register</a></li>
         </ul>

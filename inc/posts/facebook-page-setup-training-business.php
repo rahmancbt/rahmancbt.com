@@ -1,6 +1,6 @@
 <?php
 return [
-    'title'   => 'Facebook Marketing 1: Set up a Facebook Page that brings students',
+    'title'   => 'Digital Marketing Guide: Set up a Facebook Page that brings students',
     'cat'     => 'marketing',
     'date'    => '2026-11-16',
     'level'   => 'Beginner',

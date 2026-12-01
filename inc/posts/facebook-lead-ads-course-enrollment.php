@@ -1,6 +1,6 @@
 <?php
 return [
-    'title'   => 'Facebook Marketing 2: Run a lead ad that fills a CCNA batch',
+    'title'   => 'Digital Marketing Guide: Run a lead ad that fills a CCNA batch',
     'cat'     => 'marketing',
     'date'    => '2026-11-22',
     'level'   => 'Beginner to intermediate',

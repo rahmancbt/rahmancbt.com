@@ -20,7 +20,7 @@ $POST_CATS = [
     'mtcre'      => 'MikroTik MTCRE',
     'mikrotik'   => 'MikroTik Projects',
     'aws'        => 'AWS Cloud',
-    'marketing'  => 'Facebook Marketing',
+    'marketing'  => 'Digital Marketing',
     'networking' => 'Networking',
 ];
 

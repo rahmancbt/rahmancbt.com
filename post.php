@@ -28,7 +28,7 @@ page_header($p['title'], $seo['description'], 'blog', ['keywords' => $seo['keywo
       <img class="banner-bg" src="<?= e($p['image']) ?>" alt="" aria-hidden="true">
       <div class="wrap banner-in">
         <nav class="crumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog">Blog</a><span aria-hidden="true">/</span><a href="/blog?cat=<?= e($p['cat']) ?>"><?= e($p['tag']) ?></a>
+          <a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog">Training</a><span aria-hidden="true">/</span><a href="/blog?cat=<?= e($p['cat']) ?>"><?= e($p['tag']) ?></a>
         </nav>
         <h1><?= e($p['title']) ?></h1>
         <p class="lead"><?= e($p['summary']) ?></p>
