@@ -680,3 +680,14 @@ img[src^="/gallery/"] { object-position: 50% 40% !important; }
   .job { padding: 1.3rem 1.2rem; }
   .job-rows > div { grid-template-columns: 96px 1fr; }
 }
+
+/* Portrait badges: keep to the corners so they barely touch the photo */
+.p1 { top: 6%; left: 4%; }
+.p2 { top: 6%; right: 4%; }
+.p3 { top: 54%; left: 3%; }
+.p4 { top: 54%; right: 3%; }
+@media (max-width: 680px) {
+  .portrait { padding-bottom: 4rem; }
+  .p3, .p4 { display: inline-flex; top: auto; bottom: 14px; }
+  .p3 { left: 12px; } .p4 { right: 12px; }
+}

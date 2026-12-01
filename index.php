@@ -100,7 +100,7 @@ page_header('', 'MD Abdur Rahman Sumon, IT infrastructure and network security t
       <div class="wrap about-split">
         <div class="about-media reveal">
           <div class="portrait">
-            <span class="p-chip p1">CCNA</span><span class="p-chip p2">Network+</span><span class="p-chip p3">NSE 4</span><span class="p-chip p4">MTCNA</span>
+            <span class="p-chip p1">Data Center Networking</span><span class="p-chip p2">Cloud Server</span><span class="p-chip p3">Cyber Security</span><span class="p-chip p4">NSDA Assessor</span>
             <img src="/images/md-abdur-rahman.jpg" alt="MD Abdur Rahman Sumon" width="300" height="300" loading="lazy">
             <p class="portrait-name"><strong><?= e($SITE['name']) ?></strong><?= e($SITE['tagline']) ?></p>
           </div>
