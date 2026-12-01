@@ -28,7 +28,14 @@ foreach (glob(__DIR__ . '/posts/*.php') as $file) {
     $p['tag'] = $POST_CATS[$p['cat']] ?? 'Blog';
     $POSTS[basename($file, '.php')] = $p;
 }
-uasort($POSTS, fn($a, $b) => strcmp($b['date'], $a['date']));
+// Newest first, for the home page.
+$LATEST_POSTS = $POSTS;
+uasort($LATEST_POSTS, fn($a, $b) => strcmp($b['date'], $a['date']));
+
+// Blog order: category by category (the order of $POST_CATS), and inside each
+// category in lab order, Lab 1 first. A post's date sets its place in the series.
+$catOrder = array_flip(array_keys($POST_CATS));
+uasort($POSTS, fn($a, $b) => [$catOrder[$a['cat']] ?? 99, $a['date']] <=> [$catOrder[$b['cat']] ?? 99, $b['date']]);
 
 // Turns [[term]] blocks into animated terminal windows.
 function render_post_body(string $html): string

@@ -12,11 +12,14 @@ $p = $POSTS[$slug];
 
 // Previous and next post in the same category, in reading order (oldest first).
 $same = array_keys(array_filter($POSTS, fn($x) => $x['cat'] === $p['cat']));
-$same = array_reverse($same);
 $pos = array_search($slug, $same, true);
 $prev = $pos > 0 ? $same[$pos - 1] : null;
 $next = $pos < count($same) - 1 ? $same[$pos + 1] : null;
-$related = array_slice(array_filter($POSTS, fn($x, $s) => $x['cat'] === $p['cat'] && $s !== $slug, ARRAY_FILTER_USE_BOTH), 0, 3, true);
+$after = array_slice($same, $pos + 1, 3);
+if (count($after) < 3) {
+    $after = array_merge($after, array_slice(array_diff($same, [$slug], $after), 0, 3 - count($after)));
+}
+$related = array_intersect_key($POSTS, array_flip($after));
 
 page_header($p['title'], $p['summary'], 'blog');
 ?>

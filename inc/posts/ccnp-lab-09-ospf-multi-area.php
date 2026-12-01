@@ -1,6 +1,6 @@
 <?php
 return [
-    'title'   => 'CCNP Lab: Multi-area OSPF with summarisation and stub areas',
+    'title'   => 'CCNP Lab 1: Multi-area OSPF with summarisation and stub areas',
     'cat'     => 'ccnp',
     'date'    => '2026-09-25',
     'level'   => 'Advanced',

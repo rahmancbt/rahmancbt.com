@@ -1,6 +1,6 @@
 <?php
 return [
-    'title'   => 'CCNP Lab: eBGP peering between three autonomous systems',
+    'title'   => 'CCNP Lab 2: eBGP peering between three autonomous systems',
     'cat'     => 'ccnp',
     'date'    => '2026-09-28',
     'level'   => 'Advanced',

@@ -178,7 +178,7 @@ page_header('', 'MD Abdur Rahman Sumon, IT infrastructure and network security t
       </div>
     </section>
 
-    <?php if ($POSTS): ?>
+    <?php if ($LATEST_POSTS): ?>
     <section class="section section-alt">
       <div class="wrap">
         <header class="sec-head sec-head-row reveal">
@@ -189,7 +189,7 @@ page_header('', 'MD Abdur Rahman Sumon, IT infrastructure and network security t
           <a class="btn btn-outline" href="/blog">All posts <?= icon('arrow') ?></a>
         </header>
         <div class="post-grid">
-          <?php foreach (array_slice($POSTS, 0, 3, true) as $slug => $p): ?>
+          <?php foreach (array_slice($LATEST_POSTS, 0, 3, true) as $slug => $p): ?>
           <article class="post-card reveal">
             <a href="/blog/<?= e($slug) ?>" class="post-media" tabindex="-1" aria-hidden="true"><img src="<?= e($p['image']) ?>" alt="" loading="lazy"></a>
             <div class="post-body">
