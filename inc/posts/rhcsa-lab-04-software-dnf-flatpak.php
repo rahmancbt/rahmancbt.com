@@ -1,20 +1,48 @@
 <?php
 return [
-    'title'   => 'RHCSA Lab 4: Software with dnf repositories and Flatpak',
+    'title'   => 'RHCSA Lab 4: dnf Repository Configuration, Package Management ও Flatpak (RHEL 9)',
     'cat'     => 'rhcsa',
     'date'    => '2026-12-01 09:04',
     'level'   => 'Beginner',
     'time'    => '30 min lab',
     'image'   => '/images/blog/rhcsa/rhcsa-lab-04.svg',
-    'summary' => 'Configure the BaseOS and AppStream repositories by hand the way the exam does, install, update and remove packages, read dnf history, and install desktop apps with Flatpak.',
-    'body'    => <<<'HTML'
-<p class="lead">On the exam machines there is no Red Hat subscription and no internet. One of the first tasks is usually "configure the system to use these repositories". If you get it wrong, every later task that installs a package fails too, so do it carefully and first.</p>
+    'diagram' => false,
+    'summary' => 'Exam-এর মতো internet ছাড়া BaseOS ও AppStream repository হাতে configure করা, package খোঁজা, install ও remove, dnf history দিয়ে undo, এবং Flatpak দিয়ে application install।',
+    'lab'     => <<<'LAB'
+@overview
+Exam machine-এ Red Hat subscription বা internet থাকে না। প্রথম দিকের task সাধারণত "এই repository-গুলো ব্যবহার করতে system configure করুন"। এটা ভুল হলে পরের সব install task fail করে, তাই এটা সবার আগে এবং সাবধানে করতে হয়।
 
-<h2>Step 1: Configure the repositories</h2>
-<div class="tip"><strong>Task:</strong> Configure server1 to use <code>http://content.example.com/rhel9/BaseOS</code> and <code>http://content.example.com/rhel9/AppStream</code> as default repositories.</div>
-<p>Write a repo file by hand; it is faster than any tool and you control every setting:</p>
-<pre class="code"><code># /etc/yum.repos.d/rhcsa.repo
-[BaseOS]
+@scenario
+একটা isolated network-এর RHEL 9 server-এ internet নেই। Company-র ভেতরের একটা web server (content.example.com) RHEL-এর BaseOS ও AppStream repository রাখে। Admin-কে server-টা এই repository থেকে software install করার মতো করতে হবে, Apache ও SELinux tools install করতে হবে, আর একটা desktop app Flatpak দিয়ে দিতে হবে।
+
+@objectives
+- Repository file হাতে লেখা ও `dnf config-manager` ব্যবহার
+- GPG check বোঝা
+- Package search, provides, install, group install
+- rpm query দিয়ে file ও package-এর সম্পর্ক বোঝা
+- dnf history দিয়ে undo
+- Flatpak remote যোগ ও app install
+
+@requirements
+- RHEL 9 server1
+- Repository URL (exam-এ দেওয়া হয়; practice-এ RHEL ISO mount করে local repo বানাতে পারেন)
+- Flatpak remote URL
+
+@topology
+server1 → HTTP → content.example.com (BaseOS, AppStream)। Flatpak remote (exam-এ local URL, practice-এ flathub)।
+
+@table
+Repository | URL | Content
+BaseOS | http://content.example.com/rhel9/BaseOS | Core OS package
+AppStream | http://content.example.com/rhel9/AppStream | Application, language, tool
+Flatpak | flathub (বা exam-এর দেওয়া URL) | Desktop app
+
+@step Repository file হাতে লেখা
+#purpose
+হাতে লেখা দ্রুত এবং প্রতিটা setting আপনার নিয়ন্ত্রণে।
+#config
+`/etc/yum.repos.d/rhcsa.repo`:
+<pre class="code"><code>[BaseOS]
 name=BaseOS
 baseurl=http://content.example.com/rhel9/BaseOS
 enabled=1
@@ -25,27 +53,41 @@ name=AppStream
 baseurl=http://content.example.com/rhel9/AppStream
 enabled=1
 gpgcheck=0</code></pre>
-<p>If the task gives a GPG key URL, set <code>gpgcheck=1</code> and add <code>gpgkey=http://...</code>. A faster alternative:</p>
+#explain
+- `[BaseOS]` → repository ID (space ছাড়া)।
+- `baseurl` → repository-র ঠিকানা।
+- `gpgcheck=0` → signature check বন্ধ। Task-এ GPG key URL দিলে `gpgcheck=1` ও `gpgkey=http://...` দিন।
+#expected
+File save হলে `dnf repolist`-এ দুটো repo।
+
+@step dnf config-manager দিয়ে বিকল্প পদ্ধতি
+#purpose
+আরো দ্রুত পদ্ধতি; কিন্তু GPG বিষয়টা মনে রাখতে হয়।
+#config
 [[term title="server1 - repositories"]]
 [root@server1 ~]# dnf config-manager --add-repo http://content.example.com/rhel9/BaseOS
 Adding repo from: http://content.example.com/rhel9/BaseOS
 [root@server1 ~]# dnf config-manager --add-repo http://content.example.com/rhel9/AppStream
-Adding repo from: http://content.example.com/rhel9/AppStream
 [root@server1 ~]# dnf repolist
 repo id                                                    repo name
-content.example.com_rhel9_AppStream                        created by dnf config-manager from http://content.example.com/rhel9/AppStream
-content.example.com_rhel9_BaseOS                           created by dnf config-manager from http://content.example.com/rhel9/BaseOS
+content.example.com_rhel9_AppStream                        created by dnf config-manager from ...
+content.example.com_rhel9_BaseOS                           created by dnf config-manager from ...
 [[/term]]
-<div class="warn">The <code>--add-repo</code> files do not contain a <code>gpgcheck</code> line, and RHEL checks signatures by default. If installs fail with a GPG error, add <code>gpgcheck=0</code> to each generated file in /etc/yum.repos.d/ or import the key with <code>rpm --import</code>.</div>
+#explain
+এই পদ্ধতিতে তৈরি file-এ `gpgcheck` লাইন থাকে না, আর RHEL default-এ signature check করে।
+> warn: Install-এ GPG error এলে /etc/yum.repos.d/-এর তৈরি file-গুলোতে `gpgcheck=0` যোগ করুন, অথবা `rpm --import <key-url>` দিয়ে key import করুন।
+#expected
+দুটো repo তালিকায়।
 
-<h2>Step 2: Find, install and remove packages</h2>
+@step Package খোঁজা ও install করা
+#purpose
+কোন package কোন command দেয় তা জানা এবং দরকারি software install করা।
+#config
 [[term title="server1 - dnf basics"]]
 [root@server1 ~]# dnf search tmux
 tmux.x86_64 : A terminal multiplexer
 [root@server1 ~]# dnf provides */semanage
 policycoreutils-python-utils-3.6-2.1.el9.noarch : SELinux policy core python utilities
-Repo        : BaseOS
-Matched from:
 Filename    : /usr/sbin/semanage
 [root@server1 ~]# dnf install -y httpd policycoreutils-python-utils
 Complete!
@@ -59,43 +101,84 @@ httpd-2.4.62-1.el9.x86_64
 /etc/httpd/conf.d/userdir.conf
 /etc/httpd/conf.d/welcome.conf
 [[/term]]
-<p><code>dnf provides</code> answers "which package gives me this command?", which you will need when a tool such as <code>semanage</code> is missing.</p>
+#explain
+- `dnf provides */semanage` → "এই command কোন package-এ?" (SELinux lab-এ লাগবে)।
+- `group install` → একসাথে অনেক package।
+- `rpm -qf` → file কোন package-এর; `rpm -qc` → package-এর config file।
+#expected
+httpd ও semanage install।
 
-<h2>Step 3: History and undo</h2>
+@step dnf history দিয়ে undo
+#purpose
+ভুল install বা update ফেরত নেওয়া।
+#config
 [[term title="server1 - dnf history"]]
 [root@server1 ~]# dnf history
 ID     | Command line                         | Date and time    | Action(s)      | Altered
---------------------------------------------------------------------------------------------
      4 | group install -y Development Tools   | 2026-12-01 11:02 | Install        |   58
      3 | install -y httpd policycoreutils-... | 2026-12-01 10:58 | Install        |   12
 [root@server1 ~]# dnf history undo 4 -y
 Complete!
 [[/term]]
+#explain
+`undo 4` → transaction 4-এ যা install হয়েছিল সব সরিয়ে দেয়।
+#expected
+Development Tools package সরে যাবে।
 
-<h2>Step 4: Flatpak</h2>
-<p>RHEL 9 objectives include installing applications with Flatpak. Flatpak apps run in a sandbox and come from a <em>remote</em> (repository).</p>
+@step Flatpak দিয়ে application install
+#purpose
+RHEL 9 objective-এ Flatpak আছে। Flatpak app sandbox-এ চলে এবং **remote** থেকে আসে।
+#config
 [[term title="server1 - flatpak"]]
 [root@server1 ~]# dnf install -y flatpak
 [root@server1 ~]# flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 [root@server1 ~]# flatpak remotes
 Name    Options
 flathub system
-[root@server1 ~]# flatpak search calculator | head -2
-Name        Description                 Application ID          Version Branch Remotes
-Calculator  Perform arithmetic...       org.gnome.Calculator    47.1    stable flathub
 [root@server1 ~]# flatpak install -y flathub org.gnome.Calculator
 Installation complete.
 [root@server1 ~]# flatpak list --app
 Name        Application ID          Version Branch Installation
 Calculator  org.gnome.Calculator    47.1    stable system
 [[/term]]
-<p>In the exam the Flatpak remote will be a local URL given in the task. Add <code>--user</code> to install only for the current user instead of the whole system.</p>
+#explain
+- `remote-add` → app-এর উৎস যোগ (exam-এ task-এ দেওয়া local URL)।
+- Default system-wide; শুধু একজন user-এর জন্য `--user`।
+#expected
+`flatpak list`-এ Calculator।
 
-<h2>Practice tasks</h2>
-<ul class="checklist">
-  <li>Remove all repo files, then configure BaseOS and AppStream again from scratch.</li>
-  <li>Find which package provides the <code>dig</code> command and install it.</li>
-  <li>Install a Flatpak application for one user only.</li>
-</ul>
-HTML,
+@verify
+[[term title="server1 - final check"]]
+[root@server1 ~]# dnf repolist -q
+[root@server1 ~]# rpm -q httpd policycoreutils-python-utils
+httpd-2.4.62-1.el9.x86_64
+policycoreutils-python-utils-3.6-2.1.el9.noarch
+[root@server1 ~]# dnf install -y tree && tree --version
+[[/term]]
+**Lab সফল যদি:** repolist-এ দুটো repo, নতুন package GPG error ছাড়া install হয়, এবং flatpak app তালিকায়।
+
+@trouble
+Problem | Possible Cause | Solution
+"Cannot download repomd.xml" | baseurl ভুল বা network নেই | Browser/curl দিয়ে URL check; network (Lab 7)
+GPG check FAILED | gpgcheck চালু, key নেই | `gpgcheck=0` বা `rpm --import`
+"No match for argument" | Package নাম ভুল বা AppStream নেই | `dnf search`; দুটো repo-ই আছে কিনা
+Flatpak remote add fail | URL ভুল বা internet নেই | Exam-এর দেওয়া URL হুবহু লিখুন
+
+@summary
+আমরা হাতে ও config-manager দিয়ে BaseOS ও AppStream repository configure করেছি, GPG check বুঝেছি, package search/provides/install/group install এবং rpm query করেছি, dnf history দিয়ে undo করেছি এবং Flatpak remote যোগ করে app install করেছি।
+
+@outcomes
+- RHEL repository configure করতে পারবেন
+- dnf ও rpm দিয়ে package manage করতে পারবেন
+- Flatpak app install করতে পারবেন
+
+@practice
+- সব repo file মুছে আবার শূন্য থেকে configure করুন।
+- `dig` command কোন package-এর খুঁজে install করুন।
+- একজন user-এর জন্য (`--user`) Flatpak app install করুন।
+
+@seo
+description: RHCSA dnf repository ও package management বাংলায় step-by-step: yum.repos.d, dnf config-manager, gpgcheck, dnf provides, history undo ও Flatpak। RHEL 9 lab।
+keywords: RHCSA dnf repository, yum repo configuration, dnf provides, Flatpak RHEL 9, rpm query, RHCSA বাংলা
+LAB,
 ];
