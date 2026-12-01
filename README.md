@@ -48,6 +48,11 @@ lines without a prompt are shown as output
 Lab diagrams are drawn by `tools/make_blog_images.py` (run `python3 tools/make_blog_images.py`) into `images/blog/`.
 You can also replace any diagram with a real photo and point the post's `image` at it.
 
+## Registration form spam protection
+
+`inc/antispam.php` protects the form without a visible CAPTCHA: a signed form token (the form must be opened first, sent after 3 seconds and within 2 hours), a JavaScript check (visitors without JavaScript answer a small sum), a honeypot field, a same-site check, rate limits (5 per 10 minutes and 20 per day per IP), link and spam-word rules, Bangladesh mobile number format, and no duplicate saves of the same phone within 24 hours.
+Blocked attempts are logged to `registrations/spam.log`, next to `registrations.csv`, outside `public_html`. Limits and spam words are at the top of `inc/antispam.php`.
+
 ## Preview locally
 
 ```

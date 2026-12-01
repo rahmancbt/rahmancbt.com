@@ -1,11 +1,14 @@
 <?php
 require_once __DIR__ . '/inc/layout.php';
+require_once __DIR__ . '/inc/antispam.php';
+header('Cache-Control: no-store');
 
 $errors = [
     'name'   => 'Please enter your full name.',
     'phone'  => 'Please enter a valid phone or WhatsApp number.',
     'email'  => 'The email address does not look right. Check it or leave it empty.',
-    'wait'   => 'You just sent a form. Please wait half a minute and try again.',
+    'wait'    => 'Too many forms were sent from your connection. Please try again later, or call or WhatsApp us.',
+    'expired' => 'The form expired or the spam check did not pass. Please fill it in again.',
     'server' => 'The form could not be sent. Please try again in a few minutes.',
 ];
 $err = $errors[$_GET['error'] ?? ''] ?? '';
@@ -55,10 +58,7 @@ page_banner('Register or ask a question', 'Fill in the form and I will contact y
               <label for="message">Message</label>
               <textarea id="message" name="message" rows="5" maxlength="2000" placeholder="Preferred time, questions, or anything else"></textarea>
             </div>
-            <div class="trap" aria-hidden="true">
-              <label for="website">Leave this field empty</label>
-              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
-            </div>
+            <?= spam_fields() ?>
             <button class="btn btn-lg" type="submit">Send registration <?= icon('arrow') ?></button>
           </form>
         </div>

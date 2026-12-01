@@ -2,6 +2,8 @@
 // Receives the registration form from /contact.
 // Saves each submission to a file outside public_html and emails a copy.
 
+require __DIR__ . '/inc/antispam.php';
+
 const NOTIFY_EMAIL = 'rahman@rahmancbt.com';   // where registrations are emailed
 const FROM_EMAIL   = 'no-reply@rahmancbt.com'; // must be an address on this domain
 
@@ -25,8 +27,9 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     go('/contact');
 }
 
-// Bots fill hidden fields. Pretend it worked.
-if (!empty($_POST['website'])) {
+// Very large posts are never real registrations.
+if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 20000) {
+    spam_log('too-large');
     go('/thanks');
 }
 
@@ -49,24 +52,36 @@ if (!preg_match('/^[a-z0-9-]*$/', $course)) {
     $course = '';
 }
 
-$base = dirname($_SERVER['DOCUMENT_ROOT']) . '/registrations';
-if (!is_dir($base)) {
-    @mkdir($base, 0700, true);
+// Spam checks. Bots are shown the normal thank-you page so they learn nothing;
+// real visitors with an expired form or a typo get a clear message instead.
+$reason = spam_check($_POST, $name, $phone, $email, $message);
+if ($reason !== null) {
+    spam_log($reason);
+    if ($reason === 'expired' || $reason === 'no-human-check') {
+        go('/contact?error=expired');
+    }
+    if ($reason === 'bad-phone') {
+        go('/contact?error=phone');
+    }
+    go('/thanks');
 }
-
-// One submission per visitor every 30 seconds.
-$ip   = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
-$lock = $base . '/last-' . md5($ip);
-if (is_file($lock) && time() - filemtime($lock) < 30) {
+if (spam_duplicate($phone)) {
+    spam_log('duplicate-phone');
+    go('/thanks?again=1');
+}
+if (spam_rate_limited()) {
+    spam_log('rate-limit');
     go('/contact?error=wait');
 }
-@touch($lock);
+
+$base = spam_dir();
 
 $saved = false;
 $fh = @fopen($base . '/registrations.csv', 'ab');
 if ($fh) {
     if (flock($fh, LOCK_EX)) {
-        if (ftell($fh) === 0) {
+        clearstatcache();
+        if (fstat($fh)['size'] === 0) {
             fputcsv($fh, ['time', 'name', 'phone', 'email', 'course', 'message']);
         }
         fputcsv($fh, [
