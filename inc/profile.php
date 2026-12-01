@@ -24,6 +24,14 @@ $PROFILE = [
         ['X-Way IT Solution', 'Senior Executive (IT)', 'February 2011 – December 2013', 'Provide technical support and manage daily IT operations, including computer systems, networking, software installation, troubleshooting, and hardware maintenance. Assist with network configuration, resolve technical issues, maintain IT equipment, support users, monitor system performance, and ensure reliable technology services for organizational operations.'],
     ],
 
+    // [degree, full name]. Add the university and year as a third and fourth item if you like.
+    'education' => [
+        ['M.Sc. in CSE', 'Master of Science in Computer Science and Engineering'],
+        ['B.Sc. in CSE', 'Bachelor of Science in Computer Science and Engineering'],
+    ],
+    'study_core' => ['Programming', 'Data structures', 'Algorithms', 'Operating systems', 'Computer architecture', 'Computer networks', 'Databases'],
+    'study_advanced' => ['Machine learning', 'Artificial intelligence', 'Cybersecurity', 'Cloud computing', 'Distributed systems'],
+
     'vendor_certs' => [
         'Cisco Certified Network Associate (CCNA)',
         'Cisco Certified Network Professional (CCNP)',

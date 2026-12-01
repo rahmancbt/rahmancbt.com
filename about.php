@@ -55,6 +55,39 @@ page_banner($SITE['name'], $SITE['tagline'], [['About', '']], '/images/demo/clas
 
     <section class="section">
       <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="eyebrow">Education</p>
+          <h2>Academic background</h2>
+        </header>
+        <div class="edu">
+          <div class="degrees">
+            <?php foreach ($PROFILE['education'] as $d): ?>
+            <article class="degree reveal">
+              <span class="deg-icon"><?= icon('cap') ?></span>
+              <div>
+                <h3><?= e($d[0]) ?></h3>
+                <p><?= e($d[1]) ?></p>
+                <?php if (!empty($d[2])): ?><p class="deg-meta"><?= e($d[2]) ?><?= !empty($d[3]) ? ' &middot; ' . e($d[3]) : '' ?></p><?php endif; ?>
+              </div>
+            </article>
+            <?php endforeach; ?>
+          </div>
+          <div class="focus reveal">
+            <h3>Core focus</h3>
+            <ul class="tags">
+              <?php foreach ($PROFILE['study_core'] as $t): ?><li><?= e($t) ?></li><?php endforeach; ?>
+            </ul>
+            <h3>Advanced electives and research</h3>
+            <ul class="tags tags-hot">
+              <?php foreach ($PROFILE['study_advanced'] as $t): ?><li><?= e($t) ?></li><?php endforeach; ?>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
         <header class="sec-head sec-head-row reveal">
           <div>
             <p class="eyebrow">Certifications</p>

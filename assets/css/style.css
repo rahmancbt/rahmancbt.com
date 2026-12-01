@@ -712,3 +712,23 @@ img[src^="/gallery/"] { object-position: 50% 40% !important; }
 .foot-contact li { word-break: normal; overflow-wrap: anywhere; }
 @media (max-width: 1080px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 680px) { .foot-grid { grid-template-columns: 1fr; } }
+
+/* Education */
+.edu { display: grid; grid-template-columns: 1fr 1.15fr; gap: 1.6rem; align-items: start; }
+.degrees { display: grid; gap: 1.1rem; }
+.degree { display: flex; gap: 1.2rem; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 1.5rem 1.6rem; box-shadow: var(--shadow-sm); transition: transform .25s, box-shadow .25s; }
+.degree:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.deg-icon { width: 64px; height: 64px; flex: none; border-radius: 18px; display: grid; place-items: center; background: var(--grad); color: #fff; box-shadow: 0 12px 24px -12px rgb(79 70 229 / 70%); }
+.deg-icon .i { width: 32px; height: 32px; }
+.degree h3 { font-size: 1.45rem; margin: 0 0 0.2rem; }
+.degree p { margin: 0; color: var(--muted); line-height: 1.45; }
+.degree .deg-meta { margin-top: 0.3rem; color: var(--accent-2); font-weight: 600; font-size: 0.92rem; }
+.focus { background: var(--navy); color: #cbd5e1; border-radius: 20px; padding: 1.7rem 1.8rem; box-shadow: var(--shadow); background-image: radial-gradient(500px 220px at 100% 0%, rgb(79 70 229 / 40%), transparent 60%); }
+.focus h3 { color: #fff; font-size: 1.05rem; margin: 0 0 0.8rem; }
+.focus h3 + .tags { margin-bottom: 1.4rem; }
+.focus .tags:last-child { margin-bottom: 0; }
+.tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.tags li { padding: 0.4rem 0.9rem; border-radius: 999px; font-size: 0.9rem; font-weight: 600; background: rgb(255 255 255 / 8%); border: 1px solid rgb(255 255 255 / 16%); color: #e0e7ff; }
+.tags-hot li { background: rgb(6 182 212 / 14%); border-color: rgb(103 232 249 / 40%); color: #a5f3fc; }
+@media (max-width: 900px) { .edu { grid-template-columns: 1fr; } }
+@media (max-width: 680px) { .degree { padding: 1.2rem; } .deg-icon { width: 52px; height: 52px; } .degree h3 { font-size: 1.25rem; } }
