@@ -21,6 +21,12 @@ page_banner($SITE['name'], $SITE['tagline'], [['About', '']], '/images/demo/clas
             <?php foreach ($PROFILE['facts'] as $f): ?><li><?= icon('check') ?><span><?= e($f) ?></span></li><?php endforeach; ?>
           </ul>
           <p class="actions"><a class="btn" href="/contact">Get in touch <?= icon('arrow') ?></a><a class="btn btn-outline" href="/gallery#certificates">View certificates</a></p>
+          <?php if ($SITE['facebook'] || ($SITE['facebook_profile'] ?? '')): ?>
+          <p class="follow">Follow me:
+            <?php if ($SITE['facebook']): ?><a href="<?= e($SITE['facebook']) ?>" target="_blank" rel="noopener"><?= icon('facebook') ?> Facebook page</a><?php endif; ?>
+            <?php if ($SITE['facebook_profile'] ?? ''): ?><a href="<?= e($SITE['facebook_profile']) ?>" target="_blank" rel="noopener"><?= icon('user') ?> Facebook profile</a><?php endif; ?>
+          </p>
+          <?php endif; ?>
         </div>
       </div>
     </section>

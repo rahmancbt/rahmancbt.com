@@ -46,6 +46,8 @@ function icon(string $name): string
         'chat'    => '<path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/>',
         'menu'    => '<path d="M3 6h18M3 12h18M3 18h18"/>',
         'close'   => '<path d="M18 6L6 18M6 6l12 12"/>',
+        'facebook'=> '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+        'user'    => '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
         'pause'   => '<path d="M8 5v14M16 5v14"/>',
         'play'    => '<path d="M7 4l13 8-13 8z"/>',
     ];
@@ -109,6 +111,7 @@ function page_header(string $title, string $desc, string $active = '', array $op
       <p>
         <?php if ($SITE['phone']): ?><a href="tel:<?= e(preg_replace('/[^0-9+]/', '', $SITE['phone'])) ?>"><?= icon('phone') ?> <?= e($SITE['phone']) ?></a><?php endif; ?>
         <?php if ($SITE['email']): ?><a href="mailto:<?= e($SITE['email']) ?>"><?= icon('mail') ?> <?= e($SITE['email']) ?></a><?php endif; ?>
+        <?php if ($SITE['facebook']): ?><a class="tb-fb" href="<?= e($SITE['facebook']) ?>" target="_blank" rel="noopener" aria-label="Facebook page"><?= icon('facebook') ?></a><?php endif; ?>
       </p>
     </div>
   </div>
@@ -192,10 +195,10 @@ function page_footer(array $scripts = []): void
           <span class="logo-text"><?= e($SITE['brand']) ?><small><?= e($SITE['tagline']) ?></small></span>
         </a>
         <p>Hands-on training in networking, Windows and Linux servers, cloud, cyber security, CCTV, web development and digital marketing, with preparation for Cisco, CompTIA, Fortinet, MikroTik and NSDA certifications.</p>
-        <?php $social = array_filter(['Facebook' => $SITE['facebook'], 'YouTube' => $SITE['youtube'], 'LinkedIn' => $SITE['linkedin']]); ?>
+        <?php $social = array_filter(['Facebook page' => $SITE['facebook'], 'Facebook profile' => $SITE['facebook_profile'] ?? '', 'YouTube' => $SITE['youtube'], 'LinkedIn' => $SITE['linkedin']]); ?>
         <?php if ($social): ?>
         <p class="social">
-          <?php foreach ($social as $label => $url): ?><a href="<?= e($url) ?>" rel="noopener" target="_blank"><?= e($label) ?></a><?php endforeach; ?>
+          <?php foreach ($social as $label => $url): ?><a href="<?= e($url) ?>" rel="noopener" target="_blank"><?= icon(str_starts_with($label, 'Facebook') ? 'facebook' : 'globe') ?> <?= e($label) ?></a><?php endforeach; ?>
         </p>
         <?php endif; ?>
       </div>

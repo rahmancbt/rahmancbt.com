@@ -73,6 +73,12 @@ page_banner('Register or ask a question', 'Fill in the form and I will contact y
               <?php if ($SITE['email']): ?><li><span class="f-icon"><?= icon('mail') ?></span><span><strong>Email</strong><a href="mailto:<?= e($SITE['email']) ?>"><?= e($SITE['email']) ?></a></span></li><?php endif; ?>
               <?php if ($SITE['training_site']): ?><li><span class="f-icon"><?= icon('globe') ?></span><span><strong>Class schedules</strong><a href="<?= e($SITE['training_site']) ?>" rel="noopener"><?= e(parse_url($SITE['training_site'], PHP_URL_HOST)) ?></a></span></li><?php endif; ?>
             </ul>
+            <?php if ($SITE['facebook'] || ($SITE['facebook_profile'] ?? '')): ?>
+            <div class="fb-links">
+              <?php if ($SITE['facebook']): ?><a class="btn btn-fb" href="<?= e($SITE['facebook']) ?>" target="_blank" rel="noopener"><?= icon('facebook') ?> Facebook page</a><?php endif; ?>
+              <?php if ($SITE['facebook_profile'] ?? ''): ?><a class="btn btn-fb-outline" href="<?= e($SITE['facebook_profile']) ?>" target="_blank" rel="noopener"><?= icon('user') ?> Facebook profile</a><?php endif; ?>
+            </div>
+            <?php endif; ?>
             <?php if ($SITE['whatsapp']): ?><a class="btn btn-wa btn-block" href="https://wa.me/<?= e($SITE['whatsapp']) ?>" target="_blank" rel="noopener"><?= icon('chat') ?> Chat on WhatsApp</a><?php endif; ?>
           </div>
         </aside>

@@ -12,7 +12,8 @@ $SITE = [
     'whatsapp'      => '8801912429315',   // digits only with country code
     'address'       => 'Dhaka, Bangladesh',
     'training_site' => '',   // optional link to a training centre website
-    'facebook'      => '',
+    'facebook'      => 'https://www.facebook.com/rahmancbt1/',     // Facebook page
+    'facebook_profile' => 'https://www.facebook.com/rahmanec315',  // personal Facebook profile
     'youtube'       => '',
     'linkedin'      => '',
 ];
