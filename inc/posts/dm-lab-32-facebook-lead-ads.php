@@ -1,8 +1,8 @@
 <?php
 return [
-    'title'   => 'Digital Marketing Guide: Run a lead ad that fills a CCNA batch',
+    'title'   => 'Digital Marketing Lab 32: Facebook Lead Ads to Fill a Batch – Campaign, Audience, Instant Form ও Follow-up',
     'cat'     => 'marketing',
-    'date'    => '2026-11-22',
+    'date'    => '2026-12-04',
     'level'   => 'Beginner to intermediate',
     'time'    => '15 min read',
     'image'   => '/images/blog/facebook-lead-ads-course-enrollment.svg',

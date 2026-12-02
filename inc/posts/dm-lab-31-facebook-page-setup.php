@@ -1,8 +1,8 @@
 <?php
 return [
-    'title'   => 'Digital Marketing Guide: Set up a Facebook Page that brings students',
+    'title'   => 'Digital Marketing Lab 31: Facebook Page Setup that Brings Students – Profile, Content Plan ও Insights',
     'cat'     => 'marketing',
-    'date'    => '2026-11-16',
+    'date'    => '2026-12-03',
     'level'   => 'Beginner',
     'time'    => '12 min read',
     'image'   => '/images/blog/facebook-page-setup-training-business.svg',
