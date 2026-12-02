@@ -1,0 +1,34 @@
+# MD Abdur Rahman Sumon — IT Professional & Certified Trainer
+
+> Certified IT and network trainer in Agargaon, Sher-e-Bangla Nagar, Dhaka-1207,
+> Bangladesh, with 18+ years of experience (since 2009). Hands-on, lab-based
+> training and NSDA (CBT&A) assessment in networking, servers, cloud, cyber
+> security, CCTV, web, digital marketing and graphics design.
+
+- Name: MD Abdur Rahman Sumon
+- Role: IT Professional, Certified Trainer, NSDA Assessor
+- Location: Agargaon, Sher-e-Bangla Nagar, Dhaka-1207, Bangladesh
+- Phone / WhatsApp: 01886-275274 (+8801886275274)
+- Website: https://rahmancbt.com
+
+## Courses
+- Networking: Cisco CCNA, Cisco CCNP, MikroTik MTCNA/MTCRE, firewalls
+- Servers & cloud: Windows Server, Linux (RHCSA), AWS, Google Cloud, Azure
+- Cyber security: security fundamentals, ethical hacking, penetration testing
+- Other: CCTV/IP camera, IT support, web development, digital marketing, graphics design
+
+## Certifications held
+CCNA, CCNP, MikroTik MTCNA, CompTIA Network+, Fortinet NSE 4, ICSI CNSS, A+ (Hardware & Networking)
+
+## Key pages
+- Home: https://rahmancbt.com/
+- About / experience: https://rahmancbt.com/about
+- All courses: https://rahmancbt.com/courses
+- Free step-by-step training labs (240+): https://rahmancbt.com/blog
+- Gallery: https://rahmancbt.com/gallery
+- Register / contact: https://rahmancbt.com/contact
+- Sitemap: https://rahmancbt.com/sitemap.xml
+
+## Contact
+To join a course, ask about batch dates or fees, call or WhatsApp 01886-275274,
+or use the registration form at https://rahmancbt.com/contact.
