@@ -64,12 +64,16 @@ page_banner('Register or ask a question', 'Fill in the form and I will contact y
           </form>
         </div>
 
+        <?php $mapQuery = rawurlencode($SITE['address'] . ', Bangladesh'); ?>
         <aside class="info-card reveal">
-          <img src="/images/demo/classroom.svg" alt="" loading="lazy">
+          <a class="info-map" href="https://www.google.com/maps/search/?api=1&query=<?= $mapQuery ?>" target="_blank" rel="noopener" aria-label="Open the location in Google Maps">
+            <iframe src="https://maps.google.com/maps?q=<?= $mapQuery ?>&z=15&output=embed" title="Map of <?= e($SITE['address']) ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <span class="info-map-pin"><?= icon('pin') ?> View on map</span>
+          </a>
           <div class="info-body">
             <h2>Contact details</h2>
             <ul class="info-list">
-              <li><span class="f-icon"><?= icon('pin') ?></span><span><strong>Location</strong><?= e($SITE['address']) ?></span></li>
+              <li><span class="f-icon"><?= icon('pin') ?></span><span><strong>Location</strong><a href="https://www.google.com/maps/search/?api=1&query=<?= $mapQuery ?>" target="_blank" rel="noopener"><?= e($SITE['address']) ?></a></span></li>
               <?php if ($SITE['phone']): ?><li><span class="f-icon"><?= icon('phone') ?></span><span><strong>Phone</strong><?php foreach (array_filter([$SITE['phone'], $SITE['phone2'] ?? '']) as $ph): ?><a href="tel:<?= e(preg_replace('/[^0-9+]/', '', $ph)) ?>"><?= e($ph) ?></a><?php endforeach; ?></span></li><?php endif; ?>
               <?php if ($SITE['email']): ?><li><span class="f-icon"><?= icon('mail') ?></span><span><strong>Email</strong><a href="mailto:<?= e($SITE['email']) ?>"><?= e($SITE['email']) ?></a></span></li><?php endif; ?>
               <?php if ($SITE['training_site']): ?><li><span class="f-icon"><?= icon('globe') ?></span><span><strong>Class schedules</strong><a href="<?= e($SITE['training_site']) ?>" rel="noopener"><?= e(parse_url($SITE['training_site'], PHP_URL_HOST)) ?></a></span></li><?php endif; ?>
