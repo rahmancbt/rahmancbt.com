@@ -141,7 +141,8 @@ function page_header(string $title, string $desc, string $active = '', array $op
   <?php if (!empty($opt['preload_image'])): $b = e($opt['preload_image']); ?>
   <link rel="preload" as="image" fetchpriority="high" imagesrcset="<?= $b ?>-480.webp 480w, <?= $b ?>-800.webp 800w, <?= $b ?>-1280.webp 1280w" imagesizes="100vw">
   <?php endif; ?>
-  <link rel="stylesheet" href="<?= asset('/assets/css/style.css') ?>">
+  <?php $cssFile = dirname(__DIR__) . '/assets/css/style.css'; $cssInline = @file_get_contents($cssFile); ?>
+  <?php if ($cssInline !== false): ?><style><?= $cssInline ?></style><?php else: ?><link rel="stylesheet" href="<?= asset('/assets/css/style.css') ?>"><?php endif; ?>
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body class="<?= e($opt['body'] ?? '') ?>">
