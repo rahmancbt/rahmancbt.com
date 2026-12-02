@@ -316,4 +316,88 @@ make('ccna-lab-capstone-review', 'CCNA Lab 26', 'CCNA capstone review', 'Build i
       'net': N('cloud', 800, 140, text='Internet')},
      [L('r1', 'net', style='wan', mid='NAT/PAT', mc='#fbbf24', tm=0.4), L('r1', 'ml', style='trunk'), L('ml', 'a1', style='trunk'), L('ml', 'a2', style='trunk'), L('a1', 'p1'), L('a2', 'p2')])
 
+
+# ---- CCNP labs 11-28 ----
+make('ccnp-lab-vlan-trunk-etherchannel', 'CCNP Lab 11', 'VLAN trunking and EtherChannel', 'DTP/VTP, LACP and Layer 3 EtherChannel between switches',
+     {'d1': N('l3switch', 560, 420, 'DSW1', ['LACP · L3 port-channel'], lp='left'), 'd2': N('l3switch', 1040, 420, 'DSW2', ['LACP'], lp='right'),
+      'a1': N('switch', 560, 680, 'ASW1', lp='left'), 'a2': N('switch', 1040, 680, 'ASW2', lp='right')},
+     [L('d1', 'd2', style='bundle', mid='Po1 · L3 LACP', mc='#34d399'), L('d1', 'a1', style='bundle', mid='Po2'), L('d2', 'a2', style='bundle', mid='Po3'), L('a1', 'a2', style='trunk', mid='802.1Q')])
+make('ccnp-lab-stp-advanced', 'CCNP Lab 12', 'Advanced STP: RPVST+, MST and guards', 'Root/loop guard, BPDU guard/filter and UDLD',
+     {'c': N('switch', 800, 300, 'Root (MST0)', ['priority 0'], lp='above'),
+      'd1': N('switch', 540, 600, 'SW2', ['root guard'], lp='left'), 'd2': N('switch', 1060, 600, 'SW3', ['loop guard'], lp='right'),
+      'ed': N('switch', 800, 760, 'Edge', ['BPDU guard'], lp='below')},
+     [L('c', 'd1', mid='MST region', mc='#c4b5fd'), L('c', 'd2', mid='MST region', mc='#c4b5fd'), L('d1', 'd2', style='flow', mid='UDLD', mc='#fbbf24'), L('d1', 'ed')])
+make('ccnp-lab-fhrp-hsrp-vrrp-glbp', 'CCNP Lab 13', 'FHRP: HSRP, VRRP and GLBP', 'Gateway redundancy, tracking and load sharing',
+     {'r1': N('router', 540, 420, 'R1 active', ['priority 150 · track'], lp='left'), 'r2': N('router', 1060, 420, 'R2 standby', ['priority 100'], lp='right'),
+      'sw': N('switch', 800, 620, 'SW1', ['VIP 10.1.1.254'], lp='right'), 'u': N('users', 800, 800, 'Users', ['gw .254']),
+      'net': N('cloud', 800, 240, text='WAN')},
+     [L('r1', 'sw'), L('r2', 'sw'), L('sw', 'u'), L('r1', 'net', style='wan'), L('r2', 'net', style='wan')])
+make('ccnp-lab-wireless-wlc-encor', 'CCNP Lab 14', 'Enterprise wireless (WLC and CAPWAP)', 'AP modes, CAPWAP, roaming and WLAN security',
+     {'wlc': N('box', 800, 300, 'WLC', ['mgmt · WLANs'], text='WLC', color='#0d274d', size=96, fs=24, lp='above'),
+      'sw': N('l3switch', 800, 540, 'Core', ['VLAN 10/60/99'], lp='right'),
+      'ap1': N('box', 520, 740, 'AP1', ['local mode'], text='AP', color='#0891b2', size=70, fs=20), 'ap2': N('box', 1080, 740, 'AP2', ['FlexConnect'], text='AP', color='#0891b2', size=70, fs=20),
+      'cl': N('laptop', 800, 820, 'Client', ['WPA2/3-Enterprise'])},
+     [L('wlc', 'sw', mid='CAPWAP', mc='#34d399'), L('sw', 'ap1', mid='CAPWAP'), L('sw', 'ap2', mid='CAPWAP'), L('ap1', 'cl', style='flow', mc='#60a5fa')])
+make('ccnp-lab-overlay-vxlan-sdaccess-sdwan', 'CCNP Lab 15', 'Overlay and WAN architecture', 'VXLAN fabric, SD-Access and SD-WAN overview',
+     {'f1': N('l3switch', 540, 460, 'Fabric Edge 1', ['VTEP'], lp='left'), 'f2': N('l3switch', 1060, 460, 'Fabric Edge 2', ['VTEP'], lp='right'),
+      'core': N('cloud', 800, 280, text='Underlay / Transport'),
+      'ctl': N('box', 800, 680, 'Controller', ['DNA-C / vManage'], text='CTRL', color='#0d274d', size=90, fs=20, lp='below')},
+     [L('f1', 'core', style='wan'), L('f2', 'core', style='wan'), L('f1', 'f2', style='flow', mid='VXLAN overlay', mc='#c4b5fd'), L('ctl', 'f1', style='flow', mc='#34d399'), L('ctl', 'f2', style='flow', mc='#34d399')])
+make('ccnp-lab-network-assurance', 'CCNP Lab 16', 'Network assurance and monitoring', 'NetFlow, SPAN/ERSPAN, IP SLA, SNMP and syslog',
+     {'r1': N('router', 540, 440, 'R1', ['Flexible NetFlow · IP SLA'], lp='left'), 'sw': N('switch', 1000, 440, 'SW1', ['SPAN source'], lp='above'),
+      'col': N('server', 1000, 720, 'Collector', ['NetFlow · SNMP · Syslog'], lp='right'), 'an': N('laptop', 540, 720, 'Analyzer', ['SPAN dest'], lp='left')},
+     [L('r1', 'sw', mid='flow export', mc='#fbbf24'), L('sw', 'col', la='G0/24'), L('sw', 'an', style='flow', mid='SPAN', mc='#34d399'), L('r1', 'col', style='flow', mid='SNMP/Syslog', mc='#60a5fa')])
+make('ccnp-lab-qos-encor', 'CCNP Lab 17', 'Enterprise QoS', 'Classification, marking, policing, shaping and queuing',
+     {'r1': N('router', 800, 360, 'R1 (WAN edge)', ['MQC · LLQ'], lp='above'),
+      'v': N('phone', 500, 620, 'Voice', ['EF'], lp='left'), 'd': N('pc', 800, 640, 'Data', ['AF/BE']), 'vid': N('pc', 1100, 620, 'Video', ['AF41'], lp='right'),
+      'net': N('cloud', 800, 180, text='WAN')},
+     [L('v', 'r1', mid='priority', mc='#34d399'), L('d', 'r1'), L('vid', 'r1', mid='AF41', mc='#60a5fa'), L('r1', 'net', style='wan', mid='shape + mark', mc='#fbbf24')])
+make('ccnp-lab-security-copp-dot1x', 'CCNP Lab 18', 'Device and control-plane security', 'CoPP, AAA/TACACS+, 802.1X and hardening',
+     {'r1': N('router', 800, 380, 'R1', ['CoPP · AAA'], lp='above'), 'tac': N('server', 1220, 600, 'TACACS+/RADIUS', ['ISE'], lp='right'),
+      'sw': N('switch', 560, 600, 'SW1', ['802.1X'], lp='left'), 'cl': N('laptop', 560, 800, 'Supplicant', ['dot1x'])},
+     [L('r1', 'tac', mid='AAA', mc='#c4b5fd'), L('sw', 'r1'), L('sw', 'cl', style='flow', mid='802.1X', mc='#34d399'), L('sw', 'tac', mid='RADIUS', mc='#c4b5fd')])
+make('ccnp-lab-automation-eem-python', 'CCNP Lab 19', 'On-box automation: EEM and Python', 'EEM applets, Guest Shell, Ansible and model-driven config',
+     {'pc': N('laptop', 440, 480, 'Automation PC', ['Ansible · REST'], lp='below'), 'r1': N('router', 1100, 460, 'R1 (IOS XE)', ['EEM · Guest Shell'], lp='above'),
+      'sw': N('switch', 760, 720, 'SW1', lp='below')},
+     [L('pc', 'r1', mid='playbook / RESTCONF', mc='#34d399'), L('r1', 'sw', style='flow', mid='EEM action', mc='#fbbf24')])
+make('ccnp-lab-eigrp-advanced-troubleshooting', 'CCNP Lab 20', 'Advanced EIGRP and troubleshooting', 'Stub, SIA, summarization, load balancing and authentication',
+     {'r1': N('router', 540, 440, 'R1 (hub)', ['summary · auth'], lp='left'), 'r2': N('router', 1060, 320, 'R2', ['variance'], lp='above'),
+      'r3': N('router', 1060, 580, 'R3 (stub)', ['eigrp stub'], lp='right'), 'lan': N('users', 540, 700, 'LAN', [], lp='below')},
+     [L('r1', 'r2', mid='EIGRP AS 100', mc='#34d399'), L('r1', 'r3', mid='stub', mc='#fbbf24'), L('r2', 'r3'), L('r1', 'lan')])
+make('ccnp-lab-ospf-areas-lsa', 'CCNP Lab 21', 'OSPF areas, LSA types and filtering', 'Stub, NSSA, totally stubby, virtual links and LSA filtering',
+     {'b': N('router', 800, 300, 'Backbone (area 0)', [], lp='above'), 'abr': N('router', 800, 500, 'ABR', ['area filter'], lp='right'),
+      's1': N('router', 540, 720, 'Area 1 (stub)', [], lp='left'), 's2': N('router', 1060, 720, 'Area 2 (NSSA)', ['type-7'], lp='right')},
+     [L('b', 'abr', mid='area 0', mc='#c4b5fd'), L('abr', 's1', mid='stub', mc='#34d399'), L('abr', 's2', mid='NSSA', mc='#fbbf24')])
+make('ccnp-lab-bgp-communities-rr', 'CCNP Lab 22', 'BGP communities and route reflectors', 'Path control with communities, RR and local preference',
+     {'rr': N('router', 800, 300, 'Route Reflector', ['cluster'], lp='above'),
+      'c1': N('router', 540, 540, 'Client 1', [], lp='left'), 'c2': N('router', 1060, 540, 'Client 2', [], lp='right'),
+      'e': N('router', 800, 720, 'Edge', ['set community'], lp='below'), 'net': N('cloud', 1240, 720, text='Internet')},
+     [L('rr', 'c1', mid='iBGP RR', mc='#c4b5fd'), L('rr', 'c2', mid='iBGP RR', mc='#c4b5fd'), L('e', 'rr', mid='community', mc='#fbbf24'), L('e', 'net', style='wan')])
+make('ccnp-lab-redistribution-filtering', 'CCNP Lab 23', 'Redistribution and route filtering', 'Prefix-lists, distribute-lists, route-maps and AD',
+     {'r1': N('router', 540, 460, 'R1 (OSPF)', [], lp='left'), 'r2': N('router', 800, 300, 'ASBR', ['route-map · prefix-list'], lp='above'),
+      'r3': N('router', 1060, 460, 'R3 (EIGRP)', [], lp='right'), 'lan': N('users', 800, 680, 'Networks', [], lp='below')},
+     [L('r1', 'r2', mid='OSPF', mc='#22d3ee'), L('r2', 'r3', mid='EIGRP', mc='#34d399'), L('r2', 'lan', style='flow', mid='filter', mc='#f87171')])
+make('ccnp-lab-mpls-l3vpn', 'CCNP Lab 24', 'MPLS and L3VPN fundamentals', 'LDP label switching, MP-BGP VPNv4 and PE-CE routing',
+     {'ce1': N('router', 400, 480, 'CE1', ['Customer A'], lp='below'), 'pe1': N('router', 720, 480, 'PE1', ['VRF A'], lp='above'),
+      'p': N('router', 940, 320, 'P', ['LDP'], lp='above'), 'pe2': N('router', 1160, 480, 'PE2', ['VRF A'], lp='above'), 'ce2': N('router', 1460, 480, 'CE2', ['Customer A'], lp='below')},
+     [L('ce1', 'pe1'), L('pe1', 'p', style='trunk', mid='LDP', mc='#fbbf24'), L('p', 'pe2', style='trunk', mid='LDP', mc='#fbbf24'), L('pe2', 'ce2'), L('pe1', 'pe2', style='flow', mid='MP-BGP VPNv4', mc='#c4b5fd', tm=.5)])
+make('ccnp-lab-dmvpn', 'CCNP Lab 25', 'DMVPN (hub-and-spoke)', 'mGRE, NHRP, IPsec and spoke-to-spoke tunnels',
+     {'hub': N('router', 800, 300, 'Hub', ['NHRP server · mGRE'], lp='above'), 'net': N('cloud', 800, 480, text='Internet'),
+      's1': N('router', 520, 700, 'Spoke 1', ['NHRP client'], lp='left'), 's2': N('router', 1080, 700, 'Spoke 2', ['NHRP client'], lp='right')},
+     [L('hub', 'net', style='wan'), L('s1', 'net', style='wan'), L('s2', 'net', style='wan'),
+      L('hub', 's1', style='flow', mid='tunnel', mc='#c4b5fd'), L('hub', 's2', style='flow', mid='tunnel', mc='#c4b5fd'), L('s1', 's2', style='flow', mid='on-demand spoke-spoke', mc='#34d399', tm=.5)])
+make('ccnp-lab-ipv6-routing', 'CCNP Lab 26', 'IPv6 routing: OSPFv3 and EIGRP for IPv6', 'Dual-stack, static, OSPFv3, EIGRPv6 and IPv6 ACLs',
+     {'r1': N('router', 540, 440, 'R1', ['2001:db8:1::/64'], lp='left'), 'r2': N('router', 800, 300, 'R2', [], lp='above'),
+      'r3': N('router', 1060, 440, 'R3', ['2001:db8:3::/64'], lp='right'), 'lan': N('users', 800, 680, 'Dual-stack LAN', [], lp='below')},
+     [L('r1', 'r2', mid='OSPFv3', mc='#22d3ee'), L('r2', 'r3', mid='EIGRPv6', mc='#34d399'), L('r1', 'r3', style='flow', mid='IPv6 static', mc='#fbbf24'), L('r2', 'lan')])
+make('ccnp-lab-infrastructure-services', 'CCNP Lab 27', 'Infrastructure services and troubleshooting', 'DHCP, NTP, SLA tracking and PBR in the enterprise',
+     {'r1': N('router', 800, 360, 'R1 (edge)', ['DHCP · NTP · IP SLA'], lp='above'),
+      'i1': N('cloud', 1200, 260, text='ISP-1'), 'i2': N('cloud', 1200, 660, text='ISP-2'),
+      'lan': N('users', 400, 500, 'LAN', ['PBR by VLAN'], lp='below')},
+     [L('r1', 'i1', style='wan', mid='IP SLA track', mc='#fbbf24'), L('r1', 'i2', style='wan', mid='backup', mc='#c4b5fd'), L('lan', 'r1')])
+make('ccnp-lab-troubleshooting-capstone', 'CCNP Lab 28', 'ENARSI/ENCOR troubleshooting capstone', 'Diagnose routing, redistribution, path control and services end to end',
+     {'r1': N('router', 500, 440, 'R1 (OSPF)', [], lp='left'), 'r2': N('router', 800, 300, 'R2 (redistribute)', [], lp='above'),
+      'r3': N('router', 1100, 440, 'R3 (BGP/EIGRP)', [], lp='right'), 'lan': N('users', 500, 700, 'Users', ['no reach?'], lp='below', subc='#f87171'), 'net': N('cloud', 1100, 680, text='Internet')},
+     [L('r1', 'r2', mid='OSPF', mc='#22d3ee'), L('r2', 'r3', mid='redistribute', mc='#fbbf24'), L('r1', 'lan'), L('r3', 'net', style='wan', mid='where does it break?', mc='#f87171')])
+
 print('cisco pictures written')
