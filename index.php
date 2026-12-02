@@ -210,15 +210,6 @@ page_header('', 'MD Abdur Rahman Sumon, IT infrastructure and network security t
       </div>
     </section>
 
-    <section class="experience" aria-label="Work experience">
-      <div class="wrap exp-in">
-        <p class="exp-label">Experience at</p>
-        <ul>
-          <?php foreach (array_slice($PROFILE['jobs'], 0, 5) as $job): ?><li><strong><?= e($job[0]) ?></strong><span><?= e($job[1]) ?></span></li><?php endforeach; ?>
-        </ul>
-      </div>
-    </section>
-
     <section class="section">
       <div class="wrap">
         <header class="sec-head sec-head-row reveal">
