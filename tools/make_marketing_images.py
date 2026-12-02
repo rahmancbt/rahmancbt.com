@@ -709,3 +709,286 @@ flow('dm-lab-14-proposal-client-management-pricing', 14, 'Proposal writing, clie
 flow('dm-lab-15-digital-marketing-project-portfolio', 15, 'Complete digital marketing project & portfolio', 'A 90-day campaign for a real business, a report and a case study',
      [('BRIEF', 'Brief & audit', 'week 1'), ('SETUP', 'Tracking & assets', 'week 2'), ('RUN', 'Campaigns', 'weeks 3–10'), ('RPT', 'Report', 'Looker Studio'), ('CASE', 'Case study', 'portfolio')], P)
 print('marketing pictures written')
+
+# =====================================================================
+# Labs 16-30  (step screens)
+# =====================================================================
+TT, LI, WA, CAP, SHOP, ZAP, PIN, X_, HUB = (
+    '#ff0050', '#0a66c2', '#25d366', '#8b5cf6', '#95bf47', '#ff4a00', '#e60023', '#111827', '#ff7a59')
+
+# 16 TikTok
+screen('dm16-a-tiktok-profile', 'TikTok', 'tiktok.com  ·  Switch to Business account', TT,
+       title='Business account → profile optimisation', blocks=[
+           dict(t='fields', items=[('Account type', 'Business', 'drop'), ('Category', 'Food & Beverage', 'drop'),
+                                    ('Name', 'GreenLeaf Organic', 'text'), ('Bio', 'Fresh organic food, Dhaka\nOrder on WhatsApp 👇', 'textarea'),
+                                    ('Website / link', 'wa.me/8801XXXXXXXXX', 'text')]),
+           dict(t='cards', items=[('Followers', '4,210', '+18%'), ('Video views (28d)', '512K', '+64%'), ('Profile views', '9,840', '+22%')])],
+       marks=['Bio'])
+screen('dm16-b-tiktok-ads', 'TikTok Ads Manager', 'ads.tiktok.com  ·  Create campaign', TT,
+       title='Campaign → objective & ad group', blocks=[
+           dict(t='chips', items=['Reach', 'Traffic', 'Video views', 'Community', 'Product sales', 'Lead generation'], on=['Product sales']),
+           dict(t='fields', items=[('Placement', 'TikTok only', 'drop'), ('Audience', 'BD · 18-45 · interest: organic food', 'text'),
+                                    ('Daily budget', '৳700', 'text'), ('Optimisation', 'Complete payment', 'drop'), ('Ad format', 'In-feed video (9:16)', 'drop')])],
+       marks=['Daily budget'], note=('Hook in the first 2 seconds; native, not polished TV-ad style.', ['Use Spark Ads to boost a well-performing organic video.']))
+
+# 17 LinkedIn
+LINAV = ['Home', 'My network', 'Jobs', 'Messaging', 'Notifications', 'Company page']
+screen('dm17-a-linkedin-profile', 'LinkedIn', 'linkedin.com/in/  ·  Edit profile', LI, LINAV, 'Company page',
+       title='Profile optimisation (headline + about)', blocks=[
+           dict(t='fields', items=[('Headline', 'Helping e-commerce brands grow with Meta & Google Ads | GA4 tracking', 'text'),
+                                    ('About (first lines)', 'I help online stores turn ad spend into profit.\n4.1x ROAS for an organic food store in 90 days.', 'textarea'),
+                                    ('Featured', '3 case studies + lead magnet', 'text'), ('Open to', 'Freelance / contract', 'drop')])],
+       marks=['Headline'])
+screen('dm17-b-linkedin-outreach', 'LinkedIn', 'linkedin.com/search  ·  People · 2nd degree', LI, LINAV, 'My network',
+       title='B2B outreach – search → connect → value', blocks=[
+           dict(t='table', cols=[('Prospect', 300), ('Title', 300), ('Signal', 260)], hl=0,
+                rows=[['E-commerce founder', 'Owner, fashion store', '!Posted about low ROAS'],
+                      ['Marketing manager', 'D2C brand', 'Hiring a media buyer'],
+                      ['Clinic owner', 'Local service', 'New website, no ads']]),
+           dict(t='chat', items=[('them', 'Who is this?'),
+                                  ('user', 'Hi Sadia — saw your post on ad costs.\nQuick idea: your catalog ads are missing the\nPixel Purchase event, so Meta can\'t optimise. Happy to share a 2-min Loom — no pitch.')])],
+       note=('10 researched messages beat 100 copy-paste ones.', ['Give value first; book a call only after a reply.']))
+
+# 18 WhatsApp Business
+screen('dm18-a-wa-business', 'WhatsApp Business', 'business.whatsapp.com  ·  Business profile', WA,
+       title='Business profile, catalog & quick replies', blocks=[
+           dict(t='fields', items=[('Business name', 'GreenLeaf Organic', 'text'), ('Category', 'Food & grocery', 'drop'),
+                                    ('Hours', 'Sat-Thu 9am-9pm', 'text'), ('Catalog', '24 products with price & photo', 'text'),
+                                    ('Greeting message', 'On', 'toggle'), ('Away message', 'On', 'toggle')]),
+           dict(t='cards', items=[('New chats (7d)', '318', '+40%'), ('Orders via chat', '96', '+27%'), ('Avg reply time', '4 min', '-55%')])],
+       marks=['Greeting message'])
+screen('dm18-b-wa-flow', 'WhatsApp automation', 'Auto-reply / chatbot flow', WA,
+       title='Welcome + order chatbot flow', blocks=[dict(t='flow', items=[
+           ('trigger', 'User sends "Hi" or clicks ad'), ('email', 'Auto greeting + menu (1 Order · 2 Price · 3 Location)'),
+           ('cond', 'User picks "1 Order"'), ('step', 'Send catalog link + collect name/address'),
+           ('end', 'Tag lead, notify team for confirmation')])],
+       note=('Keep a human handover — bots start the chat, people close the sale.', ['Use Meta "Click to WhatsApp" ads to feed this flow.']))
+
+# 19 Content marketing
+screen('dm19-a-content-plan', 'Google Sheets', 'docs.google.com/spreadsheets/  ·  Content plan', SHEET,
+       title='Topic clusters → content calendar', blocks=[dict(t='table', cols=[('Pillar / cluster', 260), ('Content', 320), ('Format', 150), ('Stage', 120)], hl=0,
+           rows=[['Organic food benefits', 'Why organic vegetables?', 'Blog + reel', 'Awareness'],
+                 ['How-to / recipes', '5 quick organic recipes', 'Carousel', 'Interest'],
+                 ['Trust / proof', 'Farm-to-home story', 'Video', 'Consideration'],
+                 ['Offers', 'First-order discount', 'Post + email', 'Decision']])],
+       marks=['row:0'])
+screen('dm19-b-blog-post', 'WordPress', 'greenleaforganic.example/wp-admin  ·  Edit post', WP,
+       title='SEO blog post structure', blocks=[
+           dict(t='fields', items=[('Title (H1)', 'Organic Vegetables in Dhaka: A Complete Buyer Guide', 'text'),
+                                    ('Target keyword', 'organic vegetables dhaka', 'text'), ('URL slug', '/organic-vegetables-dhaka', 'text'),
+                                    ('Meta description', 'Where to buy fresh organic vegetables in Dhaka, prices and how to order.', 'textarea')]),
+           dict(t='cards', items=[('Word count', '1,450', 'Good'), ('SEO score', '88/100', 'Good'), ('Internal links', '5', '+ recipes page')])],
+       marks=['Target keyword'])
+
+# 20 Copywriting
+screen('dm20-a-formula', 'Copywriting', 'AIDA & PAS frameworks', '#0f766e',
+       title='Two copy frameworks', blocks=[dict(t='row', items=[
+           dict(t='text', s='AIDA\n\nAttention: "Still paying ৳420 per order?"\nInterest: Most stores leak money on\nuntracked ads.\nDesire: Fix tracking → 4.1x ROAS\n(real client result).\nAction: Book a free 15-min audit.', size=15, fill='#111827'),
+           dict(t='text', s='PAS\n\nProblem: Your ads spend but sales\ndon\'t grow.\nAgitate: Every day = wasted budget\nand no data to fix it.\nSolution: Pixel + CAPI + GA4, then\nscale what works.', size=15, fill='#111827')])],
+       note=('Write to one person and one problem; features tell, benefits sell.', ['Read copy aloud — if you stumble, rewrite it.']))
+screen('dm20-b-ad-variations', 'Ads Manager', 'adsmanager.facebook.com  ·  Primary text variations', META,
+       title='5 primary-text variations to test', blocks=[dict(t='table', cols=[('#', 60), ('Angle', 220), ('Primary text (hook)', 640)],
+           rows=[['1', 'Problem', 'Paying too much per order? Here\'s why…'],
+                 ['2', 'Benefit', 'Fresh organic veg, delivered in Dhaka today 🥬'],
+                 ['3', 'Social proof', '340+ families order from us every week'],
+                 ['4', 'Offer', 'First order 20% off — today only'],
+                 ['5', 'Question', 'Want pesticide-free food for your kids?']])],
+       marks=['row:2'], note=('Same image, different hook — let data pick the winner.', ['Keep one variable per test (Lab 5).']))
+
+# 21 CapCut video editing
+screen('dm21-a-capcut', 'CapCut', 'capcut.com  ·  Editing a 9:16 reel', CAP,
+       title='Short-form edit timeline', blocks=[
+           dict(t='fields', items=[('Project ratio', '9:16 (1080×1920)', 'drop'), ('Hook (0-2s)', 'Bold text + pattern interrupt', 'text'),
+                                    ('Captions', 'Auto captions ON', 'toggle'), ('B-roll', 'Cut every 2-3 seconds', 'text'),
+                                    ('Music', 'Trending, low volume under voice', 'text')]),
+           dict(t='text', s='Timeline:  [Hook] → [Problem] → [Value 1-2-3] → [CTA]\nKeep it 15-30s. Safe zones: keep text away from TikTok UI edges.', size=14, fill='#334155')],
+       marks=['Captions'])
+screen('dm21-b-export', 'CapCut', 'Export settings', CAP,
+       title='Export for Reels / Shorts / TikTok', blocks=[
+           dict(t='fields', items=[('Resolution', '1080p', 'drop'), ('Frame rate', '30 fps', 'drop'),
+                                    ('Format', 'MP4', 'drop'), ('Remove watermark', 'Yes', 'toggle'), ('Cover / thumbnail', 'Custom with text', 'text')]),
+           dict(t='cards', items=[('Avg watch time', '11.2s', '+30%'), ('Shares', '480', '+2.1x'), ('Saves', '1,120', '+88%')])],
+       note=('Watch time & retention drive reach — nail the first 2 seconds.', ['Post native in each app; don\'t re-upload with another app\'s watermark.']))
+
+# 22 Influencer & UGC
+screen('dm22-a-influencer-list', 'Google Sheets', 'docs.google.com/spreadsheets/  ·  Influencer outreach', SHEET,
+       title='Influencer / UGC shortlist', blocks=[dict(t='table', cols=[('Creator', 220), ('Followers', 130), ('Niche', 190), ('Eng. rate', 130), ('Status', 150)], hl=1,
+           rows=[['@dhaka.foodie', '48K', 'Food / lifestyle', '!6.2%', 'Contacted'],
+                 ['@healthy.nadia', '12K', 'Mom / health', '!8.1%', 'Agreed'],
+                 ['@cityeats', '210K', 'Food', '~1.1%', 'Too low eng.'],
+                 ['@fit.dhaka', '31K', 'Fitness', '4.4%', 'Sent brief']])],
+       marks=['row:1'], note=('Micro-influencers (10-50K) often beat big accounts on engagement & cost.', ['Check real engagement, not just follower count.']))
+screen('dm22-b-brief', 'Creator brief', 'UGC campaign brief & tracking', '#0f766e',
+       title='UGC brief + performance', blocks=[dict(t='row', items=[
+           dict(t='text', s='Brief\n\n• Product: organic veg box\n• Hook idea: "unboxing fresh from farm"\n• Must say: fresh, pesticide-free, Dhaka delivery\n• CTA: code NADIA20\n• Deliver: 1 reel + 3 stories\n• Usage: we can boost as ad (whitelist)', size=14, fill='#111827'),
+           dict(t='table', cols=[('Creator', 170), ('Code uses', 120), ('Sales', 110)], hl=0,
+                rows=[['@healthy.nadia', '63', '৳41K'], ['@fit.dhaka', '28', '৳18K']])])],
+       note=('Agree usage rights up front so you can run the content as a paid ad.', ['Track with a unique code or UTM per creator.']))
+
+# 23 Affiliate marketing
+screen('dm23-a-affiliate', 'Affiliate dashboard', 'partners.example.com  ·  Dashboard', '#2563eb',
+       title='Affiliate / partner dashboard', blocks=[
+           dict(t='cards', items=[('Clicks (30d)', '14,280', '+22%'), ('Conversions', '512', '+18%'), ('Conv. rate', '3.6%', ''), ('Commission', '৳96,400', '+31%')]),
+           dict(t='table', cols=[('Link / content', 380), ('Clicks', 140), ('Sales', 140), ('EPC', 140)], hl=0,
+                rows=[['Review blog post', '6,120', '268', '৳9.1'], ['YouTube review', '4,010', '142', '৳7.4'], ['Email list', '2,150', '78', '৳11.2'], ['Facebook group', '2,000', '24', '৳2.1']])],
+       marks=['row:2'])
+screen('dm23-b-links', 'Content plan', 'Affiliate content & disclosure', WP,
+       title='Affiliate content that converts', blocks=[
+           dict(t='table', cols=[('Content type', 300), ('Intent', 200), ('Example', 420)],
+                rows=[['"Best X for Y" list', 'High (buyer)', 'Best organic food boxes in BD'],
+                      ['Single review', 'High', 'GreenLeaf box — honest review'],
+                      ['Comparison', 'High', 'GreenLeaf vs ShWapno'],
+                      ['How-to + tool', 'Medium', 'Meal-prep guide (box linked)']]),
+           dict(t='text', s='Always add a clear disclosure: "This post contains affiliate links; I may earn a commission at no extra cost to you."', size=14, fill='#dc2626', weight=700)],
+       marks=['row:0'], note=('Buyer-intent keywords convert best; recommend only what you trust.', ['Disclosure is required and builds trust.']))
+
+# 24 WordPress landing page
+screen('dm24-a-wp-setup', 'WordPress', 'yoursite.example/wp-admin  ·  Pages', WP,
+       title='WordPress + page builder setup', blocks=[
+           dict(t='fields', items=[('Hosting + domain', 'cPanel · SSL on', 'text'), ('Theme', 'Lightweight (Astra/Kadence)', 'drop'),
+                                    ('Page builder', 'Elementor', 'drop'), ('Essential plugins', 'SEO, cache, forms, security', 'text'),
+                                    ('Permalinks', '/%postname%/', 'text')]),
+           dict(t='cards', items=[('Page speed', '92/100', 'Good'), ('Mobile', 'Responsive', ''), ('SSL', 'Active', '')])],
+       marks=['Page builder'])
+screen('dm24-b-landing', 'Elementor', 'yoursite.example/wp-admin  ·  Edit landing page', WP,
+       title='High-converting landing page sections', blocks=[dict(t='flow', items=[
+           ('step', 'Hero: clear promise + CTA button'), ('step', 'Benefits (3 icons) + social proof'),
+           ('step', 'How it works (3 steps)'), ('step', 'Testimonials + guarantee'),
+           ('step', 'Lead form / order CTA (repeat)')])],
+       note=('One page, one goal, one primary CTA repeated.', ['Match the landing page headline to the ad that sent them.']))
+
+# 25 Shopify
+SHNAV = ['Home', 'Orders', 'Products', 'Customers', 'Marketing', 'Analytics', 'Online Store']
+screen('dm25-a-shopify', 'Shopify', 'admin.shopify.com  ·  Products', SHOP, SHNAV, 'Products',
+       title='Store setup – product & essentials', blocks=[
+           dict(t='fields', items=[('Product title', 'Organic Vegetable Box (Weekly)', 'text'), ('Price', '৳1,200', 'text'),
+                                    ('Inventory', 'Track quantity', 'toggle'), ('Payment', 'bKash / card / COD', 'text'),
+                                    ('Shipping', 'Dhaka ৳60 · outside ৳120', 'text')]),
+           dict(t='cards', items=[('Products', '24', ''), ('Conversion rate', '2.4%', '+0.6%'), ('AOV', '৳1,840', '+12%')])],
+       marks=['Payment'])
+screen('dm25-b-store', 'Shopify', 'admin.shopify.com  ·  Online Store · Themes', SHOP, SHNAV, 'Online Store',
+       title='Theme, checkout & marketing apps', blocks=[dict(t='table', cols=[('Area', 300), ('Set up', 560)],
+           rows=[['Theme', 'Fast, mobile-first; brand colours & logo'],
+                 ['Homepage', 'Hero offer, bestsellers, trust badges'],
+                 ['Checkout', 'Few fields, bKash + COD, trust seals'],
+                 ['Apps', 'Reviews, upsell, abandoned-cart email/SMS'],
+                 ['Pixels', 'Meta Pixel + CAPI, GA4 (Lab 11-12)']], hl=4)],
+       note=('Speed + trust + easy checkout = more sales from the same traffic.', ['Connect tracking before you spend on ads.']))
+
+# 26 AI marketing workflow
+screen('dm26-a-ai-workflow', 'AI assistant', 'chat.openai.com  ·  any AI chat tool', AI,
+       title='AI prompt for a month of content', blocks=[dict(t='chat', items=[
+           ('user', 'Act as a social media strategist for an organic food\nstore in Dhaka. Give a 4-week content calendar:\n3 posts/week, mix educate/proof/offer, each with\nhook, caption (Bangla+English) and a visual idea.'),
+           ('ai', 'Week 1\nMon (Educate): Hook "Pesticide on your plate?"…\nWed (Proof): Farmer story reel…\nFri (Offer): First-order 20% off…\n… (full 4 weeks)')])],
+       marks=['msg:0'])
+screen('dm26-b-ai-stack', 'AI tool stack', 'Where AI helps (and where it does not)', '#0f766e',
+       title='AI marketing stack & guardrails', blocks=[dict(t='table', cols=[('Task', 300), ('AI use', 340), ('Human check', 220)],
+           rows=[['Ideas & outlines', 'Brainstorm, calendar', 'Pick & refine'],
+                 ['Copy drafts', 'First draft, variations', 'Edit tone & facts'],
+                 ['Images', 'Concepts, backgrounds', 'Brand & accuracy'],
+                 ['Analysis', 'Summarise reports', 'Verify numbers']]),
+           dict(t='text', s='Never publish unchecked AI claims, fake reviews or fake data. AI drafts, you decide.', size=14, fill='#dc2626', weight=700)],
+       note=('AI = speed, not judgment. You stay responsible for truth and brand voice.', ['Keep private client data out of public AI tools.']))
+
+# 27 CRO & A/B testing
+screen('dm27-a-ab-test', 'A/B test', 'optimisation · landing page test', '#246fdb',
+       title='A/B test: headline & CTA', blocks=[dict(t='row', items=[
+           dict(t='text', s='Variant A (control)\nHeadline: "Organic food store"\nCTA: "Submit"\n\nConv. rate: 2.1%', size=15, fill='#111827'),
+           dict(t='text', s='Variant B (test)\nHeadline: "Fresh organic veg,\ndelivered in Dhaka today"\nCTA: "Order my box"\n\nConv. rate: 3.4% ✓', size=15, fill='#16a34a', weight=700)]),
+           dict(t='cards', items=[('Uplift', '+62%', ''), ('Confidence', '96%', 'significant'), ('Sample', '4,800 visits', '')])],
+       marks=['card:Confidence'])
+screen('dm27-b-cro', 'CRO checklist', 'Conversion rate optimisation', '#0f766e',
+       title='Where to find conversion leaks', blocks=[dict(t='table', cols=[('Check', 340), ('Fix', 520)],
+           rows=[['Slow page', 'Compress images, cache, less scripts'],
+                 ['Weak headline', 'Promise + specificity (test it)'],
+                 ['Too many form fields', 'Ask only what you need'],
+                 ['No trust', 'Reviews, guarantee, real photos'],
+                 ['Hidden CTA', 'One clear button, repeated'],
+                 ['Mobile friction', 'Thumb-friendly, fast checkout']], hl=2)],
+       note=('Small CRO wins compound: +1% conversion = cheaper every ad click.', ['Use heatmaps & recordings to see where users drop.']))
+
+# 28 Zapier / no-code automation
+screen('dm28-a-zap', 'Zapier', 'zapier.com  ·  Edit Zap', ZAP,
+       title='No-code lead automation (Zap)', blocks=[dict(t='flow', items=[
+           ('trigger', 'New Meta Lead Ad / form submission'),
+           ('step', 'Add row to Google Sheet (backup)'),
+           ('step', 'Create / update contact in CRM'),
+           ('email', 'Send instant welcome email'),
+           ('end', 'Notify sales in WhatsApp/Slack')])],
+       marks=['flow:0'])
+screen('dm28-b-automation-map', 'Automation map', 'Make / Zapier scenarios', '#0f766e',
+       title='Useful marketing automations', blocks=[dict(t='table', cols=[('When this happens', 380), ('Do this', 480)],
+           rows=[['New lead from ad', 'CRM + instant email + team alert'],
+                 ['Abandoned cart', 'Email + WhatsApp reminder'],
+                 ['New sale', 'Thank-you + ask for review in 5 days'],
+                 ['New blog post', 'Auto-share to FB, LI, X'],
+                 ['Weekly', 'Pull ad data → Google Sheet report']], hl=0)],
+       note=('Automate follow-up so no lead goes cold — speed wins deals.', ['Start with one Zap (lead → email), then expand.']))
+
+# 29 Pinterest & X
+screen('dm29-a-pinterest', 'Pinterest', 'pinterest.com  ·  Business · Create Pin', PIN,
+       title='Pinterest for traffic & SEO', blocks=[
+           dict(t='fields', items=[('Account', 'Business + verified site', 'text'), ('Pin title', 'Easy Organic Meal Prep (Dhaka)', 'text'),
+                                    ('Pin format', 'Tall 1000×1500', 'drop'), ('Keywords', 'organic recipes, meal prep, healthy', 'text'),
+                                    ('Destination link', 'blog post / product', 'text'), ('Rich pins', 'Enabled', 'toggle')]),
+           dict(t='cards', items=[('Impressions', '1.2M', '+140%'), ('Outbound clicks', '18.4K', '+96%'), ('Saves', '7,300', '+58%')])],
+       marks=['Keywords'])
+screen('dm29-b-twitter', 'X (Twitter)', 'x.com  ·  Profile & content', X_,
+       title='X profile + content engine', blocks=[dict(t='row', items=[
+           dict(t='text', s='Profile\n• Bio: who you help + proof\n• Pinned: best thread / lead magnet\n• Link: landing page\n\nPost types\n• Short tips\n• Threads (how-to)\n• Results & stories\n• Replies to bigger accounts', size=14, fill='#111827'),
+           dict(t='cards', items=[('Impressions', '320K', '+77%'), ('Profile visits', '12K', '+40%'), ('New follows', '1,450', '')])])],
+       note=('Pinterest = long-life visual search traffic; X = fast reach & authority.', ['Repurpose one idea into a pin, a thread and a reel.']))
+
+# 30 Personal brand & agency
+screen('dm30-a-brand', 'Personal brand', 'Positioning & content plan', '#0f766e',
+       title='Personal brand positioning', blocks=[
+           dict(t='fields', items=[('I help (who)', 'E-commerce & local businesses', 'text'),
+                                    ('Achieve (what)', 'More sales from ads & tracking', 'text'),
+                                    ('Through (how)', 'Meta/Google ads + GA4 + funnels', 'text'),
+                                    ('Proof', '4.1x ROAS case study, reviews', 'text'),
+                                    ('Content pillars', 'Teach · Results · Behind-the-scenes', 'text')]),
+           dict(t='text', s='One-liner: "I help Dhaka e-commerce brands turn ad spend into profit."', size=15, fill='#0f766e', weight=700)],
+       marks=['Proof'])
+screen('dm30-b-agency', 'Agency', 'Services, pricing & scaling', '#0f766e',
+       title='From freelancer to small agency', blocks=[
+           dict(t='table', cols=[('Package', 220), ('What\'s included', 420), ('Monthly', 200)], hl=1,
+                rows=[['Starter', 'Tracking + 1 channel ads + report', '৳25,000'],
+                      ['Growth', '2 channels + funnel + weekly report', '৳45,000'],
+                      ['Scale', 'Full-funnel + creative + CRO', '৳80,000+']]),
+           dict(t='text', s='Scale: retainer clients → document SOPs → hire (designer, media buyer, VA) → you move to strategy & sales.', size=14, fill='#334155')],
+       note=('Recurring retainers > one-off gigs; systems let you grow beyond your own hours.', ['Keep 3-5 great clients before hiring.']))
+
+print('marketing labs 16-30 screens written')
+
+# -------- hero diagrams 16-30 --------
+flow('dm-lab-16-tiktok-marketing-ads', 16, 'TikTok marketing & TikTok Ads', 'Business account, organic reach and TikTok Ads',
+     [('PRO', 'Business account', 'bio · link'), ('HOOK', 'Short video', '0-2s hook'), ('GROW', 'Organic reach', 'trends · sounds'), ('ADS', 'TikTok Ads', 'in-feed · Spark'), ('SELL', 'Conversions', 'payment event')], P)
+flow('dm-lab-17-linkedin-b2b', 17, 'LinkedIn marketing & B2B lead generation', 'Profile, content, outreach and booked calls',
+     [('PROF', 'Profile', 'headline · about'), ('POST', 'Content', 'teach · proof'), ('FIND', 'Prospects', '2nd degree'), ('DM', 'Outreach', 'value first'), ('CALL', 'Booked call', 'B2B lead')], P)
+flow('dm-lab-18-whatsapp-messenger', 18, 'WhatsApp Business & Messenger marketing', 'Profile, catalog, chatbot flow and click-to-chat ads',
+     [('BIZ', 'Business profile', 'catalog'), ('AUTO', 'Auto greeting', 'quick replies'), ('BOT', 'Chatbot flow', 'menu → order'), ('AD', 'Click-to-WhatsApp', 'Meta ads'), ('WIN', 'Close in chat', 'human handover')], P)
+flow('dm-lab-19-content-marketing-blog', 19, 'Content marketing & blog strategy', 'Clusters, calendar, SEO blog posts and repurposing',
+     [('CLUST', 'Topic clusters', 'pillars'), ('CAL', 'Calendar', 'stages'), ('BLOG', 'SEO blog post', 'H1 · meta'), ('REUSE', 'Repurpose', 'reel · carousel'), ('RANK', 'Traffic', 'search · share')], P)
+flow('dm-lab-20-copywriting-ad-creative', 20, 'Copywriting & ad creative writing', 'Frameworks, hooks, variations and testing',
+     [('WHO', 'One reader', 'one problem'), ('AIDA', 'Framework', 'AIDA · PAS'), ('HOOK', 'Hooks', 'first line'), ('5×', 'Variations', 'angles'), ('TEST', 'Winner', 'by data')], P)
+flow('dm-lab-21-video-editing-capcut', 21, 'Short-form video editing (CapCut)', 'Hook, captions, b-roll and export for Reels/Shorts/TikTok',
+     [('9:16', 'Vertical project', '1080×1920'), ('HOOK', 'Hook 0-2s', 'pattern break'), ('CUT', 'Fast cuts', 'b-roll · captions'), ('CTA', 'Call to action', 'follow · order'), ('EXP', 'Export', 'no watermark')], P)
+flow('dm-lab-22-influencer-ugc', 22, 'Influencer & UGC marketing', 'Find creators, brief, run and track',
+     [('FIND', 'Shortlist', 'micro · eng.'), ('VET', 'Vet', 'real engagement'), ('BRIEF', 'Brief', 'hook · CTA · usage'), ('RUN', 'Collab', 'reel · stories'), ('TRACK', 'Track', 'code · UTM')], P)
+flow('dm-lab-23-affiliate-marketing', 23, 'Affiliate marketing', 'Niche, programs, buyer-intent content and tracking',
+     [('NICHE', 'Niche', 'audience'), ('JOIN', 'Programs', 'offers'), ('CONTENT', 'Buyer content', 'reviews · lists'), ('LINK', 'Links', 'disclosure'), ('EARN', 'Commission', 'EPC · scale')], P)
+flow('dm-lab-24-wordpress-landing-page', 24, 'WordPress website & landing pages', 'Setup, builder, high-converting sections and speed',
+     [('HOST', 'Hosting + SSL', 'domain'), ('WP', 'WordPress', 'theme'), ('BUILD', 'Page builder', 'Elementor'), ('LP', 'Landing page', 'one goal'), ('FAST', 'Speed + SEO', 'convert')], P)
+flow('dm-lab-25-shopify-store', 25, 'Shopify store setup & marketing', 'Products, checkout, apps and tracking',
+     [('STORE', 'Store setup', 'products'), ('PAY', 'Checkout', 'bKash · COD'), ('THEME', 'Theme', 'fast · trust'), ('APPS', 'Apps', 'upsell · cart'), ('PIXEL', 'Tracking', 'Pixel · GA4')], P)
+flow('dm-lab-26-ai-marketing', 26, 'AI marketing workflow', 'Prompts, content at scale and human guardrails',
+     [('PROMPT', 'Good prompts', 'role · goal'), ('IDEAS', 'Ideas', 'calendar'), ('DRAFT', 'Drafts', 'copy · images'), ('CHECK', 'Human check', 'facts · brand'), ('SHIP', 'Publish', 'faster')], P)
+flow('dm-lab-27-cro-ab-testing', 27, 'Conversion rate optimisation & A/B testing', 'Find leaks, test, prove, improve',
+     [('DATA', 'Find leaks', 'heatmaps'), ('IDEA', 'Hypothesis', 'one change'), ('A/B', 'A/B test', 'A vs B'), ('SIG', 'Significance', '95%+'), ('WIN', 'Ship winner', '+ conv.')], P)
+flow('dm-lab-28-marketing-automation-zapier', 28, 'Marketing automation (Zapier / Make)', 'Triggers, actions and follow-up that never sleeps',
+     [('TRIG', 'Trigger', 'new lead'), ('CRM', 'Add to CRM', 'contact'), ('MAIL', 'Auto email', 'welcome'), ('ALERT', 'Notify team', 'WhatsApp'), ('SCALE', 'More scenarios', 'cart · report')], P)
+flow('dm-lab-29-pinterest-twitter', 29, 'Pinterest & X (Twitter) marketing', 'Visual search traffic and fast authority',
+     [('PIN', 'Pinterest', 'business · pins'), ('SEO', 'Keywords', 'search traffic'), ('X', 'X profile', 'bio · pinned'), ('POST', 'Threads & tips', 'authority'), ('REUSE', 'Repurpose', 'one → many')], P)
+flow('dm-lab-30-personal-brand-agency', 30, 'Personal branding & agency building', 'Positioning, authority, retainers and scaling',
+     [('POS', 'Positioning', 'who · what'), ('BRAND', 'Personal brand', 'content'), ('PROOF', 'Authority', 'case studies'), ('PKG', 'Packages', 'retainers'), ('SCALE', 'Agency', 'SOP · hire')], P)
+print('marketing hero diagrams 16-30 written')
