@@ -446,4 +446,62 @@ make('mikrotik-ospf-bgp-lab', 'MikroTik Lab 4', 'OSPF inside, eBGP to the ISP (R
      [dict(box=(110, 230, 900, 610), label='OSPF area 0 (backbone)', color='#22d3ee'),
       dict(box=(1110, 380, 380, 300), label='ISP network', color='#fb923c')])
 
+
+# ============================================================== Windows Server labs 13-25
+make('windows-server-lab-13-dns-advanced', 'Windows Server Lab 13', 'Advanced DNS: zones, forwarders and scavenging', 'Conditional forwarders, DNSSEC, aging and secondary zones',
+     {'dc': N('winserver', 540, 400, 'DC01', ['AD-integrated DNS'], lp='left'), 'dc2': N('winserver', 1060, 400, 'DNS02', ['secondary'], lp='right'),
+      'fwd': N('cloud', 800, 220, text='Internet / 8.8.8.8'), 'cl': N('pc', 800, 700, 'Client', ['resolver'])},
+     [L('dc', 'dc2', style='flow', mid='zone transfer', mc='#c4b5fd'), L('dc', 'fwd', style='wan', mid='forwarder', mc='#fbbf24'), L('dc', 'cl', mid='A / PTR', mc='#34d399')],
+     [dict(box=(300, 300, 1000, 460), label='office.local DNS', color='#60a5fa')])
+make('windows-server-lab-14-sites-replication', 'Windows Server Lab 14', 'AD Sites, replication and RODC', 'Subnets, site links, replication schedule and a branch RODC',
+     {'dc1': N('winserver', 500, 400, 'DC01 (HQ)', ['site: HQ'], lp='left'), 'dc2': N('winserver', 1100, 400, 'DC02 (HQ)', ['site: HQ'], lp='right'),
+      'rodc': N('winserver', 800, 700, 'RODC (Branch)', ['read-only'], lp='below'), 'wan': N('cloud', 800, 240, text='WAN link')},
+     [L('dc1', 'dc2', style='flow', mid='intra-site repl', mc='#34d399'), L('dc1', 'wan', style='wan'), L('rodc', 'wan', style='wan', mid='inter-site', mc='#fbbf24')],
+     [dict(box=(300, 300, 1000, 230), label='Site: HQ', color='#60a5fa'), dict(box=(560, 620, 480, 220), label='Site: Branch', color='#fb923c')])
+make('windows-server-lab-15-fine-grained-password', 'Windows Server Lab 15', 'Fine-grained password policy', 'PSOs for admins vs users, lockout and precedence',
+     {'dc': N('winserver', 800, 360, 'DC01', ['PSOs'], lp='above'),
+      'adm': N('users', 500, 660, 'Admins', ['14-char, 30-day'], subc='#f87171', lp='below'), 'usr': N('users', 1100, 660, 'Users', ['8-char, 90-day'], lp='below')},
+     [L('dc', 'adm', style='flow', mid='strict PSO', mc='#f87171'), L('dc', 'usr', style='flow', mid='standard PSO', mc='#34d399')])
+make('windows-server-lab-16-gpo-advanced', 'Windows Server Lab 16', 'Advanced Group Policy', 'Preferences, loopback, WMI filters and security filtering',
+     {'dc': N('winserver', 800, 340, 'DC01', ['GPOs'], lp='above'), 'gpo': N('box', 1240, 340, 'GPO', ['preferences', 'WMI filter'], text='GPO', color='#7c3aed', size=92, lp='below'),
+      'kiosk': N('pc', 500, 680, 'Kiosk PC', ['loopback'], subc='#fbbf24'), 'laptop': N('laptop', 1100, 680, 'Laptop', ['security filtering'])},
+     [L('gpo', 'dc', style='flow'), L('dc', 'kiosk', mid='loopback merge', mc='#fbbf24'), L('dc', 'laptop', mid='filtered', mc='#34d399')])
+make('windows-server-lab-17-ad-cs-pki', 'Windows Server Lab 17', 'AD Certificate Services (PKI)', 'Enterprise CA, templates and auto-enrollment',
+     {'ca': N('winserver', 800, 340, 'CA01', ['Enterprise Root CA'], lp='above'), 'web': N('server', 1200, 600, 'Web server', ['TLS cert'], lp='right'),
+      'pc': N('pc', 500, 640, 'Domain PC', ['auto-enroll'], subc='#34d399'), 'dc': N('winserver', 800, 640, 'DC01', ['publishes CRL'])},
+     [L('ca', 'pc', style='flow', mid='auto-enroll', mc='#34d399'), L('ca', 'web', style='flow', mid='TLS cert', mc='#c4b5fd'), L('ca', 'dc', style='flow')])
+make('windows-server-lab-18-nps-radius', 'Windows Server Lab 18', 'NPS and RADIUS (802.1X)', 'Network Policy Server for Wi-Fi, switch and VPN authentication',
+     {'nps': N('winserver', 800, 340, 'NPS01', ['RADIUS'], lp='above'), 'dc': N('winserver', 1220, 340, 'DC01', ['AD accounts'], lp='right'),
+      'sw': N('switch', 500, 620, 'Switch', ['802.1X'], lp='left'), 'ap': N('box', 800, 660, 'Wi-Fi AP', text='AP', color='#0891b2', size=76, lp='right'), 'cl': N('laptop', 800, 820, 'Client', [])},
+     [L('nps', 'dc', mid='LDAP', mc='#c4b5fd'), L('sw', 'nps', mid='RADIUS', mc='#fbbf24'), L('ap', 'nps', mid='RADIUS', mc='#fbbf24'), L('cl', 'ap', style='flow', mid='802.1X', mc='#34d399')])
+make('windows-server-lab-19-wsus', 'Windows Server Lab 19', 'WSUS update management', 'Approve, decline and deploy Windows updates by group',
+     {'wsus': N('winserver', 800, 340, 'WSUS01', ['sync · approve'], lp='above'), 'ms': N('cloud', 800, 180, text='Microsoft Update'),
+      'g1': N('pc', 500, 660, 'Pilot group', ['test first'], subc='#fbbf24', lp='below'), 'g2': N('pc', 1100, 660, 'Production', ['after pilot'], lp='below')},
+     [L('ms', 'wsus', style='wan', mid='sync', mc='#c4b5fd'), L('wsus', 'g1', mid='approve pilot', mc='#fbbf24'), L('wsus', 'g2', mid='approve prod', mc='#34d399')])
+make('windows-server-lab-20-dfs', 'Windows Server Lab 20', 'DFS Namespaces and Replication', 'One \\\\company\\share path, replicated across servers',
+     {'ns': N('box', 800, 300, 'DFS Namespace', ['\\\\company\\data'], text='DFS', color='#7c3aed', size=96, lp='above'),
+      'fs1': N('winserver', 500, 600, 'FS01 (HQ)', ['target'], lp='left'), 'fs2': N('winserver', 1100, 600, 'FS02 (Branch)', ['target'], lp='right'), 'cl': N('pc', 800, 760, 'User', [])},
+     [L('ns', 'fs1', style='flow'), L('ns', 'fs2', style='flow'), L('fs1', 'fs2', style='flow', mid='DFS-R replication', mc='#34d399'), L('cl', 'ns', mid='single path', mc='#c4b5fd')])
+make('windows-server-lab-21-storage-iscsi', 'Windows Server Lab 21', 'Storage Spaces and iSCSI', 'Pools, virtual disks, tiering and an iSCSI target',
+     {'tgt': N('winserver', 800, 340, 'Storage01', ['iSCSI target', 'Storage Spaces'], lp='above'),
+      'd1': N('server', 540, 620, 'Pool', ['SSD + HDD tier'], lp='left'), 'init': N('server', 1120, 620, 'App server', ['iSCSI initiator'], lp='right')},
+     [L('tgt', 'd1', style='flow', mid='virtual disk', mc='#34d399'), L('tgt', 'init', mid='iSCSI LUN', mc='#fbbf24')])
+make('windows-server-lab-22-failover-cluster', 'Windows Server Lab 22', 'Failover clustering and high availability', 'Quorum, CSV and a highly available file server role',
+     {'n1': N('winserver', 540, 420, 'Node1', ['active'], lp='left'), 'n2': N('winserver', 1060, 420, 'Node2', ['standby'], lp='right'),
+      'csv': N('server', 800, 640, 'Shared storage', ['CSV · witness'], lp='below'), 'cl': N('pc', 800, 240, 'Clients', ['\\\\Cluster\\share'])},
+     [L('n1', 'n2', style='flow', mid='heartbeat', mc='#34d399'), L('n1', 'csv'), L('n2', 'csv'), L('cl', 'n1', mid='VCO / role', mc='#c4b5fd')],
+     [dict(box=(320, 330, 960, 420), label='Failover cluster', color='#60a5fa')])
+make('windows-server-lab-23-admin-center-remoting', 'Windows Server Lab 23', 'Windows Admin Center and remote management', 'WAC, PowerShell remoting and Just Enough Administration',
+     {'wac': N('winserver', 800, 320, 'WAC gateway', ['web console'], lp='above'), 'adm': N('laptop', 420, 560, 'Admin', ['browser / PS'], lp='left'),
+      's1': N('server', 1100, 500, 'Server Core', ['no GUI'], lp='right'), 's2': N('winserver', 1100, 720, 'Member server', ['JEA endpoint'], lp='right')},
+     [L('adm', 'wac', mid='HTTPS', mc='#34d399'), L('wac', 's1', style='flow', mid='WinRM', mc='#c4b5fd'), L('wac', 's2', style='flow', mid='JEA', mc='#fbbf24')])
+make('windows-server-lab-24-powershell-dsc', 'Windows Server Lab 24', 'PowerShell Desired State Configuration', 'Define, push and enforce server configuration as code',
+     {'auth': N('laptop', 440, 480, 'Author', ['.ps1 → MOF'], lp='below'), 'pull': N('winserver', 920, 320, 'Pull server', ['MOF · modules'], lp='above'),
+      't1': N('server', 1200, 600, 'Web01', ['IIS role'], lp='right'), 't2': N('server', 760, 700, 'Web02', ['drift corrected'], lp='below')},
+     [L('auth', 'pull', mid='publish MOF', mc='#34d399'), L('pull', 't1', style='flow', mid='apply', mc='#c4b5fd'), L('pull', 't2', style='flow', mid='enforce', mc='#c4b5fd')])
+make('windows-server-lab-25-core-hardening', 'Windows Server Lab 25', 'Server Core, hardening and monitoring', 'Server Core, LAPS, Defender, firewall and audit policy',
+     {'core': N('winserver', 800, 340, 'Server Core', ['minimal surface'], lp='above'), 'laps': N('box', 1240, 340, 'LAPS', ['rotated local admin'], text='LAPS', color='#7c3aed', size=92, lp='below'),
+      'fw': N('firewall', 500, 640, 'Firewall', ['least ports'], lp='left'), 'log': N('server', 1100, 640, 'Log/SIEM', ['audit events'], lp='right')},
+     [L('core', 'laps', style='flow'), L('core', 'fw', mid='harden', mc='#34d399'), L('core', 'log', style='flow', mid='forward logs', mc='#fbbf24')])
+
 print('diagrams written to', OUT)
