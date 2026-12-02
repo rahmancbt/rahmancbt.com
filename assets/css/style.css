@@ -916,7 +916,8 @@ a.chip-soft:hover { background: var(--primary); color: #fff; }
 /* ===== Home: count-up stats + interactive lift ===== */
 .stats li { transition: transform .35s cubic-bezier(.2, .7, .2, 1), background .3s, box-shadow .35s; }
 .stats li:hover { transform: translateY(-4px); box-shadow: 0 16px 34px -20px rgba(15, 23, 42, .45); }
-.stats strong { transition: color .3s; }
+/* Count-up highlight: tint instantly (no color transition — keeps the animation
+   composited and off Lighthouse's non-composited-animation list). */
 .stats.is-counting strong { color: var(--primary); }
 
 /* ===== Spam-check (math) field on the registration form ===== */

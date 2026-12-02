@@ -203,7 +203,7 @@
     tabs.forEach(function (t, k) {
       var on = k === i;
       t.classList.toggle('is-on', on);
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     cur = i;
   }

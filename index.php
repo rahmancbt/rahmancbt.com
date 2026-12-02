@@ -241,9 +241,9 @@ page_header('', 'MD Abdur Rahman Sumon, IT infrastructure and network security t
             <a class="btn btn-sm s-link" href="<?= e($s0['link']) ?>">Explore this path <?= icon('arrow') ?></a>
           </article>
         </div>
-        <div class="skill-tabs reveal" id="skillTabs" role="tablist" aria-label="Choose a role">
+        <div class="skill-tabs reveal" id="skillTabs" role="group" aria-label="Choose a role">
           <?php foreach ($SKILLS as $i => $sk): ?>
-          <button type="button" class="skill-tab<?= $i === 0 ? ' is-on' : '' ?>" data-i="<?= $i ?>" style="--sc: <?= e($sk['color']) ?>" aria-selected="<?= $i === 0 ? 'true' : 'false' ?>"><?= e($sk['name']) ?></button>
+          <button type="button" class="skill-tab<?= $i === 0 ? ' is-on' : '' ?>" data-i="<?= $i ?>" style="--sc: <?= e($sk['color']) ?>" aria-pressed="<?= $i === 0 ? 'true' : 'false' ?>"><?= e($sk['name']) ?></button>
           <?php endforeach; ?>
         </div>
         <div class="market-strip reveal">
