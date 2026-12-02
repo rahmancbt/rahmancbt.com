@@ -71,7 +71,8 @@ page_header($c['title'], $c['summary'], 'courses');
     require_once __DIR__ . '/inc/posts.php';
     $LAB_CATS = ['cisco-ccna' => ['ccna'], 'cisco-ccnp-enterprise' => ['ccnp'], 'mikrotik-mtcna' => ['mtcna', 'mtcre', 'mikrotik'],
                  'windows-server' => ['windows'], 'redhat-rhcsa' => ['rhcsa'], 'linux-server' => ['rhcsa'], 'aws-cloud' => ['aws'],
-                 'cyber-security-fundamentals' => ['security'], 'ethical-hacking' => ['security'], 'digital-marketing' => ['marketing']];
+                 'cyber-security-fundamentals' => ['security'], 'ethical-hacking' => ['security'], 'digital-marketing' => ['marketing'],
+                 'graphic-design' => ['graphics']];
     $courseLabs = array_filter($POSTS, fn($p) => in_array($p['cat'], $LAB_CATS[$slug] ?? [], true));
     if ($courseLabs): ?>
     <section class="section">

@@ -21,6 +21,7 @@ $POST_CATS = [
     'mikrotik'   => 'MikroTik Projects',
     'aws'        => 'AWS Cloud',
     'marketing'  => 'Digital Marketing',
+    'graphics'   => 'Graphics Design',
     'itsupport'  => 'IT Support',
 ];
 

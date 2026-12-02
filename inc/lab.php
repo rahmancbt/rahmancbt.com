@@ -41,6 +41,11 @@ const LAB_LABELS = [
                        'verify' => 'Result Check', 'trouble' => 'Common Mistakes ও সমাধান'],
         'parts'    => ['config' => 'কী করবেন'],
     ],
+    'graphics' => [
+        'sections' => ['topology' => 'Design Workflow', 'table' => 'Tools, Size ও Setup', 'steps' => 'Step-by-Step Design',
+                       'verify' => 'Result Check', 'trouble' => 'Common Mistakes ও সমাধান'],
+        'parts'    => ['config' => 'কী করবেন'],
+    ],
 ];
 
 const LAB_STEP_PARTS = [

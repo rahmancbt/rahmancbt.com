@@ -177,7 +177,7 @@ page_header('', 'MD Abdur Rahman Sumon, IT infrastructure and network security t
         $labCats[$p['cat']] ??= ['count' => 0, 'first' => $slug];
         $labCats[$p['cat']]['count']++;
     }
-    $catIcons = ['ccna' => 'network', 'ccnp' => 'network', 'windows' => 'server', 'rhcsa' => 'code', 'security' => 'shield', 'mtcna' => 'globe', 'mtcre' => 'network', 'mikrotik' => 'globe', 'aws' => 'server', 'marketing' => 'chat', 'itsupport' => 'users'];
+    $catIcons = ['ccna' => 'network', 'ccnp' => 'network', 'windows' => 'server', 'rhcsa' => 'code', 'security' => 'shield', 'mtcna' => 'globe', 'mtcre' => 'network', 'mikrotik' => 'globe', 'aws' => 'server', 'marketing' => 'chat', 'graphics' => 'image', 'itsupport' => 'users'];
     ?>
     <section class="section section-alt">
       <div class="wrap">
