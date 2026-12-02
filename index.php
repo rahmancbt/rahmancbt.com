@@ -78,7 +78,7 @@ page_header('', 'MD Abdur Rahman Sumon, IT infrastructure and network security t
       <div class="wrap">
         <?php $labCount = count(array_filter($POSTS, fn($p) => isset($p['lab']))); ?>
         <ul class="stats">
-          <li><?= icon('clock') ?><strong>15+ years</strong><span>In IT, networking and training</span></li>
+          <li><?= icon('clock') ?><strong>18+ years</strong><span>In IT, networking and training</span></li>
           <li><?= icon('award') ?><strong>8+ certifications</strong><span>Cisco, CompTIA, Fortinet, MikroTik, Microsoft</span></li>
           <li><?= icon('users') ?><strong>NSDA Assessor</strong><span>Competency-based training (CBT&amp;A)</span></li>
           <li><?= icon('lab') ?><strong><?= $labCount ?> free labs</strong><span>Step-by-step with real commands</span></li>
@@ -147,7 +147,7 @@ page_header('', 'MD Abdur Rahman Sumon, IT infrastructure and network security t
         <div class="reveal">
           <p class="eyebrow">Meet your trainer</p>
           <h2>Hi, I'm MD Abdur Rahman Sumon. I teach the skills people need to work in IT.</h2>
-          <p>I have worked in IT, networking and training for over 15 years, and I hold CCNA, CompTIA Network+, Fortinet NSE 4 and MikroTik MTCNA certifications. Classes are practical: you work on real devices, servers and websites from the first week, make mistakes on purpose, and learn to find and fix them.</p>
+          <p>I have worked in IT, networking and training for over 18 years, and I hold CCNA, CompTIA Network+, Fortinet NSE 4 and MikroTik MTCNA certifications. Classes are practical: you work on real devices, servers and websites from the first week, make mistakes on purpose, and learn to find and fix them.</p>
           <ul class="ticks">
             <li><?= icon('check') ?> Real equipment and live labs, not only slides</li>
             <li><?= icon('check') ?> Plain language a beginner can follow</li>

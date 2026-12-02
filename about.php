@@ -1,7 +1,7 @@
 <?php
 require __DIR__ . '/inc/layout.php';
 require __DIR__ . '/inc/profile.php';
-page_header('About', 'About MD Abdur Rahman Sumon: IT professional and certified technical trainer with over 15 years of experience in networking, servers, cloud and cyber security.', 'about');
+page_header('About', 'About MD Abdur Rahman Sumon: IT professional and certified technical trainer with over 18 years of experience in networking, servers, cloud and cyber security.', 'about');
 page_banner($SITE['name'], $SITE['tagline'], [['About', '']], '/images/demo/classroom.svg', 'About me');
 ?>
     <section class="section">

@@ -4,10 +4,10 @@
 $PROFILE = [
     'heading' => "I'm MD Abdur Rahman Sumon, an IT professional and certified technical trainer.",
 
-    'objective' => "I'm a dedicated, results-driven IT and network professional with more than 15 years of experience in Windows Server administration, networking, cyber security, VPN configuration and system support. Today I use that experience to train the next generation of IT professionals: I teach how real networks, servers and security systems are built, run and fixed, and I keep learning new technologies so my students learn what the industry uses today.",
+    'objective' => "I'm a dedicated, results-driven IT and network professional with more than 18 years of experience in Windows Server administration, networking, cyber security, VPN configuration and system support. Today I use that experience to train the next generation of IT professionals: I teach how real networks, servers and security systems are built, run and fixed, and I keep learning new technologies so my students learn what the industry uses today.",
 
     'facts' => [
-        '15+ years in IT, networking and training',
+        '18+ years in IT, networking and training',
         'Technical Trainer at Tech Solution Ltd since 2024',
         'NSDA Assessor, ICT sector',
         'Project Manager',
@@ -22,6 +22,7 @@ $PROFILE = [
         ['RM Group', 'Network Administrator', 'July 2017 – January 2018', 'Maintain and monitor organizational network infrastructure, including routers, switches, servers, and connectivity systems. Configure network devices, troubleshoot connectivity issues, manage user access, support IT operations, implement network security measures, monitor performance, maintain documentation, and ensure reliable network services for business operations and employees.'],
         ['CSL Training', 'Assistant Operation', 'February 2014 – June 2017', 'Support daily training operations, student enrollment, batch scheduling, classroom coordination, and administrative activities. Assist trainers and students, maintain training records, coordinate course logistics, monitor attendance, support examination activities, communicate with learners, and ensure smooth execution of training programs and operational activities.'],
         ['X-Way IT Solution', 'Senior Executive (IT)', 'February 2011 – December 2013', 'Provide technical support and manage daily IT operations, including computer systems, networking, software installation, troubleshooting, and hardware maintenance. Assist with network configuration, resolve technical issues, maintain IT equipment, support users, monitor system performance, and ensure reliable technology services for organizational operations.'],
+        ['GREEN IT Solution', 'Executive (IT)', 'March 2009 – January 2011', 'Responsible for providing daily technical support and managing routine IT operations, including hardware maintenance, software installation, network configuration, and system performance monitoring. Ensures rapid troubleshooting and reliable technology services to keep organizational operations running smoothly.'],
     ],
 
     // [degree, full name]. Add the university and year as a third and fourth item if you like.
