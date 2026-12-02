@@ -985,11 +985,31 @@ a.chip-soft:hover { background: var(--primary); color: #fff; }
 .skill-facts dt .i { width: 15px; height: 15px; color: var(--sc); }
 .skill-facts dd { margin: 0; font-size: 1.02rem; color: var(--ink); font-weight: 600; }
 .skill-facts .s-future { font-weight: 500; color: #334155; }
-.skill-meter { display: flex; align-items: center; gap: .8rem; margin-bottom: 1.2rem; }
-.skill-meter .m-label { font: 700 .76rem/1.2 var(--font); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); flex: 0 0 auto; }
-.meter-track { flex: 1 1 auto; height: 10px; border-radius: 999px; background: #eef2f8; overflow: hidden; min-width: 80px; }
-.meter-fill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, color-mix(in srgb, var(--sc) 60%, #fff), var(--sc)); transition: width .8s cubic-bezier(.2,.7,.2,1); }
-.skill-meter .s-demand { font-family: var(--display); font-weight: 800; color: var(--sc); flex: 0 0 auto; font-variant-numeric: tabular-nums; }
+/* Demand outlook bars (2027 → 2035) */
+.skill-trend { margin-bottom: 1.2rem; }
+.trend-top { display: flex; align-items: baseline; justify-content: space-between; gap: .8rem; margin-bottom: .55rem; }
+.trend-top .m-label { font: 700 .76rem/1.2 var(--font); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.trend-top .s-demand { font-family: var(--display); font-weight: 800; font-size: 1.5rem; color: var(--sc); font-variant-numeric: tabular-nums; }
+.trend-bars { display: grid; grid-template-columns: repeat(9, 1fr); gap: .3rem; align-items: end; height: 92px;
+  padding: .4rem .2rem 0; border-bottom: 1px solid var(--line); }
+.tbar { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: .3rem; }
+.tbar i { display: block; width: 100%; max-width: 20px; height: var(--h); min-height: 6px; border-radius: 5px 5px 0 0;
+  background: linear-gradient(180deg, var(--sc), color-mix(in srgb, var(--sc) 45%, #fff));
+  transform-origin: bottom; transform: scaleY(0); transition: transform .6s cubic-bezier(.2,.7,.2,1), height .6s cubic-bezier(.2,.7,.2,1); }
+.trend-bars.is-in .tbar i { transform: scaleY(1); }
+.tbar:last-child i { box-shadow: 0 0 0 2px color-mix(in srgb, var(--sc) 35%, transparent); }
+.tbar em { font: 700 .66rem/1 var(--font); color: var(--muted); font-style: normal; font-variant-numeric: tabular-nums; }
+.tbar:last-child em { color: var(--sc); }
+.trend-note { margin: .6rem 0 0; font-size: .86rem; color: #475569; display: flex; align-items: center; gap: .3rem; }
+.trend-note .s-peak { color: var(--sc); font-weight: 800; }
+.trend-note .i { width: 15px; height: 15px; color: var(--sc); }
+/* Bangladesh hiring strip */
+.market-strip { margin-top: 1.6rem; padding: 1.2rem 1.3rem; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+.market-lead { margin: 0 0 .9rem; font-size: .98rem; color: #334155; line-height: 1.55; display: flex; align-items: flex-start; gap: .5rem; }
+.market-lead .i { width: 18px; height: 18px; color: var(--primary); flex: 0 0 auto; margin-top: 2px; }
+.market-lead b { color: var(--ink); }
+.market-logos { display: flex; flex-wrap: wrap; gap: .5rem; }
+.market-chip { font: 600 .82rem/1 var(--font); color: #475569; background: var(--bg-soft, #f1f5f9); border: 1px solid var(--line); border-radius: 999px; padding: .45rem .8rem; }
 .skill-tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.2rem; }
 .skill-tab { cursor: pointer; font: 600 .86rem/1 var(--font); color: #475569; background: #fff;
   border: 1px solid var(--line); border-radius: 999px; padding: .5rem .85rem; transition: all .25s; }

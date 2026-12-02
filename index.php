@@ -147,65 +147,90 @@ page_header('', 'MD Abdur Rahman Sumon, IT infrastructure and network security t
     </section>
 
     <?php
-      // Top IT skills showcase (the card auto-rotates on the home page).
+      // High-demand IT roles showcase (the card auto-rotates on the home page).
+      // 'trend' is the demand outlook for 2027 → 2035 (nine years); 'peak' names the
+      //  hottest year. These power the animated year-by-year bars.
+      $TREND_START = 2027;
       $SKILLS = [
-        ['name' => 'Cloud (AWS / Azure)', 'color' => '#2563eb', 'link' => '/courses#servers',
-         'jobs' => 'Cloud Engineer · DevOps · Solutions Architect', 'salary' => '৳40,000 – ৳1,50,000 / month',
-         'future' => 'Very high — the fastest-growing field, with strong remote demand', 'demand' => 95],
-        ['name' => 'Cyber Security', 'color' => '#dc2626', 'link' => '/courses#security',
-         'jobs' => 'SOC Analyst · Penetration Tester · Security Engineer', 'salary' => '৳35,000 – ৳1,20,000 / month',
-         'future' => 'Critical — a worldwide shortage of skilled people', 'demand' => 92],
-        ['name' => 'Data & AI', 'color' => '#7c3aed', 'link' => '/courses',
-         'jobs' => 'Data Analyst · ML Engineer · Automation', 'salary' => '৳40,000 – ৳1,50,000 / month',
-         'future' => 'Explosive — the next decade belongs to data and AI', 'demand' => 90],
-        ['name' => 'Web Development', 'color' => '#ea580c', 'link' => '/courses#digital',
-         'jobs' => 'Frontend · Backend · Full-stack Developer', 'salary' => '৳25,000 – ৳1,20,000 / month',
-         'future' => 'Always in demand, with a huge global freelance market', 'demand' => 85],
-        ['name' => 'Server & Linux', 'color' => '#16a34a', 'link' => '/courses#servers',
-         'jobs' => 'System Admin · Linux Engineer · SRE', 'salary' => '৳30,000 – ৳1,00,000 / month',
-         'future' => 'Steady — every business runs on servers', 'demand' => 82],
-        ['name' => 'Networking (Cisco / MikroTik)', 'color' => '#0891b2', 'link' => '/courses#networking',
-         'jobs' => 'Network Engineer · NOC · ISP Admin', 'salary' => '৳25,000 – ৳90,000 / month',
-         'future' => 'Stable — the backbone of every company and ISP', 'demand' => 80],
-        ['name' => 'Digital Marketing', 'color' => '#db2777', 'link' => '/courses#digital',
-         'jobs' => 'SEO · Ads Specialist · Social Media Manager', 'salary' => '৳20,000 – ৳80,000 / month',
-         'future' => 'Growing with e-commerce, with global freelance work', 'demand' => 78],
-        ['name' => 'Graphics & UI/UX', 'color' => '#0d9488', 'link' => '/courses#digital',
-         'jobs' => 'Graphic Designer · UI/UX Designer', 'salary' => '৳20,000 – ৳80,000 / month',
-         'future' => 'A strong, steady freelance market worldwide', 'demand' => 72],
+        ['name' => 'AI & Machine Learning Engineer', 'color' => '#7c3aed', 'link' => '/courses',
+         'jobs' => 'ML Engineer · NLP / AI Developer · Automation Engineer', 'salary' => '৳50,000 – ৳2,00,000 / month',
+         'future' => 'Explosive — the fastest-rising field; demand keeps climbing to 2035',
+         'demand' => 97, 'trend' => [78, 83, 88, 91, 93, 95, 96, 97, 98], 'peak' => 2035],
+        ['name' => 'Cybersecurity / Security Analyst', 'color' => '#dc2626', 'link' => '/courses#security',
+         'jobs' => 'SOC Analyst · Penetration Tester · Information Security Analyst', 'salary' => '৳40,000 – ৳1,50,000 / month',
+         'future' => 'Critical — a worldwide skills shortage keeps demand very high', 'demand' => 95,
+         'trend' => [80, 84, 87, 90, 92, 93, 94, 95, 96], 'peak' => 2035],
+        ['name' => 'Cloud & DevOps Engineer', 'color' => '#2563eb', 'link' => '/courses#servers',
+         'jobs' => 'Cloud Engineer · DevOps · Site Reliability Engineer', 'salary' => '৳45,000 – ৳1,80,000 / month',
+         'future' => 'Very high — AWS / Google Cloud and CI/CD skills are in short supply', 'demand' => 94,
+         'trend' => [76, 81, 85, 88, 90, 92, 93, 94, 95], 'peak' => 2035],
+        ['name' => 'Data Scientist & Data Engineer', 'color' => '#0891b2', 'link' => '/courses',
+         'jobs' => 'Data Analyst · Data Scientist · Data / Pipeline Engineer', 'salary' => '৳40,000 – ৳1,70,000 / month',
+         'future' => 'Booming — every business decision now leans on data', 'demand' => 92,
+         'trend' => [74, 79, 83, 86, 88, 90, 91, 92, 93], 'peak' => 2035],
+        ['name' => 'Software Engineer / Developer', 'color' => '#ea580c', 'link' => '/courses#digital',
+         'jobs' => 'Front-End · Back-End · Full-Stack Developer', 'salary' => '৳30,000 – ৳1,50,000 / month',
+         'future' => 'Always in demand — the largest job pool, with a huge freelance market', 'demand' => 90,
+         'trend' => [82, 84, 85, 86, 87, 88, 89, 89, 90], 'peak' => 2035],
+        ['name' => 'IT Support · Network & Systems Admin', 'color' => '#16a34a', 'link' => '/courses#networking',
+         'jobs' => 'IT Support · Network Engineer · System Administrator', 'salary' => '৳25,000 – ৳1,00,000 / month',
+         'future' => 'Steady & reliable — every company and ISP needs it running daily', 'demand' => 85,
+         'trend' => [80, 81, 82, 83, 83, 84, 84, 85, 85], 'peak' => 2035],
+        ['name' => 'IT / Product / Project Manager', 'color' => '#db2777', 'link' => '/courses',
+         'jobs' => 'IT Manager · Product Manager · Project / Delivery Lead', 'salary' => '৳60,000 – ৳2,50,000 / month',
+         'future' => 'Growing — teams need leaders who can ship products and delivery', 'demand' => 83,
+         'trend' => [72, 74, 76, 78, 79, 80, 81, 82, 83], 'peak' => 2035],
       ];
+      // Notable tech & enterprise employers hiring in Bangladesh.
+      $EMPLOYERS = ['Brain Station 23', 'Therap BD', 'Enosis Solutions', 'Kaz Software', 'Cefalo Bangladesh', 'bKash', 'Pathao', 'DataSoft', 'Tiger IT', 'ShopUp'];
       $s0 = $SKILLS[0];
+      $years = range($TREND_START, $TREND_START + 8);
+      // Exaggerate the bar heights so the year-on-year rise is easy to read.
+      $barH = fn($v) => max(10, min(100, (int)round(($v - 60) * 100 / 40)));
     ?>
-    <section class="section section-alt skills-sec" aria-label="Top IT skills in demand">
+    <section class="section section-alt skills-sec" aria-label="High-demand IT roles 2027 to 2035">
       <div class="wrap">
         <header class="sec-head reveal">
-          <p class="eyebrow">Career outlook</p>
-          <h2>Top IT skills in demand right now</h2>
-          <p class="sec-sub">The fields I train — the jobs they lead to, typical salaries in Bangladesh, and where they are heading. Ranges are indicative; remote and freelance work often pays more.</p>
+          <p class="eyebrow">Career outlook · 2027 → 2035</p>
+          <h2>High-demand &amp; high-paying IT roles</h2>
+          <p class="sec-sub">The careers my training leads to — the jobs, typical salaries in Bangladesh, and an animated look at how demand grows from 2027 to 2035. Ranges are indicative; remote and freelance work often pays more.</p>
         </header>
-        <div class="skill-stage reveal" id="skillStage" data-skills="<?= e(json_encode($SKILLS, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)) ?>">
+        <div class="skill-stage reveal" id="skillStage" data-skills="<?= e(json_encode($SKILLS, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)) ?>" data-year="<?= $TREND_START ?>">
           <article class="skill-card" style="--sc: <?= e($s0['color']) ?>">
             <div class="skill-head">
               <span class="skill-badge">In demand</span>
               <h3 class="skill-name"><?= e($s0['name']) ?></h3>
             </div>
             <dl class="skill-facts">
-              <div><dt><?= icon('users') ?> Jobs</dt><dd class="s-jobs"><?= e($s0['jobs']) ?></dd></div>
+              <div><dt><?= icon('users') ?> Roles</dt><dd class="s-jobs"><?= e($s0['jobs']) ?></dd></div>
               <div><dt><?= icon('award') ?> Typical salary</dt><dd class="s-salary"><?= e($s0['salary']) ?></dd></div>
-              <div><dt><?= icon('clock') ?> Future</dt><dd class="s-future"><?= e($s0['future']) ?></dd></div>
+              <div><dt><?= icon('clock') ?> Outlook</dt><dd class="s-future"><?= e($s0['future']) ?></dd></div>
             </dl>
-            <div class="skill-meter">
-              <span class="m-label">Market demand</span>
-              <div class="meter-track"><i class="meter-fill" style="width: <?= (int)$s0['demand'] ?>%"></i></div>
-              <b class="s-demand"><?= (int)$s0['demand'] ?>%</b>
+            <div class="skill-trend">
+              <div class="trend-top">
+                <span class="m-label">Demand outlook <?= $TREND_START ?>–<?= $TREND_START + 8 ?></span>
+                <b class="s-demand"><?= (int)$s0['demand'] ?>%</b>
+              </div>
+              <div class="trend-bars" role="img" aria-label="Yearly demand trend from <?= $TREND_START ?> to <?= $TREND_START + 8 ?>">
+                <?php foreach ($years as $k => $yr): ?>
+                <span class="tbar" style="--h: <?= $barH($s0['trend'][$k]) ?>%"><i></i><em><?= substr((string)$yr, 2) ?></em></span>
+                <?php endforeach; ?>
+              </div>
+              <p class="trend-note">Peak demand around <b class="s-peak"><?= (int)$s0['peak'] ?></b> <?= icon('arrow') ?></p>
             </div>
             <a class="btn btn-sm s-link" href="<?= e($s0['link']) ?>">Explore this path <?= icon('arrow') ?></a>
           </article>
         </div>
-        <div class="skill-tabs reveal" id="skillTabs" role="tablist" aria-label="Choose a skill">
+        <div class="skill-tabs reveal" id="skillTabs" role="tablist" aria-label="Choose a role">
           <?php foreach ($SKILLS as $i => $sk): ?>
           <button type="button" class="skill-tab<?= $i === 0 ? ' is-on' : '' ?>" data-i="<?= $i ?>" style="--sc: <?= e($sk['color']) ?>" aria-selected="<?= $i === 0 ? 'true' : 'false' ?>"><?= e($sk['name']) ?></button>
           <?php endforeach; ?>
+        </div>
+        <div class="market-strip reveal">
+          <p class="market-lead"><?= icon('pin') ?> <b>Hiring in Dhaka &amp; across Bangladesh</b> — front-end &amp; back-end developers, AI / IoT engineers, IT executives, network &amp; infrastructure leads and IT security leads are in steady demand.</p>
+          <div class="market-logos" aria-label="Companies hiring tech talent in Bangladesh">
+            <?php foreach ($EMPLOYERS as $co): ?><span class="market-chip"><?= e($co) ?></span><?php endforeach; ?>
+          </div>
         </div>
       </div>
     </section>

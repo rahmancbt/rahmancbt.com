@@ -171,8 +171,10 @@
   var elJobs = card.querySelector('.s-jobs');
   var elSal = card.querySelector('.s-salary');
   var elFut = card.querySelector('.s-future');
-  var elFill = card.querySelector('.meter-fill');
+  var elBars = card.querySelector('.trend-bars');
+  var bars = elBars ? Array.prototype.slice.call(elBars.querySelectorAll('.tbar i')) : [];
   var elDem = card.querySelector('.s-demand');
+  var elPeak = card.querySelector('.s-peak');
   var elLink = card.querySelector('.s-link');
 
   function render(i) {
@@ -183,9 +185,19 @@
     elSal.textContent = s.salary;
     elFut.textContent = s.future;
     elLink.setAttribute('href', s.link);
-    // animate meter from 0 for a lively feel
-    elFill.style.width = '0%';
-    requestAnimationFrame(function () { requestAnimationFrame(function () { elFill.style.width = s.demand + '%'; }); });
+    if (elPeak && s.peak) elPeak.textContent = s.peak;
+    // replay the growing-bars animation with the new year-by-year heights
+    var trend = s.trend || [];
+    if (elBars) {
+      elBars.classList.remove('is-in');
+      bars.forEach(function (b, k) {
+        var v = trend[k] || 0;
+        var h = Math.max(10, Math.min(100, Math.round((v - 60) * 100 / 40)));
+        b.parentNode.style.setProperty('--h', h + '%');
+      });
+      void elBars.offsetWidth;
+      requestAnimationFrame(function () { elBars.classList.add('is-in'); });
+    }
     animateNumber(elDem, s.demand);
     card.classList.remove('swap'); void card.offsetWidth; card.classList.add('swap');
     tabs.forEach(function (t, k) {
@@ -233,6 +245,8 @@
     }, { threshold: 0.3 });
     io.observe(stage);
   } else {
+    if (elBars) elBars.classList.add('is-in');
+    render(0);
     schedule();
   }
 })();
