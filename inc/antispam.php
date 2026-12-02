@@ -68,21 +68,16 @@ function spam_read_token(string $token): ?array
     return ['time' => (int)$p[0], 'a' => (int)$p[1], 'b' => (int)$p[2], 'js' => substr(hash_hmac('sha256', 'js' . $payload, spam_secret()), 0, 16)];
 }
 
-// Hidden fields for the form. Call inside <form>.
+// Fields for the form, including a visible math question everyone answers.
+// Call inside <form>.
 function spam_fields(): string
 {
     $t = spam_token();
-    $h = '<input type="hidden" name="form_token" value="' . htmlspecialchars($t['token'], ENT_QUOTES) . '">'
-       . '<input type="hidden" name="human" id="human" value="" data-v="' . htmlspecialchars($t['js'], ENT_QUOTES) . '">'
+    return '<input type="hidden" name="form_token" value="' . htmlspecialchars($t['token'], ENT_QUOTES) . '">'
        . '<div class="trap" aria-hidden="true"><label for="website">Leave this field empty</label>'
        . '<input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>'
-       . '<noscript><div class="field"><label for="human_answer">Spam check: what is ' . $t['a'] . ' + ' . $t['b'] . '? *</label>'
-       . '<input id="human_answer" name="human_answer" type="text" inputmode="numeric" maxlength="3" required></div></noscript>'
-       . '<script>(function(){var h=document.getElementById("human");if(!h)return;var f=h.form,done=false;'
-       . 'function set(){if(!done){h.value=h.getAttribute("data-v");done=true;}}'
-       . '["keydown","pointerdown","touchstart","focusin"].forEach(function(e){f.addEventListener(e,set,{once:true});});'
-       . 'f.addEventListener("submit",set);})();</script>';
-    return $h;
+       . '<div class="field field-captcha"><label for="human_answer">Spam check: what is <strong>' . $t['a'] . ' + ' . $t['b'] . '</strong>? *</label>'
+       . '<input id="human_answer" name="human_answer" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" required placeholder="Type the answer"></div>';
 }
 
 function spam_log(string $reason): void
@@ -112,9 +107,9 @@ function spam_check(array $post, string $name, string $phone, string $email, str
     if ($age < SPAM_MIN_SECONDS) return 'too-fast';
     if ($age > SPAM_MAX_AGE) return 'expired';
 
-    $human = (string)($post['human'] ?? '');
+    // Everyone must answer the visible math question correctly.
     $answer = trim((string)($post['human_answer'] ?? ''));
-    if (!hash_equals($t['js'], $human) && $answer !== (string)($t['a'] + $t['b'])) return 'no-human-check';
+    if ($answer === '' || !hash_equals((string)($t['a'] + $t['b']), $answer)) return 'bad-answer';
 
     $all = $name . ' ' . $email . ' ' . $message;
     if (preg_match('~https?://|www\.|\.(com|ru|xyz|top|info)\b~i', $name)) return 'link-in-name';

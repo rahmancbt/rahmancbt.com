@@ -8,6 +8,7 @@ $errors = [
     'phone'  => 'Please enter a valid phone or WhatsApp number.',
     'email'  => 'The email address does not look right. Check it or leave it empty.',
     'wait'    => 'Too many forms were sent from your connection. Please try again later, or call or WhatsApp us.',
+    'answer'  => 'The spam-check answer was wrong. Please solve the small sum and try again.',
     'expired' => 'The form expired or the spam check did not pass. Please fill it in again.',
     'server' => 'The form could not be sent. Please try again in a few minutes.',
 ];

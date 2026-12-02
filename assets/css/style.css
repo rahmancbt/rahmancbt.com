@@ -917,3 +917,14 @@ a.chip-soft:hover { background: var(--primary); color: #fff; }
 .stats li:hover { transform: translateY(-4px); box-shadow: 0 16px 34px -20px rgba(15, 23, 42, .45); }
 .stats strong { transition: color .3s; }
 .stats.is-counting strong { color: var(--primary); }
+
+/* ===== Spam-check (math) field on the registration form ===== */
+.field-captcha {
+  background: #f8fafc;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+}
+.field-captcha label { font-weight: 600; }
+.field-captcha label strong { color: var(--primary); font-size: 1.05em; }
+.field-captcha input { max-width: 220px; }

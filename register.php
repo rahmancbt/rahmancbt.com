@@ -57,6 +57,9 @@ if (!preg_match('/^[a-z0-9-]*$/', $course)) {
 $reason = spam_check($_POST, $name, $phone, $email, $message);
 if ($reason !== null) {
     spam_log($reason);
+    if ($reason === 'bad-answer') {
+        go('/contact?error=answer');
+    }
     if ($reason === 'expired' || $reason === 'no-human-check') {
         go('/contact?error=expired');
     }
