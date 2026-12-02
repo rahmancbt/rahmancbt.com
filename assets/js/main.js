@@ -18,17 +18,27 @@
     });
   }
 
-  // Header shadow on scroll (read scroll position inside rAF to avoid forced reflow)
+  // Header shadow on scroll. Read scroll position once per frame inside rAF and
+  // only write the class when the threshold is actually crossed, so a style
+  // invalidation is never followed by a geometric read (avoids forced reflow).
   var head = document.querySelector('.site-head');
   if (head) {
-    var ticking = false;
+    var ticking = false, scrolled = false;
+    var update = function () {
+      ticking = false;
+      var next = window.scrollY > 10;
+      if (next !== scrolled) {
+        scrolled = next;
+        head.classList.toggle('is-scrolled', next);
+      }
+    };
     var onScroll = function () {
       if (ticking) return;
       ticking = true;
-      requestAnimationFrame(function () { head.classList.toggle('is-scrolled', window.scrollY > 10); ticking = false; });
+      requestAnimationFrame(update);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    update();
   }
 
   // Reveal on scroll
