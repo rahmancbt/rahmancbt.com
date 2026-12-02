@@ -146,26 +146,66 @@ page_header('', 'MD Abdur Rahman Sumon, IT infrastructure and network security t
       </div>
     </section>
 
-    <section class="section section-alt">
-      <div class="wrap about-split">
-        <div class="about-media reveal">
-          <div class="portrait">
-            <span class="p-chip p1">Data Center Networking</span><span class="p-chip p2">Cloud Server</span><span class="p-chip p3">Cyber Security</span><span class="p-chip p4">NSDA Assessor</span>
-            <img src="/images/md-abdur-rahman.jpg" alt="MD Abdur Rahman Sumon" width="300" height="300" loading="lazy">
-            <p class="portrait-name"><strong><?= e($SITE['name']) ?></strong><?= e($SITE['tagline']) ?></p>
-          </div>
+    <?php
+      // Top IT skills showcase (the card auto-rotates on the home page).
+      $SKILLS = [
+        ['name' => 'Cloud (AWS / Azure)', 'color' => '#2563eb', 'link' => '/courses#servers',
+         'jobs' => 'Cloud Engineer · DevOps · Solutions Architect', 'salary' => '৳40,000 – ৳1,50,000 / month',
+         'future' => 'Very high — the fastest-growing field, with strong remote demand', 'demand' => 95],
+        ['name' => 'Cyber Security', 'color' => '#dc2626', 'link' => '/courses#security',
+         'jobs' => 'SOC Analyst · Penetration Tester · Security Engineer', 'salary' => '৳35,000 – ৳1,20,000 / month',
+         'future' => 'Critical — a worldwide shortage of skilled people', 'demand' => 92],
+        ['name' => 'Data & AI', 'color' => '#7c3aed', 'link' => '/courses',
+         'jobs' => 'Data Analyst · ML Engineer · Automation', 'salary' => '৳40,000 – ৳1,50,000 / month',
+         'future' => 'Explosive — the next decade belongs to data and AI', 'demand' => 90],
+        ['name' => 'Web Development', 'color' => '#ea580c', 'link' => '/courses#digital',
+         'jobs' => 'Frontend · Backend · Full-stack Developer', 'salary' => '৳25,000 – ৳1,20,000 / month',
+         'future' => 'Always in demand, with a huge global freelance market', 'demand' => 85],
+        ['name' => 'Server & Linux', 'color' => '#16a34a', 'link' => '/courses#servers',
+         'jobs' => 'System Admin · Linux Engineer · SRE', 'salary' => '৳30,000 – ৳1,00,000 / month',
+         'future' => 'Steady — every business runs on servers', 'demand' => 82],
+        ['name' => 'Networking (Cisco / MikroTik)', 'color' => '#0891b2', 'link' => '/courses#networking',
+         'jobs' => 'Network Engineer · NOC · ISP Admin', 'salary' => '৳25,000 – ৳90,000 / month',
+         'future' => 'Stable — the backbone of every company and ISP', 'demand' => 80],
+        ['name' => 'Digital Marketing', 'color' => '#db2777', 'link' => '/courses#digital',
+         'jobs' => 'SEO · Ads Specialist · Social Media Manager', 'salary' => '৳20,000 – ৳80,000 / month',
+         'future' => 'Growing with e-commerce, with global freelance work', 'demand' => 78],
+        ['name' => 'Graphics & UI/UX', 'color' => '#0d9488', 'link' => '/courses#digital',
+         'jobs' => 'Graphic Designer · UI/UX Designer', 'salary' => '৳20,000 – ৳80,000 / month',
+         'future' => 'A strong, steady freelance market worldwide', 'demand' => 72],
+      ];
+      $s0 = $SKILLS[0];
+    ?>
+    <section class="section section-alt skills-sec" aria-label="Top IT skills in demand">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="eyebrow">Career outlook</p>
+          <h2>Top IT skills in demand right now</h2>
+          <p class="sec-sub">The fields I train — the jobs they lead to, typical salaries in Bangladesh, and where they are heading. Ranges are indicative; remote and freelance work often pays more.</p>
+        </header>
+        <div class="skill-stage reveal" id="skillStage" data-skills="<?= e(json_encode($SKILLS, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)) ?>">
+          <article class="skill-card" style="--sc: <?= e($s0['color']) ?>">
+            <div class="skill-head">
+              <span class="skill-badge">In demand</span>
+              <h3 class="skill-name"><?= e($s0['name']) ?></h3>
+            </div>
+            <dl class="skill-facts">
+              <div><dt><?= icon('users') ?> Jobs</dt><dd class="s-jobs"><?= e($s0['jobs']) ?></dd></div>
+              <div><dt><?= icon('award') ?> Typical salary</dt><dd class="s-salary"><?= e($s0['salary']) ?></dd></div>
+              <div><dt><?= icon('clock') ?> Future</dt><dd class="s-future"><?= e($s0['future']) ?></dd></div>
+            </dl>
+            <div class="skill-meter">
+              <span class="m-label">Market demand</span>
+              <div class="meter-track"><i class="meter-fill" style="width: <?= (int)$s0['demand'] ?>%"></i></div>
+              <b class="s-demand"><?= (int)$s0['demand'] ?>%</b>
+            </div>
+            <a class="btn btn-sm s-link" href="<?= e($s0['link']) ?>">Explore this path <?= icon('arrow') ?></a>
+          </article>
         </div>
-        <div class="reveal">
-          <p class="eyebrow">Meet your trainer</p>
-          <h2>Hi, I'm MD Abdur Rahman Sumon. I teach the skills people need to work in IT.</h2>
-          <p>I have worked in IT, networking and training for over 18 years, and I hold CCNA, CompTIA Network+, Fortinet NSE 4 and MikroTik MTCNA certifications. Classes are practical: you work on real devices, servers and websites from the first week, make mistakes on purpose, and learn to find and fix them.</p>
-          <ul class="ticks">
-            <li><?= icon('check') ?> Real equipment and live labs, not only slides</li>
-            <li><?= icon('check') ?> Plain language a beginner can follow</li>
-            <li><?= icon('check') ?> Preparation for vendor certifications</li>
-            <li><?= icon('check') ?> Help choosing the path that fits the job you want</li>
-          </ul>
-          <p class="actions"><a class="btn" href="/about">More about me <?= icon('arrow') ?></a></p>
+        <div class="skill-tabs reveal" id="skillTabs" role="tablist" aria-label="Choose a skill">
+          <?php foreach ($SKILLS as $i => $sk): ?>
+          <button type="button" class="skill-tab<?= $i === 0 ? ' is-on' : '' ?>" data-i="<?= $i ?>" style="--sc: <?= e($sk['color']) ?>" aria-selected="<?= $i === 0 ? 'true' : 'false' ?>"><?= e($sk['name']) ?></button>
+          <?php endforeach; ?>
         </div>
       </div>
     </section>

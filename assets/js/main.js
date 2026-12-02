@@ -151,3 +151,88 @@
 
   show(0);
 })();
+
+// Top IT skills — auto-rotating showcase
+(function () {
+  var stage = document.getElementById('skillStage');
+  var tabsWrap = document.getElementById('skillTabs');
+  if (!stage || !tabsWrap) return;
+  var skills;
+  try { skills = JSON.parse(stage.getAttribute('data-skills')); } catch (e) { return; }
+  if (!skills || !skills.length) return;
+
+  var card = stage.querySelector('.skill-card');
+  var tabs = Array.prototype.slice.call(tabsWrap.querySelectorAll('.skill-tab'));
+  var cur = 0, timer = null, hovered = false;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var DWELL = 4000;
+
+  var elName = card.querySelector('.skill-name');
+  var elJobs = card.querySelector('.s-jobs');
+  var elSal = card.querySelector('.s-salary');
+  var elFut = card.querySelector('.s-future');
+  var elFill = card.querySelector('.meter-fill');
+  var elDem = card.querySelector('.s-demand');
+  var elLink = card.querySelector('.s-link');
+
+  function render(i) {
+    var s = skills[i];
+    card.style.setProperty('--sc', s.color);
+    elName.textContent = s.name;
+    elJobs.textContent = s.jobs;
+    elSal.textContent = s.salary;
+    elFut.textContent = s.future;
+    elLink.setAttribute('href', s.link);
+    // animate meter from 0 for a lively feel
+    elFill.style.width = '0%';
+    requestAnimationFrame(function () { requestAnimationFrame(function () { elFill.style.width = s.demand + '%'; }); });
+    animateNumber(elDem, s.demand);
+    card.classList.remove('swap'); void card.offsetWidth; card.classList.add('swap');
+    tabs.forEach(function (t, k) {
+      var on = k === i;
+      t.classList.toggle('is-on', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    cur = i;
+  }
+
+  function animateNumber(el, target) {
+    if (reduceMotion) { el.textContent = target + '%'; return; }
+    var t0 = null, dur = 700;
+    function step(ts) {
+      if (t0 === null) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur);
+      el.textContent = Math.round((1 - Math.pow(1 - p, 3)) * target) + '%';
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function nextIndex() {
+    if (skills.length < 2) return cur;
+    var n; do { n = Math.floor(Math.random() * skills.length); } while (n === cur);
+    return n;
+  }
+
+  function schedule() {
+    clearTimeout(timer);
+    if (reduceMotion || hovered) return;
+    timer = setTimeout(function () { render(nextIndex()); schedule(); }, DWELL);
+  }
+
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { render(parseInt(t.getAttribute('data-i'), 10) || 0); schedule(); });
+  });
+  stage.addEventListener('mouseenter', function () { hovered = true; clearTimeout(timer); });
+  stage.addEventListener('mouseleave', function () { hovered = false; schedule(); });
+
+  // Start only when the section is in view (and animate the first meter)
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    var io = new IntersectionObserver(function (ents) {
+      ents.forEach(function (en) { if (en.isIntersecting) { render(0); schedule(); io.disconnect(); } });
+    }, { threshold: 0.3 });
+    io.observe(stage);
+  } else {
+    schedule();
+  }
+})();
