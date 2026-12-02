@@ -255,4 +255,65 @@ make('ccnp-lab-netconf-restconf-automation', 'CCNP Lab 10', 'NETCONF and RESTCON
      {'pc': N('laptop', 380, 480, 'Automation PC', ['curl · Python ncclient'], lp='below'),
       'r1': N('router', 1200, 480, 'CSR1 (IOS XE)', ['192.168.56.101', 'NETCONF 830 · RESTCONF 443'], lp='below')},
      [L('pc', 'r1', mid='HTTPS / SSH · YANG · JSON / XML', mc='#34d399')])
+
+# ---- CCNA labs 17-26 ----
+make('ccna-lab-port-security', 'CCNA Lab 17', 'Switchport port security', 'Sticky MAC, violation modes and protecting access ports',
+     {'sw': N('switch', 800, 360, 'SW1', ['Fa0/1-0/3 access VLAN 10'], lp='above'),
+      'p1': N('pc', 470, 640, 'PC1', ['allowed MAC']), 'p2': N('pc', 800, 640, 'PC2', ['allowed MAC']),
+      'att': N('laptop', 1130, 640, 'Rogue hub/PC', ['extra MACs'], lp='right', subc='#f87171')},
+     [L('sw', 'p1', la='Fa0/1', mid='sticky', mc='#34d399'), L('sw', 'p2', la='Fa0/2', mid='sticky', mc='#34d399'),
+      L('sw', 'att', la='Fa0/3', style='flow', mid='err-disable', mc='#f87171')])
+make('ccna-lab-l2-security-dhcp-snooping', 'CCNA Lab 18', 'Layer 2 security: DHCP snooping, DAI, BPDU guard', 'Trust the right ports, block rogue servers and spoofing',
+     {'sw': N('switch', 800, 360, 'SW1', ['snooping + DAI'], lp='above'),
+      'dh': N('server', 470, 600, 'DHCP server', ['trusted G0/1'], lp='left'),
+      'pc': N('pc', 800, 640, 'PC', ['untrusted port']),
+      'rog': N('laptop', 1130, 600, 'Rogue DHCP', ['blocked'], lp='right', subc='#f87171')},
+     [L('sw', 'dh', la='G0/1', mid='trusted', mc='#34d399'), L('sw', 'pc', la='Fa0/2', mid='untrusted', mc='#fbbf24'),
+      L('sw', 'rog', la='Fa0/3', style='flow', mid='dropped', mc='#f87171')])
+make('ccna-lab-stp-deep-dive', 'CCNA Lab 19', 'Spanning Tree deep dive (RSTP)', 'Root bridge election, port roles, PortFast and load balancing',
+     {'c': N('switch', 800, 300, 'SW1 (root)', ['priority 24576'], lp='above'),
+      'd1': N('switch', 520, 620, 'SW2', ['root/desig ports'], lp='left'), 'd2': N('switch', 1080, 620, 'SW3', ['alt port blocks'], lp='right'),
+      'pc': N('pc', 800, 800, 'PC', ['PortFast + BPDU guard'])},
+     [L('c', 'd1', mid='root path', mc='#34d399'), L('c', 'd2', mid='root path', mc='#34d399'),
+      L('d1', 'd2', style='flow', mid='blocked (alt)', mc='#f87171'), L('d1', 'pc', la='Fa0/5')])
+make('ccna-lab-ospf-tuning', 'CCNA Lab 20', 'OSPF tuning', 'DR/BDR, cost, passive interfaces, default-route injection and MD5 auth',
+     {'r1': N('router', 520, 400, 'R1 (DR)', ['priority 255'], lp='left'), 'r2': N('router', 1080, 400, 'R2 (BDR)', ['priority 100'], lp='right'),
+      'r3': N('router', 800, 620, 'R3', ['reference-bw 10000'], lp='below'),
+      'net': N('cloud', 800, 240, text='Internet'), 'lan': N('users', 800, 800, 'Users', ['passive G0/0'])},
+     [L('r1', 'r2', mid='area 0 · MD5', mc='#c4b5fd'), L('r1', 'r3'), L('r2', 'r3'),
+      L('r1', 'net', style='wan', mid='default-information originate', mc='#fbbf24'), L('r3', 'lan')])
+make('ccna-lab-dhcp-dns-services', 'CCNA Lab 21', 'DHCP and DNS services on IOS', 'IOS DHCP pools, relay (ip helper-address) and DNS',
+     {'r1': N('router', 800, 360, 'R1 (DHCP + DNS)', ['pool LAN10'], lp='above'),
+      'sw': N('switch', 800, 580, 'SW1', lp='right'),
+      'p1': N('pc', 520, 780, 'PC1', ['DHCP client']), 'p2': N('pc', 1080, 780, 'PC2', ['DHCP client']),
+      'srv': N('server', 1250, 360, 'DNS/DHCP central', ['10.0.0.10'], lp='right')},
+     [L('r1', 'sw', la='G0/0', mid='ip helper-address', mc='#fbbf24'), L('sw', 'p1'), L('sw', 'p2'), L('r1', 'srv', la='G0/1')])
+make('ccna-lab-qos-fundamentals', 'CCNA Lab 22', 'QoS fundamentals', 'Classification, DSCP marking, queuing, policing and shaping',
+     {'r1': N('router', 800, 360, 'R1 (edge)', ['MQC policy'], lp='above'),
+      'voip': N('phone', 470, 620, 'Voice', ['EF / DSCP 46'], lp='left'), 'data': N('pc', 800, 640, 'Data', ['default']),
+      'net': N('cloud', 1180, 620, text='WAN')},
+     [L('voip', 'r1', mid='priority queue', mc='#34d399'), L('data', 'r1', mid='bulk', mc='#60a5fa'),
+      L('r1', 'net', style='wan', la='G0/1', mid='shape + mark', mc='#fbbf24')])
+make('ccna-lab-network-automation', 'CCNA Lab 23', 'Network automation and programmability', 'JSON, REST APIs, Ansible/Puppet/Chef and controller-based SDN',
+     {'pc': N('laptop', 420, 480, 'Automation PC', ['Python · Ansible · curl'], lp='below'),
+      'ctl': N('box', 920, 320, 'SDN Controller', ['Cisco DNA Center'], text='SDN', color='#0d274d', size=96, fs=22, lp='above'),
+      'r1': N('router', 1200, 620, 'R1', ['REST / NETCONF'], lp='right'), 'sw': N('switch', 760, 700, 'SW1', lp='below')},
+     [L('pc', 'ctl', mid='REST API · JSON', mc='#34d399'), L('ctl', 'r1', style='flow', mid='push config', mc='#c4b5fd'), L('ctl', 'sw', style='flow', mc='#c4b5fd')])
+make('ccna-lab-ios-device-management', 'CCNA Lab 24', 'IOS device management', 'IOS image backup/upgrade, config backup/restore and password recovery',
+     {'r1': N('router', 800, 380, 'R1', ['flash: IOS image'], lp='above'),
+      'tftp': N('server', 1200, 600, 'TFTP server', ['10.0.0.100'], lp='right'),
+      'adm': N('laptop', 420, 600, 'Admin PC', ['console + SSH'], lp='left')},
+     [L('r1', 'tftp', mid='copy run tftp / copy tftp flash', mc='#fbbf24'), L('adm', 'r1', mid='console recovery', mc='#34d399')])
+make('ccna-lab-troubleshooting-methodology', 'CCNA Lab 25', 'Network troubleshooting methodology', 'Ping, traceroute, show/debug and an OSI-layer approach',
+     {'pc': N('pc', 420, 500, 'PC1', ['192.168.10.10']), 's1': N('switch', 760, 420, 'SW1', lp='above'),
+      'r1': N('router', 1060, 420, 'R1', lp='above'), 'srv': N('server', 1320, 500, 'Server', ['no reply?'], lp='right', subc='#f87171')},
+     [L('pc', 's1', la='Fa0/1'), L('s1', 'r1', la='G0/1', style='trunk'), L('r1', 'srv', style='flow', mid='where does it break?', mc='#fbbf24')])
+make('ccna-lab-capstone-review', 'CCNA Lab 26', 'CCNA capstone review', 'Build it all: VLANs, trunk, inter-VLAN, OSPF, DHCP, NAT and ACLs',
+     {'r1': N('router', 800, 320, 'R1 (edge)', ['OSPF · NAT · ACL'], lp='right'),
+      'ml': N('l3switch', 800, 500, 'DSW1', ['SVI 10/20/99 · DHCP'], lp='right'),
+      'a1': N('switch', 540, 680, 'ASW1', lp='left'), 'a2': N('switch', 1060, 680, 'ASW2', lp='right'),
+      'p1': N('pc', 440, 820, 'Sales', ['VLAN 10']), 'p2': N('pc', 1160, 820, 'Accounts', ['VLAN 20']),
+      'net': N('cloud', 800, 140, text='Internet')},
+     [L('r1', 'net', style='wan', mid='NAT/PAT', mc='#fbbf24', tm=0.4), L('r1', 'ml', style='trunk'), L('ml', 'a1', style='trunk'), L('ml', 'a2', style='trunk'), L('a1', 'p1'), L('a2', 'p2')])
+
 print('cisco pictures written')
