@@ -115,7 +115,7 @@ function page_header(string $title, string $desc, string $active = '', array $op
   <meta name="description" content="<?= e($desc) ?>">
   <?php if (!empty($opt['keywords'])): ?><meta name="keywords" content="<?= e(implode(', ', $opt['keywords'])) ?>"><?php endif; ?>
   <meta name="author" content="<?= e($SITE['name']) ?>">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="robots" content="<?= !empty($opt['noindex']) ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1' ?>">
   <link rel="canonical" href="<?= e($canonical) ?>">
   <meta property="og:type" content="<?= $active === 'blog' && isset($opt['keywords']) ? 'article' : 'website' ?>">
   <meta property="og:site_name" content="<?= e($SITE['name']) ?>">

@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/inc/layout.php';
-page_header('Thank you', 'Your registration was received.', 'contact');
+page_header('Thank you', 'Your registration was received — MD Abdur Rahman Sumon will call you back with the next batch date, fee and schedule. For anything urgent, call or WhatsApp 01886-275274.', 'contact', ['noindex' => true]);
 ?>
     <section class="section">
       <div class="wrap narrow center-card reveal">

@@ -3,7 +3,7 @@ require_once __DIR__ . '/inc/layout.php';
 if (!headers_sent()) {
     http_response_code(404);
 }
-page_header('Page not found', 'This page could not be found.');
+page_header('Page not found', 'This page could not be found. Browse the courses, training labs or contact page instead.', '', ['noindex' => true]);
 ?>
     <section class="section">
       <div class="wrap narrow center-card reveal">
