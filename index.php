@@ -180,9 +180,29 @@ page_header('', 'MD Abdur Rahman Sumon, IT infrastructure and network security t
          'jobs' => 'IT Manager · Product Manager · Project / Delivery Lead', 'salary' => '৳60,000 – ৳2,50,000 / month',
          'future' => 'Growing — teams need leaders who can ship products and delivery', 'demand' => 83,
          'trend' => [72, 74, 76, 78, 79, 80, 81, 82, 83], 'peak' => 2035],
+        ['name' => 'IoT & Embedded Systems Engineer', 'color' => '#0d9488', 'link' => '/courses#networking',
+         'jobs' => 'IoT Engineer · Embedded Developer · Firmware Engineer', 'salary' => '৳35,000 – ৳1,40,000 / month',
+         'future' => 'Rising fast — smart devices, telecom and automation are expanding', 'demand' => 86,
+         'trend' => [70, 74, 78, 80, 82, 83, 84, 85, 86], 'peak' => 2035],
+        ['name' => 'Database Administrator (DBA)', 'color' => '#b45309', 'link' => '/courses#servers',
+         'jobs' => 'Oracle / SQL DBA · Database Engineer · Data Platform Admin', 'salary' => '৳40,000 – ৳1,60,000 / month',
+         'future' => 'Steady & well-paid — banks, telecom and ERP all run on databases', 'demand' => 84,
+         'trend' => [76, 78, 79, 80, 81, 82, 83, 83, 84], 'peak' => 2035],
+        ['name' => 'QA / Software Test Engineer', 'color' => '#4f46e5', 'link' => '/courses#digital',
+         'jobs' => 'QA Engineer · Automation Tester · SDET', 'salary' => '৳28,000 – ৳1,20,000 / month',
+         'future' => 'Growing — every software team needs quality and test automation', 'demand' => 82,
+         'trend' => [70, 72, 74, 76, 77, 79, 80, 81, 82], 'peak' => 2035],
       ];
-      // Notable tech & enterprise employers hiring in Bangladesh.
-      $EMPLOYERS = ['Brain Station 23', 'Therap BD', 'Enosis Solutions', 'Kaz Software', 'Cefalo Bangladesh', 'bKash', 'Pathao', 'DataSoft', 'Tiger IT', 'ShopUp'];
+      // Notable tech, datacenter & telecom employers hiring in Bangladesh.
+      $EMPLOYERS = [
+        'Brain Station 23', 'Therap BD', 'Enosis Solutions', 'Kaz Software', 'Cefalo Bangladesh',
+        'bKash', 'Pathao', 'DataSoft', 'Tiger IT', 'ShopUp',
+        // Telecom
+        'Grameenphone', 'Robi Axiata', 'Banglalink', 'Teletalk', 'Summit Communications',
+        'Fiber@Home', 'Link3 Technologies', 'aamra networks', 'ADN Telecom',
+        // Datacenter & IT
+        'BDCCL National Data Center', 'REVE Systems', 'BJIT', 'Selise', 'Dohatec New Media', 'Southtech',
+      ];
       $s0 = $SKILLS[0];
       $years = range($TREND_START, $TREND_START + 8);
       // Exaggerate the bar heights so the year-on-year rise is easy to read.
