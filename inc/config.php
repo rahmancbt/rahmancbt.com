@@ -12,6 +12,7 @@ $SITE = [
     'phone2'        => '',   // second number, optional
     'whatsapp'      => '8801886275274',   // digits only with country code
     'address'       => 'Agargaon, Sher-e-Bangla Nagar, Dhaka-1207',
+    'google_verify' => 'iCr7pvs5vysrbS08aSEmnt-qck72N2nGgRZrY1JiX6Y',   // Google Search Console verification
     // Default meta keywords used on pages that don't set their own.
     'keywords'      => [
         'MD Abdur Rahman Sumon', 'rahmancbt', 'IT trainer Dhaka', 'IT training Bangladesh',

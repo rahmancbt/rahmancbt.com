@@ -115,6 +115,7 @@ function page_header(string $title, string $desc, string $active = '', array $op
   <meta name="description" content="<?= e($desc) ?>">
   <?php $kw = !empty($opt['keywords']) ? $opt['keywords'] : ($SITE['keywords'] ?? []); if ($kw): ?><meta name="keywords" content="<?= e(implode(', ', $kw)) ?>"><?php endif; ?>
   <meta name="author" content="<?= e($SITE['name']) ?>">
+  <?php if (!empty($SITE['google_verify'])): ?><meta name="google-site-verification" content="<?= e($SITE['google_verify']) ?>"><?php endif; ?>
   <meta name="robots" content="<?= !empty($opt['noindex']) ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1' ?>">
   <link rel="canonical" href="<?= e($canonical) ?>">
   <meta property="og:type" content="<?= $active === 'blog' && isset($opt['keywords']) ? 'article' : 'website' ?>">
