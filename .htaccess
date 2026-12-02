@@ -6,6 +6,11 @@ ErrorDocument 404 /404.php
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
+  # Force HTTPS first, before any internal rewrite (needs SSL on the domain).
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
   # Old .html links from the first version of the site keep working.
   RewriteRule ^index\.html$ / [R=301,L]
   RewriteRule ^(about|courses|blog|gallery|contact|thanks)\.html$ /$1 [R=301,L]
@@ -37,4 +42,50 @@ ErrorDocument 404 /404.php
 
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml
+</IfModule>
+
+# ============================================================
+# Security hardening
+# ============================================================
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Block version control, dot-folders and the dev tools folder.
+  RewriteRule (^|/)\.(git|svn|hg|env|bak)(/|$) - [F,L]
+  RewriteRule ^tools/ - [F,L]
+
+  # Never execute a script that was dropped into a static/upload folder.
+  RewriteRule ^(gallery|images|assets)/.*\.(php|phtml|phar|php[0-9]|phps|py|sh|cgi|pl)$ - [F,L]
+</IfModule>
+
+# Block source, config and backup files from being downloaded.
+<FilesMatch "(?i)\.(md|sh|py|lock|log|bak|sql|ini|dist|example|psd|ai|inc)$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "(?i)^(README|deploy|composer|\.)">
+  Require all denied
+</FilesMatch>
+
+# Allow only the HTTP methods this site uses.
+<IfModule mod_authz_core.c>
+  <LimitExcept GET POST HEAD>
+    Require all denied
+  </LimitExcept>
+</IfModule>
+
+# Security response headers.
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=(), usb=()"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; frame-src https://www.google.com https://maps.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+  Header unset X-Powered-By
+  Header always unset X-Powered-By
+</IfModule>
+
+# Hide the PHP version banner.
+<IfModule mod_php.c>
+  php_flag expose_php off
 </IfModule>
