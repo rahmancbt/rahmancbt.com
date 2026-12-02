@@ -19,9 +19,22 @@ if (!$galPhotos) {
         ['src' => '/images/demo/security.svg',   'alt' => 'Cyber security'],
     ];
 }
+// Use landscape photos for the full-width hero (portraits get their subject
+// cropped in a wide banner); tall photos still show fully in the gallery.
+$heroPhotos = array_values(array_filter($galPhotos, function ($ph) {
+    $path = __DIR__ . ($ph['src'][0] === '/' ? $ph['src'] : '/' . $ph['src']);
+    if (!is_file($path)) {
+        return true; // demo SVGs etc. — keep
+    }
+    $size = @getimagesize($path);
+    return !$size || $size[0] >= $size[1]; // keep landscape/square only
+}));
+if (!$heroPhotos) {
+    $heroPhotos = $galPhotos;
+}
 $HERO_SLIDES = [];
 $msgCount = count($SLIDES);
-foreach (array_values($galPhotos) as $i => $ph) {
+foreach ($heroPhotos as $i => $ph) {
     $m = $SLIDES[$i % $msgCount];
     $m['image'] = $ph['src'];
     $m['photo'] = true;
