@@ -38,16 +38,27 @@ foreach ($heroPhotos as $i => $ph) {
     $m = $SLIDES[$i % $msgCount];
     $m['image'] = $ph['src'];
     $m['photo'] = true;
+    // Small responsive WebP variant for fast mobile LCP, if it exists.
+    $base = '/images/hero/' . pathinfo($ph['src'], PATHINFO_FILENAME);
+    $m['webp'] = is_file(__DIR__ . $base . '-640.webp') ? $base : '';
     $HERO_SLIDES[] = $m;
 }
+$heroPreload = $HERO_SLIDES[0]['webp'] ?? '';
 
-page_header('', 'MD Abdur Rahman Sumon, IT infrastructure and network security trainer in Dhaka. Hands-on courses in networking, servers, cyber security, cloud, web development and digital marketing.', 'home', ['body' => 'home']);
+page_header('', 'MD Abdur Rahman Sumon, IT infrastructure and network security trainer in Dhaka. Hands-on courses in networking, servers, cyber security, cloud, web development and digital marketing.', 'home', ['body' => 'home', 'preload_image' => $heroPreload]);
 ?>
     <section class="slider" aria-roledescription="carousel" aria-label="Featured training">
       <div class="slides">
         <?php foreach ($HERO_SLIDES as $i => $s): ?>
         <div class="slide<?= $i === 0 ? ' is-active' : '' ?><?= !empty($s['photo']) ? ' slide-photo' : '' ?>" role="group" aria-roledescription="slide" aria-label="<?= $i + 1 ?> of <?= count($HERO_SLIDES) ?>"<?= $i === 0 ? '' : ' aria-hidden="true"' ?>>
-          <img class="slide-bg" src="<?= e($s['image']) ?>" alt="" <?= $i === 0 ? 'fetchpriority="high"' : 'loading="lazy"' ?>>
+          <?php if (!empty($s['webp'])): ?>
+          <picture>
+            <source type="image/webp" srcset="<?= e($s['webp']) ?>-640.webp 640w, <?= e($s['webp']) ?>-1280.webp 1280w" sizes="100vw">
+            <img class="slide-bg" src="<?= e($s['image']) ?>" alt="" <?= $i === 0 ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"' ?>>
+          </picture>
+          <?php else: ?>
+          <img class="slide-bg" src="<?= e($s['image']) ?>" alt="" <?= $i === 0 ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"' ?>>
+          <?php endif; ?>
           <div class="wrap slide-in">
             <p class="eyebrow"><?= e($s['eyebrow']) ?></p>
             <?php if ($i === 0): ?><h1><?= e($s['title']) ?></h1><?php else: ?><h2 class="h1"><?= e($s['title']) ?></h2><?php endif; ?>

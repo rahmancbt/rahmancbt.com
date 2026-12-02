@@ -134,7 +134,13 @@ function page_header(string $title, string $desc, string $active = '', array $op
   <script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <?php $fontsHref = 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hind+Siliguri:wght@400;500;600;700&display=swap'; ?>
+  <link rel="preload" as="style" href="<?= $fontsHref ?>">
+  <link rel="stylesheet" href="<?= $fontsHref ?>" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="<?= $fontsHref ?>"></noscript>
+  <?php if (!empty($opt['preload_image'])): $b = e($opt['preload_image']); ?>
+  <link rel="preload" as="image" fetchpriority="high" imagesrcset="<?= $b ?>-640.webp 640w, <?= $b ?>-1280.webp 1280w" imagesizes="100vw">
+  <?php endif; ?>
   <link rel="stylesheet" href="<?= asset('/assets/css/style.css') ?>">
   <script>document.documentElement.classList.add('js');</script>
 </head>
