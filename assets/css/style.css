@@ -944,3 +944,14 @@ a.chip-soft:hover { background: var(--primary); color: #fff; }
 .info-map:hover .info-map-pin { background: var(--primary); }
 .info-list a { color: inherit; text-decoration: none; }
 .info-list a:hover { color: var(--primary); text-decoration: underline; }
+
+/* ===== Footer: tighter spacing, social buttons on one line ===== */
+.site-foot { padding-top: clamp(44px, 6vw, 64px); }
+.foot-grid { gap: 2rem; padding-bottom: 2rem; }
+.foot-brand p { margin-top: 0.85rem; }
+.social { gap: 0.55rem; margin-top: 0.85rem; flex-wrap: wrap; }
+.social a { padding: 0.32rem 0.72rem; font-size: 0.82rem; white-space: nowrap; }
+.foot-bottom { padding-top: 1.1rem; padding-bottom: 1.3rem; }
+
+/* Slightly tighter vertical rhythm (home / about felt roomy) */
+.section { padding: clamp(52px, 7vw, 92px) 0; }

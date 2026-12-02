@@ -1,0 +1,8 @@
+# robots.txt — rahmancbt.com
+User-agent: *
+Allow: /
+Disallow: /inc/
+Disallow: /registrations/
+Disallow: /register.php
+
+Sitemap: https://rahmancbt.com/sitemap.xml

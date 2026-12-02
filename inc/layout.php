@@ -85,6 +85,26 @@ function page_header(string $title, string $desc, string $active = '', array $op
     $full = $title === '' ? $SITE['name'] . ' | ' . $SITE['tagline'] : $title . ' | ' . $SITE['name'];
     $nav  = ['home' => ['Home', '/'], 'about' => ['About', '/about'], 'courses' => ['Courses', '/courses'],
              'blog' => ['Training', '/blog'], 'gallery' => ['Gallery', '/gallery'], 'contact' => ['Contact', '/contact']];
+
+    // Canonical URL and social-share image (absolute).
+    $host = preg_replace('/[^a-z0-9.:-]/i', '', $_SERVER['HTTP_HOST'] ?? 'rahmancbt.com');
+    $scheme = (($_SERVER['HTTPS'] ?? '') === 'on' || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https') ? 'https' : 'https';
+    $origin = $scheme . '://' . $host;
+    $path = strtok($_SERVER['REQUEST_URI'] ?? '/', '?');
+    $canonical = $opt['canonical'] ?? ($origin . $path);
+    $ogimg = $origin . ($opt['image'] ?? '/images/og-cover.jpg');
+    $phoneIntl = '+' . preg_replace('/\D/', '', $SITE['whatsapp'] ?: $SITE['phone']);
+    $sameAs = array_values(array_filter([$SITE['facebook'] ?? '', $SITE['facebook_profile'] ?? '', $SITE['youtube'] ?? '', $SITE['linkedin'] ?? '']));
+    $addr = ['@type' => 'PostalAddress', 'streetAddress' => 'Agargaon, Sher-e-Bangla Nagar', 'addressLocality' => 'Dhaka', 'postalCode' => '1207', 'addressRegion' => 'Dhaka', 'addressCountry' => 'BD'];
+    $ld = ['@context' => 'https://schema.org', '@graph' => [
+        ['@type' => 'Person', '@id' => $origin . '/#person', 'name' => $SITE['name'], 'jobTitle' => $SITE['tagline_short'] ?? 'IT Trainer',
+         'url' => $origin, 'image' => $ogimg, 'telephone' => $phoneIntl, 'address' => $addr, 'sameAs' => $sameAs,
+         'knowsAbout' => ['Networking', 'Cisco CCNA', 'Cisco CCNP', 'MikroTik', 'Windows Server', 'Linux RHCSA', 'Cyber Security', 'AWS Cloud', 'CCTV', 'Digital Marketing', 'Graphics Design']],
+        ['@type' => ['LocalBusiness', 'EducationalOrganization'], '@id' => $origin . '/#business', 'name' => $SITE['name'] . ' — IT Training', 'image' => $ogimg,
+         'url' => $origin, 'telephone' => $phoneIntl, 'priceRange' => '৳৳', 'address' => $addr, 'areaServed' => 'Dhaka, Bangladesh',
+         'founder' => ['@id' => $origin . '/#person'], 'sameAs' => $sameAs],
+        ['@type' => 'WebSite', '@id' => $origin . '/#website', 'url' => $origin, 'name' => $SITE['name'], 'inLanguage' => 'en', 'publisher' => ['@id' => $origin . '/#person']],
+    ]];
     ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -94,10 +114,23 @@ function page_header(string $title, string $desc, string $active = '', array $op
   <title><?= e($full) ?></title>
   <meta name="description" content="<?= e($desc) ?>">
   <?php if (!empty($opt['keywords'])): ?><meta name="keywords" content="<?= e(implode(', ', $opt['keywords'])) ?>"><?php endif; ?>
+  <meta name="author" content="<?= e($SITE['name']) ?>">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="<?= e($canonical) ?>">
+  <meta property="og:type" content="<?= $active === 'blog' && isset($opt['keywords']) ? 'article' : 'website' ?>">
+  <meta property="og:site_name" content="<?= e($SITE['name']) ?>">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="<?= e($canonical) ?>">
   <meta property="og:title" content="<?= e($full) ?>">
   <meta property="og:description" content="<?= e($desc) ?>">
+  <meta property="og:image" content="<?= e($ogimg) ?>">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="<?= e($full) ?>">
+  <meta name="twitter:description" content="<?= e($desc) ?>">
+  <meta name="twitter:image" content="<?= e($ogimg) ?>">
   <meta name="theme-color" content="#0b1640">
   <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">

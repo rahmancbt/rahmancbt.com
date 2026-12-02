@@ -13,6 +13,9 @@ ErrorDocument 404 /404.php
   RewriteRule ^blog/([a-z0-9-]+)\.html$ /blog/$1 [R=301,L]
   RewriteRule ^404\.html$ /404.php [L]
 
+  # XML sitemap for search engines.
+  RewriteRule ^sitemap\.xml$ sitemap.php [L]
+
   # Clean addresses: /courses/cisco-ccna, /blog/read-a-traceroute, /about ...
   RewriteRule ^courses/([a-z0-9-]+)/?$ course.php?slug=$1 [L,QSA]
   RewriteRule ^blog/([a-z0-9-]+)/?$ post.php?slug=$1 [L,QSA]
