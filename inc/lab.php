@@ -31,6 +31,11 @@ const LAB_SECTIONS = [
 
 // Section and step labels that differ by category (marketing labs are not network configs).
 const LAB_LABELS = [
+    'itsupport' => [
+        'sections' => ['topology' => 'Setup Overview', 'table' => 'What You Need', 'steps' => 'Step-by-Step',
+                       'verify' => 'Check It Works', 'trouble' => 'Common Problems ও সমাধান'],
+        'parts'    => ['config' => 'যা করবেন'],
+    ],
     'marketing' => [
         'sections' => ['topology' => 'Workflow / Funnel', 'table' => 'Plan, Tools ও Setup Table', 'steps' => 'Step-by-Step Hands-on',
                        'verify' => 'Result Check', 'trouble' => 'Common Mistakes ও সমাধান'],

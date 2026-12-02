@@ -1,7 +1,7 @@
 <?php
 return [
     'title'   => 'How to read a traceroute',
-    'cat'     => 'networking',
+    'cat'     => 'itsupport',
     'date'    => '2026-11-01',
     'level'   => 'Beginner',
     'time'    => '5 min read',

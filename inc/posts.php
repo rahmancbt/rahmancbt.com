@@ -21,7 +21,7 @@ $POST_CATS = [
     'mikrotik'   => 'MikroTik Projects',
     'aws'        => 'AWS Cloud',
     'marketing'  => 'Digital Marketing',
-    'networking' => 'Networking',
+    'itsupport'  => 'IT Support',
 ];
 
 require_once __DIR__ . '/lab.php';
