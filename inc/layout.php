@@ -139,7 +139,7 @@ function page_header(string $title, string $desc, string $active = '', array $op
   <link rel="stylesheet" href="<?= $fontsHref ?>" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="<?= $fontsHref ?>"></noscript>
   <?php if (!empty($opt['preload_image'])): $b = e($opt['preload_image']); ?>
-  <link rel="preload" as="image" fetchpriority="high" imagesrcset="<?= $b ?>-640.webp 640w, <?= $b ?>-1280.webp 1280w" imagesizes="100vw">
+  <link rel="preload" as="image" fetchpriority="high" imagesrcset="<?= $b ?>-480.webp 480w, <?= $b ?>-800.webp 800w, <?= $b ?>-1280.webp 1280w" imagesizes="100vw">
   <?php endif; ?>
   <link rel="stylesheet" href="<?= asset('/assets/css/style.css') ?>">
   <script>document.documentElement.classList.add('js');</script>

@@ -845,7 +845,7 @@ a.chip-soft:hover { background: var(--primary); color: #fff; }
 .certs-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
 .certs-head h2 { margin: 0; font-size: clamp(1.6rem, 2.6vw, 2.2rem); display: block; }
 .vendors { display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; margin: 0 0 1.8rem; padding: 0.9rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.vendors span { font-family: var(--display); font-weight: 800; font-size: 1.15rem; letter-spacing: 0.02em; color: #94a3b8; }
+.vendors span { font-family: var(--display); font-weight: 800; font-size: 1.15rem; letter-spacing: 0.02em; color: #475569; }
 .cert-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
 .cert-grid a { display: flex; flex-direction: column; height: 100%; background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; color: var(--muted); transition: transform .25s, box-shadow .25s, border-color .25s; }
 .cert-grid a:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: #c7d2fe; color: var(--muted); }

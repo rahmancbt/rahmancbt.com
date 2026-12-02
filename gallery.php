@@ -45,7 +45,7 @@ page_banner('Gallery', 'Moments from classes and labs, and my IT certificates.',
             <?php foreach ($CERTIFICATES as $c): ?>
             <li class="reveal">
               <a href="/images/certificates/<?= e($c['file']) ?>.jpg" data-lightbox>
-                <img src="/images/certificates/<?= e($c['file']) ?>-thumb.jpg" alt="<?= e($c['title']) ?> (<?= e($c['issuer']) ?>, <?= e($c['year']) ?>)" loading="lazy">
+                <picture><source type="image/webp" srcset="/images/certificates/<?= e($c['file']) ?>-thumb.webp"><img src="/images/certificates/<?= e($c['file']) ?>-thumb.jpg" alt="<?= e($c['title']) ?> (<?= e($c['issuer']) ?>, <?= e($c['year']) ?>)" loading="lazy" decoding="async"></picture>
               </a>
               <p class="cert-cap"><strong><?= e($c['title']) ?></strong><span><?= e($c['issuer']) ?> &middot; <?= e($c['year']) ?></span></p>
             </li>

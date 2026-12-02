@@ -40,7 +40,7 @@ foreach ($heroPhotos as $i => $ph) {
     $m['photo'] = true;
     // Small responsive WebP variant for fast mobile LCP, if it exists.
     $base = '/images/hero/' . pathinfo($ph['src'], PATHINFO_FILENAME);
-    $m['webp'] = is_file(__DIR__ . $base . '-640.webp') ? $base : '';
+    $m['webp'] = is_file(__DIR__ . $base . '-800.webp') ? $base : '';
     $HERO_SLIDES[] = $m;
 }
 $heroPreload = $HERO_SLIDES[0]['webp'] ?? '';
@@ -53,7 +53,7 @@ page_header('', 'MD Abdur Rahman Sumon, IT infrastructure and network security t
         <div class="slide<?= $i === 0 ? ' is-active' : '' ?><?= !empty($s['photo']) ? ' slide-photo' : '' ?>" role="group" aria-roledescription="slide" aria-label="<?= $i + 1 ?> of <?= count($HERO_SLIDES) ?>"<?= $i === 0 ? '' : ' aria-hidden="true"' ?>>
           <?php if (!empty($s['webp'])): ?>
           <picture>
-            <source type="image/webp" srcset="<?= e($s['webp']) ?>-640.webp 640w, <?= e($s['webp']) ?>-1280.webp 1280w" sizes="100vw">
+            <source type="image/webp" srcset="<?= e($s['webp']) ?>-480.webp 480w, <?= e($s['webp']) ?>-800.webp 800w, <?= e($s['webp']) ?>-1280.webp 1280w" sizes="100vw">
             <img class="slide-bg" src="<?= e($s['image']) ?>" alt="" <?= $i === 0 ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"' ?>>
           </picture>
           <?php else: ?>
@@ -113,7 +113,7 @@ page_header('', 'MD Abdur Rahman Sumon, IT infrastructure and network security t
           <?php foreach ($homeCerts as $c): ?>
           <li class="reveal">
             <a href="/gallery#certificates">
-              <span class="cert-img"><img src="/images/certificates/<?= e($c['file']) ?>-thumb.jpg" alt="<?= e($c['title']) ?> certificate" loading="lazy" width="280" height="216"></span>
+              <span class="cert-img"><picture><source type="image/webp" srcset="/images/certificates/<?= e($c['file']) ?>-thumb.webp"><img src="/images/certificates/<?= e($c['file']) ?>-thumb.jpg" alt="<?= e($c['title']) ?> certificate" loading="lazy" decoding="async" width="280" height="216"></picture></span>
               <span class="cert-txt"><strong><?= e($c['title']) ?></strong><?= e($c['issuer']) ?> &middot; <?= e($c['year']) ?></span>
             </a>
           </li>
