@@ -5,30 +5,31 @@
 > training and NSDA (CBT&A) assessment in networking, servers, cloud, cyber
 > security, CCTV, web, digital marketing and graphics design.
 
-- Name: MD Abdur Rahman Sumon
 - Role: IT Professional, Certified Trainer, NSDA Assessor
 - Location: Agargaon, Sher-e-Bangla Nagar, Dhaka-1207, Bangladesh
 - Phone / WhatsApp: 01886-275274 (+8801886275274)
-- Website: https://rahmancbt.com
+- Certifications: CCNA, CCNP, MikroTik MTCNA, CompTIA Network+, Fortinet NSE 4, ICSI CNSS, A+
+
+## Main pages
+
+- [Home](https://rahmancbt.com/): overview of the trainer, courses and free labs
+- [About and work experience](https://rahmancbt.com/about): 18+ year career, education and certifications
+- [All courses](https://rahmancbt.com/courses): networking, servers, cloud, cyber security, web, marketing, design
+- [Free training labs](https://rahmancbt.com/blog): 240+ step-by-step hands-on labs with real commands
+- [Gallery](https://rahmancbt.com/gallery): training photos and certificates
+- [Register / contact](https://rahmancbt.com/contact): join a course, ask about batch dates and fees
 
 ## Courses
-- Networking: Cisco CCNA, Cisco CCNP, MikroTik MTCNA/MTCRE, firewalls
-- Servers & cloud: Windows Server, Linux (RHCSA), AWS, Google Cloud, Azure
-- Cyber security: security fundamentals, ethical hacking, penetration testing
-- Other: CCTV/IP camera, IT support, web development, digital marketing, graphics design
 
-## Certifications held
-CCNA, CCNP, MikroTik MTCNA, CompTIA Network+, Fortinet NSE 4, ICSI CNSS, A+ (Hardware & Networking)
+- [Networking (Cisco CCNA, CCNP, MikroTik)](https://rahmancbt.com/courses#networking)
+- [Servers and cloud (Windows Server, Linux RHCSA, AWS)](https://rahmancbt.com/courses#servers)
+- [Cyber security and ethical hacking](https://rahmancbt.com/courses#security)
+- [Web, digital marketing and graphics design](https://rahmancbt.com/courses#digital)
 
-## Key pages
-- Home: https://rahmancbt.com/
-- About / experience: https://rahmancbt.com/about
-- All courses: https://rahmancbt.com/courses
-- Free step-by-step training labs (240+): https://rahmancbt.com/blog
-- Gallery: https://rahmancbt.com/gallery
-- Register / contact: https://rahmancbt.com/contact
-- Sitemap: https://rahmancbt.com/sitemap.xml
+## Resources
+
+- [Sitemap](https://rahmancbt.com/sitemap.xml): every page, course and lab
 
 ## Contact
-To join a course, ask about batch dates or fees, call or WhatsApp 01886-275274,
-or use the registration form at https://rahmancbt.com/contact.
+
+- [Contact and registration form](https://rahmancbt.com/contact): or call/WhatsApp 01886-275274

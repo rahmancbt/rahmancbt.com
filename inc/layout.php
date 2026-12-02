@@ -282,8 +282,8 @@ function page_footer(array $scripts = []): void
   <a class="wa-float" href="https://wa.me/<?= e($SITE['whatsapp']) ?>" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><?= icon('chat') ?></a>
   <?php endif; ?>
 
-  <script src="<?= asset('/assets/js/main.js') ?>"></script>
-  <?php foreach ($scripts as $s): ?><script src="<?= e(asset($s)) ?>"></script><?php endforeach; ?>
+  <script src="<?= asset('/assets/js/main.js') ?>" defer></script>
+  <?php foreach ($scripts as $s): ?><script src="<?= e(asset($s)) ?>" defer></script><?php endforeach; ?>
 </body>
 </html>
 <?php

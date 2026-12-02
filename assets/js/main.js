@@ -18,10 +18,15 @@
     });
   }
 
-  // Header shadow on scroll
+  // Header shadow on scroll (read scroll position inside rAF to avoid forced reflow)
   var head = document.querySelector('.site-head');
   if (head) {
-    var onScroll = function () { head.classList.toggle('is-scrolled', window.scrollY > 10); };
+    var ticking = false;
+    var onScroll = function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { head.classList.toggle('is-scrolled', window.scrollY > 10); ticking = false; });
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   }
