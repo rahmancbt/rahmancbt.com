@@ -12,6 +12,14 @@ $SITE = [
     'phone2'        => '',   // second number, optional
     'whatsapp'      => '8801886275274',   // digits only with country code
     'address'       => 'Agargaon, Sher-e-Bangla Nagar, Dhaka-1207',
+    // Default meta keywords used on pages that don't set their own.
+    'keywords'      => [
+        'MD Abdur Rahman Sumon', 'rahmancbt', 'IT trainer Dhaka', 'IT training Bangladesh',
+        'networking course Dhaka', 'CCNA training', 'CCNP training', 'MikroTik training', 'MTCNA',
+        'Windows Server course', 'Linux RHCSA', 'AWS cloud training', 'cyber security course',
+        'ethical hacking', 'CCTV training', 'IT support', 'web development course',
+        'digital marketing course', 'graphics design course', 'NSDA CBT&A', 'certified IT trainer',
+    ],
     'training_site' => '',   // optional link to a training centre website
     'facebook'      => 'https://www.facebook.com/rahmancbt1/',     // Facebook page
     'facebook_profile' => 'https://www.facebook.com/rahmanec315',  // personal Facebook profile

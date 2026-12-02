@@ -113,7 +113,7 @@ function page_header(string $title, string $desc, string $active = '', array $op
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= e($full) ?></title>
   <meta name="description" content="<?= e($desc) ?>">
-  <?php if (!empty($opt['keywords'])): ?><meta name="keywords" content="<?= e(implode(', ', $opt['keywords'])) ?>"><?php endif; ?>
+  <?php $kw = !empty($opt['keywords']) ? $opt['keywords'] : ($SITE['keywords'] ?? []); if ($kw): ?><meta name="keywords" content="<?= e(implode(', ', $kw)) ?>"><?php endif; ?>
   <meta name="author" content="<?= e($SITE['name']) ?>">
   <meta name="robots" content="<?= !empty($opt['noindex']) ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1' ?>">
   <link rel="canonical" href="<?= e($canonical) ?>">
