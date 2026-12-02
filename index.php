@@ -8,12 +8,32 @@ require __DIR__ . '/inc/profile.php';
 $featured = ['cisco-ccna', 'linux-server', 'aws-cloud', 'cyber-security-fundamentals', 'web-development', 'digital-marketing'];
 $counts = array_count_values(array_column($COURSES, 'group'));
 
+// Hero slides: scroll through every gallery photo, cycling the slide messages
+// (inc/slides.php) across them. New photos in /gallery are added automatically.
+$galPhotos = gallery_photos();
+if (!$galPhotos) {
+    $galPhotos = [
+        ['src' => '/gallery/networking-training-batch-in-the-lab.jpg', 'alt' => 'Networking training batch in the lab'],
+        ['src' => '/images/demo/networking.svg', 'alt' => 'Networking'],
+        ['src' => '/images/demo/cloud.svg',      'alt' => 'Servers and cloud'],
+        ['src' => '/images/demo/security.svg',   'alt' => 'Cyber security'],
+    ];
+}
+$HERO_SLIDES = [];
+$msgCount = count($SLIDES);
+foreach (array_values($galPhotos) as $i => $ph) {
+    $m = $SLIDES[$i % $msgCount];
+    $m['image'] = $ph['src'];
+    $m['photo'] = true;
+    $HERO_SLIDES[] = $m;
+}
+
 page_header('', 'MD Abdur Rahman Sumon, IT infrastructure and network security trainer in Dhaka. Hands-on courses in networking, servers, cyber security, cloud, web development and digital marketing.', 'home', ['body' => 'home']);
 ?>
     <section class="slider" aria-roledescription="carousel" aria-label="Featured training">
       <div class="slides">
-        <?php foreach ($SLIDES as $i => $s): ?>
-        <div class="slide<?= $i === 0 ? ' is-active' : '' ?><?= !empty($s['photo']) ? ' slide-photo' : '' ?>" role="group" aria-roledescription="slide" aria-label="<?= $i + 1 ?> of <?= count($SLIDES) ?>"<?= $i === 0 ? '' : ' aria-hidden="true"' ?>>
+        <?php foreach ($HERO_SLIDES as $i => $s): ?>
+        <div class="slide<?= $i === 0 ? ' is-active' : '' ?><?= !empty($s['photo']) ? ' slide-photo' : '' ?>" role="group" aria-roledescription="slide" aria-label="<?= $i + 1 ?> of <?= count($HERO_SLIDES) ?>"<?= $i === 0 ? '' : ' aria-hidden="true"' ?>>
           <img class="slide-bg" src="<?= e($s['image']) ?>" alt="" <?= $i === 0 ? 'fetchpriority="high"' : 'loading="lazy"' ?>>
           <div class="wrap slide-in">
             <p class="eyebrow"><?= e($s['eyebrow']) ?></p>
@@ -29,7 +49,7 @@ page_header('', 'MD Abdur Rahman Sumon, IT infrastructure and network security t
       </div>
       <div class="wrap slider-ui">
         <div class="dots" role="tablist" aria-label="Choose a slide">
-          <?php foreach ($SLIDES as $i => $s): ?>
+          <?php foreach ($HERO_SLIDES as $i => $s): ?>
           <button type="button" role="tab" aria-selected="<?= $i === 0 ? 'true' : 'false' ?>" aria-label="Slide <?= $i + 1 ?>: <?= e($s['eyebrow']) ?>"><span></span></button>
           <?php endforeach; ?>
         </div>
@@ -194,41 +214,6 @@ page_header('', 'MD Abdur Rahman Sumon, IT infrastructure and network security t
           <li class="reveal"><span class="step-n">03</span><h3>Learn hands-on</h3><p>Every module has labs where you configure, build and fix things yourself.</p></li>
           <li class="reveal"><span class="step-n">04</span><h3>Get certified</h3><p>Practice exams and review help you sit the vendor exam with confidence.</p></li>
         </ol>
-      </div>
-    </section>
-
-    <?php
-      $photos = gallery_photos();
-      if (!$photos) {
-          $photos = [
-              ['src' => '/images/demo/classroom.svg',  'alt' => 'Networking class at the whiteboard'],
-              ['src' => '/images/demo/lab.svg',        'alt' => 'Router lab session'],
-              ['src' => '/images/demo/networking.svg', 'alt' => 'Network rack and cabling'],
-              ['src' => '/images/demo/cloud.svg',      'alt' => 'Cloud servers workshop'],
-              ['src' => '/images/demo/security.svg',   'alt' => 'Cyber security lab'],
-              ['src' => '/images/demo/web.svg',        'alt' => 'Web development project'],
-          ];
-      }
-    ?>
-    <section class="section gal-sec">
-      <div class="wrap">
-        <header class="sec-head sec-head-row reveal">
-          <div>
-            <p class="eyebrow">Gallery</p>
-            <h2>Inside the classroom and lab</h2>
-          </div>
-          <a class="btn btn-outline" href="/gallery">View gallery <?= icon('arrow') ?></a>
-        </header>
-      </div>
-      <div class="gal-slider reveal" style="--gal-count: <?= count($photos) ?>" aria-label="Photos from classes and labs">
-        <div class="gal-track">
-          <?php for ($pass = 0; $pass < 2; $pass++): foreach ($photos as $m): ?>
-          <a class="gal-item" href="/gallery"<?= $pass ? ' aria-hidden="true" tabindex="-1"' : '' ?>>
-            <img src="<?= e($m['src']) ?>" alt="<?= $pass ? '' : e($m['alt']) ?>" loading="lazy">
-            <span class="cap"><?= e($m['alt']) ?></span>
-          </a>
-          <?php endforeach; endfor; ?>
-        </div>
       </div>
     </section>
 
