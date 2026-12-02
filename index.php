@@ -197,7 +197,20 @@ page_header('', 'MD Abdur Rahman Sumon, IT infrastructure and network security t
       </div>
     </section>
 
-    <section class="section">
+    <?php
+      $photos = gallery_photos();
+      if (!$photos) {
+          $photos = [
+              ['src' => '/images/demo/classroom.svg',  'alt' => 'Networking class at the whiteboard'],
+              ['src' => '/images/demo/lab.svg',        'alt' => 'Router lab session'],
+              ['src' => '/images/demo/networking.svg', 'alt' => 'Network rack and cabling'],
+              ['src' => '/images/demo/cloud.svg',      'alt' => 'Cloud servers workshop'],
+              ['src' => '/images/demo/security.svg',   'alt' => 'Cyber security lab'],
+              ['src' => '/images/demo/web.svg',        'alt' => 'Web development project'],
+          ];
+      }
+    ?>
+    <section class="section gal-sec">
       <div class="wrap">
         <header class="sec-head sec-head-row reveal">
           <div>
@@ -206,11 +219,15 @@ page_header('', 'MD Abdur Rahman Sumon, IT infrastructure and network security t
           </div>
           <a class="btn btn-outline" href="/gallery">View gallery <?= icon('arrow') ?></a>
         </header>
-        <?php $photos = array_slice(gallery_photos(), 0, 4); ?>
-        <div class="mosaic mosaic-<?= count($photos) ?> reveal">
-          <?php foreach ($photos as $n => $m): ?>
-          <a href="/gallery"<?= $n === 0 ? ' class="m-big"' : '' ?>><img src="<?= e($m['src']) ?>" alt="<?= e($m['alt']) ?>" loading="lazy"><span class="cap"><?= e($m['alt']) ?></span></a>
-          <?php endforeach; ?>
+      </div>
+      <div class="gal-slider reveal" style="--gal-count: <?= count($photos) ?>" aria-label="Photos from classes and labs">
+        <div class="gal-track">
+          <?php for ($pass = 0; $pass < 2; $pass++): foreach ($photos as $m): ?>
+          <a class="gal-item" href="/gallery"<?= $pass ? ' aria-hidden="true" tabindex="-1"' : '' ?>>
+            <img src="<?= e($m['src']) ?>" alt="<?= $pass ? '' : e($m['alt']) ?>" loading="lazy">
+            <span class="cap"><?= e($m['alt']) ?></span>
+          </a>
+          <?php endforeach; endfor; ?>
         </div>
       </div>
     </section>

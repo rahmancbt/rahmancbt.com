@@ -39,6 +39,33 @@
     items.forEach(function (el) { el.classList.add('is-in'); });
   }
 
+  // Count-up stats (animate the leading number of each stat when it scrolls in)
+  var statList = document.querySelector('.stats');
+  if (statList && 'IntersectionObserver' in window && !reduce) {
+    var runCount = function () {
+      statList.classList.add('is-counting');
+      statList.querySelectorAll('strong').forEach(function (el) {
+        var m = /^(\d[\d,]*)(.*)$/.exec(el.textContent.trim());
+        if (!m) return;
+        var target = parseInt(m[1].replace(/,/g, ''), 10);
+        var suffix = m[2], t0 = null, dur = 1100;
+        var step = function (ts) {
+          if (t0 === null) t0 = ts;
+          var p = Math.min(1, (ts - t0) / dur);
+          var val = Math.round((1 - Math.pow(1 - p, 3)) * target);
+          el.textContent = val + suffix;
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+      setTimeout(function () { statList.classList.remove('is-counting'); }, 1400);
+    };
+    var sio = new IntersectionObserver(function (ents) {
+      ents.forEach(function (en) { if (en.isIntersecting) { runCount(); sio.disconnect(); } });
+    }, { threshold: 0.4 });
+    sio.observe(statList);
+  }
+
   // Home slider
   var slider = document.querySelector('.slider');
   if (!slider) return;
